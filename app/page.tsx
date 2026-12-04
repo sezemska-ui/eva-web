@@ -216,17 +216,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 05 Z PRAXE */}
-      <section className="bg-paper-2">
+      {/* 05 Z PRAXE: navy, aby se střídala světlá a tmavá */}
+      <section className="bg-navy text-on-navy">
         <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
           <div className="flex max-w-[760px] flex-col gap-6">
-            <SectionLabel>05 — z praxe</SectionLabel>
-            <h2 className={H2}>Co jsem zjistila u&nbsp;firem jako je ta vaše</h2>
-            <p className={BODY}>Skutečné testy a&nbsp;výsledky z&nbsp;ubytování, řemesel a&nbsp;služeb.</p>
+            <SectionLabel tone="navy">05 — z praxe</SectionLabel>
+            <h2 className={H2_ON_NAVY}>Co jsem zjistila u&nbsp;firem jako je ta vaše</h2>
+            <p className={BODY_ON_NAVY}>Skutečné testy a&nbsp;výsledky z&nbsp;ubytování, řemesel a&nbsp;služeb.</p>
           </div>
-          <NoteList notes={latestNotes(3)} />
+          <NoteList notes={latestNotes(3)} tone="navy" />
           <div>
-            <Link href="/field-notes" className={BTN_SECONDARY}>
+            <Link href="/field-notes" className={BTN_ON_NAVY_OUTLINE}>
               Všechny zápisy z praxe
             </Link>
           </div>
