@@ -10,8 +10,7 @@ export default function Footer() {
         <div className="flex flex-col gap-4">
           <EsMark className="text-[30px] text-ink" />
           <p className="max-w-[440px] font-serif text-[17px] italic leading-normal text-muted">
-            Web připravila Eva Sezemská, Mladá Boleslav, listopad 2026. Odpovědi
-            AI z&nbsp;testů jsou archivované.
+            Připravila Eva Sezemská.
           </p>
           <nav aria-label="Patička" className="flex flex-wrap gap-x-6 text-[15px] font-medium text-ink">
             <Link href="/ochrana-osobnich-udaju" className={linkClass}>

@@ -9,11 +9,11 @@ export const LABEL = "font-mono text-[13px] tracking-[0.04em] text-muted";
 
 // Tlačítka: hranatá, bez šipek, text říká, kam vedou
 export const BTN_PRIMARY =
-  "inline-flex min-h-12 items-center border border-navy bg-navy px-7 py-4 text-base font-semibold leading-none tracking-[0.02em] text-on-navy transition-colors duration-200 hover:bg-navy-2";
+  "inline-flex min-h-12 items-center border border-navy bg-navy px-7 py-4 text-base font-semibold leading-none tracking-[0.02em] text-on-navy transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 hover:bg-navy-2";
 export const BTN_SECONDARY =
-  "inline-flex min-h-12 items-center border border-ink bg-transparent px-7 py-4 text-base font-semibold leading-none tracking-[0.02em] text-ink transition-colors duration-200 hover:bg-ink hover:text-paper";
+  "inline-flex min-h-12 items-center border border-ink bg-transparent px-7 py-4 text-base font-semibold leading-none tracking-[0.02em] text-ink transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 hover:bg-ink hover:text-paper";
 export const BTN_ON_NAVY =
-  "inline-flex min-h-12 items-center border border-on-navy bg-on-navy px-7 py-4 text-base font-semibold leading-none tracking-[0.02em] text-navy transition-colors duration-200 hover:border-paper hover:bg-paper";
+  "inline-flex min-h-12 items-center border border-on-navy bg-on-navy px-7 py-4 text-base font-semibold leading-none tracking-[0.02em] text-navy transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 hover:border-paper hover:bg-paper";
 
 // Textový odkaz s jemnou linkou
 export const TEXT_LINK =

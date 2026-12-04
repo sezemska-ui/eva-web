@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
 
+// Jen pro `next dev`: React potřebuje eval() k ladění a Vercel Analytics načítá
+// ladicí skript z va.vercel-scripts.com. Produkční CSP zůstává beze změny.
+const isDev = process.env.NODE_ENV === "development";
+const devScriptSrc = isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : "";
+
 const nextConfig: NextConfig = {
   async headers() {
     return [
@@ -21,7 +26,7 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.clarity.ms",
+              `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.clarity.ms${devScriptSrc}`,
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms https://c.bing.com",
               "font-src 'self' data:",
