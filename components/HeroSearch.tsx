@@ -82,7 +82,7 @@ export default function HeroSearch() {
 
       <div className="px-5 pb-1.5 pt-[22px] sm:px-6" aria-hidden="true">
         <p className={`mb-2 ${MONO}`}>{current.kdo}</p>
-        <div className="flex min-h-[60px] items-center gap-3 border border-ink px-[18px] py-3">
+        <div className="flex min-h-[72px] items-center gap-3 border border-ink sm:min-h-[60px] px-[18px] py-3">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6F685B" strokeWidth="1.5" className="flex-none">
             <circle cx="10.5" cy="10.5" r="6.5" />
             <line x1="15.5" y1="15.5" x2="21" y2="21" />
@@ -119,16 +119,8 @@ export default function HeroSearch() {
               <span className={MONO}>konkurence</span>
             </li>
           ))}
-          <li
-            className="mt-1.5 flex min-h-14 items-center gap-4 border border-dashed border-ink px-3.5"
-            style={{
-              opacity: shown ? 1 : 0,
-              transform: shown ? "translateY(0)" : "translateY(6px)",
-              transition: shown
-                ? `opacity 500ms ease-out 360ms, transform 500ms ${EASE} 360ms`
-                : "opacity 200ms ease-out, transform 200ms ease-out",
-            }}
-          >
+          {/* Řádek pro firmu návštěvníka je vidět pořád, animují se jen linky konkurence */}
+          <li className="mt-1.5 flex min-h-14 items-center gap-4 border border-dashed border-ink px-3.5">
             <span className={`w-[22px] ${MONO}`}>?</span>
             <span className="flex-1 font-serif text-[22px] leading-[1.2] text-ink [overflow-wrap:anywhere]">{name}</span>
             <span className={`text-right ${MONO}`}>bude tady?</span>
