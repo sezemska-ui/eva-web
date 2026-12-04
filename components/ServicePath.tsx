@@ -73,7 +73,7 @@ export default function ServicePath({ compact = false }: { compact?: boolean }) 
               href={s.href}
               className="group grid grid-cols-1 items-baseline gap-x-8 gap-y-3 py-8 text-ink lg:gap-x-12 md:grid-cols-[140px_minmax(0,1fr)_190px] lg:grid-cols-[200px_minmax(0,1fr)_220px]"
             >
-              <span className={s.tag ? "font-mono text-[13px] tracking-[0.04em] text-gold-text" : LABEL}>{s.tag ?? s.label}</span>
+              <span className={s.tag ? "font-mono text-[13px] tracking-[0.04em] text-muted" : LABEL}>{s.tag ?? s.label}</span>
               <div className="flex min-w-0 flex-col gap-2">
                 <h3 className="font-serif text-[24px] font-normal leading-[1.25] decoration-rule underline-offset-[5px] group-hover:underline md:text-[28px]">
                   {s.title}
@@ -113,12 +113,12 @@ export default function ServicePath({ compact = false }: { compact?: boolean }) 
 
 function PriceQuestion({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <details className="group border-b border-rule">
+    <details className="price-q group border-b border-rule">
       <summary className="flex min-h-11 items-center justify-between gap-4 py-6 font-serif text-[22px] leading-[1.3] text-ink md:text-[24px]">
         <span>{title}</span>
         <span
           aria-hidden="true"
-          className="font-mono text-[20px] text-muted transition-transform duration-200 group-open:rotate-45"
+          className="font-mono text-[20px] text-muted transition-transform duration-300 ease-[var(--ease-out)] group-open:rotate-45"
         >
           +
         </span>
