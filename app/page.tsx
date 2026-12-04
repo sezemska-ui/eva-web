@@ -104,18 +104,19 @@ export default function Home() {
       <section className="bg-navy text-on-navy">
         <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
           <SectionLabel tone="navy">01 — co říkají klienti z různých oborů</SectionLabel>
-          <div className="grid grid-cols-1 items-start gap-x-[clamp(48px,6vw,96px)] gap-y-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-            <div className="relative pb-0 sm:pb-14">
+          <div className="grid grid-cols-1 items-start gap-x-[clamp(48px,6vw,96px)] gap-y-14 lg:grid-cols-2">
+            {/* Portrét přes celý sloupec, karta Zápis přesahuje jen spodní okraj fotky */}
+            <div className="relative max-lg:max-w-[560px]">
               <Image
                 src="/images/portret-navy-sako.jpg"
                 alt="Eva Sezemská, AI Search Strategist z Mladé Boleslavi"
                 width={1717}
                 height={2576}
-                sizes="(max-width: 1024px) 100vw, 460px"
-                className="block aspect-[4/5] w-full max-w-[460px] object-cover"
+                sizes="(max-width: 600px) 100vw, 600px"
+                className="block aspect-[4/5] w-full object-cover"
               />
               {/* Karta Zápis: jediný prvek se stínem */}
-              <div className="relative -mt-12 ml-auto mr-3 w-[80%] border border-rule bg-paper p-5 shadow-[0_20px_50px_rgba(11,23,38,0.10)] sm:absolute sm:bottom-0 sm:left-auto sm:right-0 sm:m-0 sm:w-[min(340px,80%)] sm:p-7">
+              <div className="relative -mt-16 ml-auto mr-4 w-[80%] border border-rule bg-paper p-5 shadow-[0_20px_50px_rgba(11,23,38,0.10)] sm:-mt-20 sm:mr-6 sm:w-[min(340px,72%)] sm:p-6">
                 <p className={LABEL}>Případová studie — fotografka, Český ráj</p>
                 <p className="mb-2.5 mt-3 font-serif text-[52px] font-light leading-none tracking-[-0.02em] text-ink sm:mt-3.5 sm:text-[72px]">
                   6 → 23
@@ -123,7 +124,6 @@ export default function Home() {
                 <p className="text-[15px] leading-[1.55] text-ink-2">
                   Doporučení ve 30 dotazech napříč třemi AI systémy, na začátku a&nbsp;po 31 dnech.
                 </p>
-                <p className={`mt-3.5 hidden sm:block ${LABEL}`}>3 nástroje, 30 dotazů, 31 dní</p>
               </div>
             </div>
             <div className="flex flex-col gap-6">
