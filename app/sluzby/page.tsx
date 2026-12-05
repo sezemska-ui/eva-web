@@ -58,7 +58,17 @@ export default function Sluzby() {
         }
       />
 
-      <Band tone="navy" split={false} label="01 – cesta spolupráce" title="Pět kroků, po každém se rozhodujete vy.">
+      <Band
+        tone="navy"
+        split={false}
+        label="01 – cesta spolupráce"
+        title="Pět kroků, po každém se rozhodujete vy."
+        intro={
+          <Text tone="navy">
+            Od konzultace k prvnímu ověřenému výsledku obvykle 2–3 měsíce.
+          </Text>
+        }
+      >
         <ServiceJourney />
       </Band>
 

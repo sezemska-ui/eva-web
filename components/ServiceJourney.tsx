@@ -10,6 +10,7 @@ import { steps, type Step } from "./ServicePath";
 type Track = {
   kind: "measure" | "milestone";
   mark: string;
+  when: string;
   measure: string;
   decide: string;
 };
@@ -18,12 +19,14 @@ const TRACK: Track[] = [
   {
     kind: "milestone",
     mark: "první zjištění",
+    when: "týden 1",
     measure: "První zjištění: jak vás AI vidí dnes.",
     decide: "Jestli má smysl audit.",
   },
   {
     kind: "measure",
     mark: "výchozí měření",
+    when: "týdny 1–3",
     measure:
       "Výchozí měření: dotazy vašich zákazníků ve třech nástrojích, odpovědi archivované jako doklad.",
     decide: "Plán realizujete sami nebo s webmasterem, nebo pokračujete strategií.",
@@ -31,18 +34,21 @@ const TRACK: Track[] = [
   {
     kind: "milestone",
     mark: "cíle",
+    when: "týdny 4–5",
     measure: "Cíle: u kterých dotazů chcete být doporučeni.",
     decide: "Podklady předáte webmasterovi, nebo pokračujete implementací.",
   },
   {
     kind: "measure",
     mark: "kontrolní měření",
+    when: "týdny 5–8 podle webmastera, kontrolní měření cca 4 týdny po nasazení",
     measure: "Kontrolní měření: stejné dotazy po nasazení změn.",
     decide: "Skončit, nebo pokračovat budováním důvěryhodnosti.",
   },
   {
     kind: "measure",
     mark: "měsíční přehled",
+    when: "min. 3 měsíce, průběžně",
     measure: "Měsíční přehled: stejné dotazy každý měsíc.",
     decide: "Po 3 měsících, jestli pokračovat.",
   },
@@ -53,14 +59,16 @@ const ALL = steps as Step[];
 const MONO = "font-mono text-[12px] tracking-[0.04em]";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-on-navy";
 
-function Mark({ kind }: { kind: Track["kind"] }) {
+function Mark() {
+  return <span aria-hidden="true" className="inline-block size-2 flex-none bg-gold-on-navy" />;
+}
+
+// Štítek u kroků, kde se měří stejnými dotazy
+function MeasureTag() {
   return (
-    <span
-      aria-hidden="true"
-      className={`inline-block size-2.5 flex-none ${
-        kind === "measure" ? "bg-gold-on-navy" : "border border-on-navy-muted"
-      }`}
-    />
+    <span className="inline-flex border border-gold-on-navy/60 px-1.5 py-px font-mono text-[10px] uppercase leading-[1.5] tracking-[0.08em] text-gold-on-navy">
+      měření
+    </span>
   );
 }
 
@@ -78,13 +86,12 @@ function Facts({ i }: { i: number }) {
     ],
     [
       "co se měří",
-      <span key="m" className="flex items-baseline gap-3">
-        <span className="translate-y-[-1px]">
-          <Mark kind={t.kind} />
-        </span>
+      <span key="m" className="flex flex-col items-start gap-1.5">
+        {t.kind === "measure" && <MeasureTag />}
         <span>{t.measure}</span>
       </span>,
     ],
+    ["orientační čas", t.when],
     ["pak se rozhodnete", t.decide],
   ];
   return (
@@ -176,16 +183,22 @@ export default function ServiceJourney() {
           })}
         </div>
 
-        {/* Měřicí stopa: plný čtvereček = měření, prázdný = jiný milník */}
-        <div className="relative mt-8 grid grid-cols-5" aria-hidden="true">
-          <span className="absolute inset-x-0 top-[5px] h-px bg-rule-navy" />
+        {/* Časová osa: orientační čas každého kroku, u měření štítek */}
+        <div className="relative mt-8 grid grid-cols-5">
+          <span aria-hidden="true" className="absolute inset-x-0 top-[3px] h-px bg-rule-navy" />
           {TRACK.map((t, i) => (
-            <span key={t.mark} className="relative flex items-start gap-2.5 pr-4">
-              <span className={`mt-px ${i === active ? "outline outline-offset-2 outline-gold-on-navy" : ""}`}>
-                <Mark kind={t.kind} />
+            <div key={t.mark} className="relative flex flex-col gap-2 pr-5">
+              <span className={`w-fit ${i === active ? "outline outline-offset-2 outline-gold-on-navy" : ""}`}>
+                <Mark />
               </span>
               <span className={`${MONO} ${i === active ? "text-on-navy" : "text-on-navy-muted"}`}>{t.mark}</span>
-            </span>
+              <span className="text-[13px] leading-[1.45] text-on-navy-2">{t.when}</span>
+              {t.kind === "measure" && (
+                <span>
+                  <MeasureTag />
+                </span>
+              )}
+            </div>
           ))}
         </div>
 
@@ -208,14 +221,6 @@ export default function ServiceJourney() {
           </div>
           <Facts i={active} />
         </div>
-        <p className={`${MONO} mt-6 flex flex-wrap gap-x-6 gap-y-2 text-on-navy-muted`}>
-          <span className="flex items-center gap-2">
-            <Mark kind="measure" /> měření stejnými dotazy
-          </span>
-          <span className="flex items-center gap-2">
-            <Mark kind="milestone" /> jiný milník
-          </span>
-        </p>
       </div>
 
       {/* Mobil a tablet: kroky pod sebou, každý se rozbalí */}
@@ -224,15 +229,18 @@ export default function ServiceJourney() {
           <li key={step.href} className="border-t border-rule-navy">
             <details className="price-q group" open={i === 0}>
               <summary className={`flex min-h-11 cursor-pointer items-start gap-4 py-5 ${FOCUS}`}>
-                <span className="flex flex-col items-center gap-2 pt-1">
-                  <Mark kind={TRACK[i].kind} />
+                <span className="pt-[7px]">
+                  <Mark />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className={`${MONO} text-on-navy-muted`}>
                     {step.tag ?? step.label} · {TRACK[i].mark}
                   </span>
                   <span className="font-serif text-[22px] leading-[1.25] text-on-navy">{step.title}</span>
-                  <span className="font-mono text-[14px] text-on-navy-2">{step.price}</span>
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[14px] text-on-navy-2">
+                    {step.price}
+                    {TRACK[i].kind === "measure" && <MeasureTag />}
+                  </span>
                 </span>
                 <span
                   aria-hidden="true"
