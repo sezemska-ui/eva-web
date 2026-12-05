@@ -1,5 +1,5 @@
-import { Eyebrow, H1, H2, P, Section, CtaBox, FactBox, DashList } from "@/components/Ui";
-import { Breadcrumbs } from "@/components/Seo";
+import { DashList, FinalCta, LEAD } from "@/components/Ui";
+import { Band, CatalogList, ServiceHero, Text } from "@/components/ServicePage";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -12,30 +12,32 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Implementace() {
   return (
-    <>
-      <Section>
-        <Breadcrumbs items={[{ label: "Domů", href: "/" }, { label: "Služby", href: "/sluzby" }, { label: "Implementace" }]} />
-        <Eyebrow>Implementace</Eyebrow>
-        <H1>Strategie bez implementace nic nezmění.</H1>
-        <P>
+    <div data-full-bleed>
+      <ServiceHero
+        crumbs={[{ label: "Domů", href: "/" }, { label: "Služby", href: "/sluzby" }, { label: "Implementace" }]}
+        eyebrow="Implementace"
+        title="Strategie bez implementace nic nezmění."
+        facts={[["cena", "Podle rozsahu, vždy ji řeknu předem."]]}
+      >
+        <p className={LEAD}>
           Proto nekončím u doporučení. Ve spolupráci s vaším webmasterem
           pomáhám změny dostat na web, do profilu na Googlu a do katalogů. Na
           začátku si rozdělíme, co uděláte vy, co váš webmaster a co já.
-        </P>
-        <FactBox
-          rows={[
-            ["Cena", "Podle rozsahu, vždy ji řeknu předem."],
-          ]}
-        />
-      </Section>
+        </p>
+      </ServiceHero>
 
-      <Section>
-        <H2>Co dostanete</H2>
-        <P>
-          Úpravy můžete udělat sami nebo s vaším webmasterem. Pokud nechcete řešit
-          technické detaily, převezmu komunikaci s webmasterem za vás – vím, co
-          přesně potřebuje, a ušetříte si vysvětlování i čas:
-        </P>
+      <Band
+        tone="paper-2"
+        label="01 – co dostanete"
+        title="Co dostanete"
+        intro={
+          <Text>
+            Úpravy můžete udělat sami nebo s vaším webmasterem. Pokud nechcete řešit
+            technické detaily, převezmu komunikaci s webmasterem za vás – vím, co
+            přesně potřebuje, a ušetříte si vysvětlování i čas:
+          </Text>
+        }
+      >
         <DashList
           items={[
             "předám webmasterovi zadání a podklady a zodpovím jeho dotazy,",
@@ -44,49 +46,34 @@ export default function Implementace() {
             "po nasazení ověřím, jak se změny projevují v odpovědích AI.",
           ]}
         />
-      </Section>
+      </Band>
 
-      <Section>
-        <H2>Jsem mezi vámi a webmasterem.</H2>
-        <P>
+      <Band label="02 – mezi vámi a webmasterem" title="Jsem mezi vámi a webmasterem.">
+        <Text>
           Vám vysvětlím, co webmaster dělá a proč, bez technických slov.
           Webmasterovi dám přesné zadání: co, kde a v jakém tvaru.
-        </P>
-        <P>Nemusíte nic překládat ani hlídat a změny jsou na webu dřív.</P>
-      </Section>
+        </Text>
+        <Text>Nemusíte nic překládat ani hlídat a změny jsou na webu dřív.</Text>
+      </Band>
 
-      <Section>
-        <H2>Co společně nasazujeme</H2>
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div>
-            <h3 className="mb-2 font-serif text-lg text-ink">Technické základy</h3>
-            <p className="text-[14px] text-ink-2">Strukturovaná data (Schema.org), indexace, technické chyby a propojení stránek mezi sebou.</p>
-          </div>
-          <div>
-            <h3 className="mb-2 font-serif text-lg text-ink">Obsah</h3>
-            <p className="text-[14px] text-ink-2">Stránky služeb a lokalit, odpovědi na časté otázky a články k tématům, na která se zákazníci ptají.</p>
-          </div>
-          <div>
-            <h3 className="mb-2 font-serif text-lg text-ink">Lokální viditelnost</h3>
-            <p className="text-[14px] text-ink-2">Profil firmy na Googlu, jednotné údaje o firmě (název, adresa, telefon), místní katalogy a zdroje.</p>
-          </div>
-          <div>
-            <h3 className="mb-2 font-serif text-lg text-ink">Čitelnost pro AI</h3>
-            <p className="text-[14px] text-ink-2">Přehledně uspořádané informace, všude stejné údaje o firmě a soubor llms.txt, pokud dává smysl.</p>
-          </div>
-        </div>
-      </Section>
+      <Band tone="paper-2" split={false} label="03 – co nasazujeme" title="Co společně nasazujeme">
+        <CatalogList
+          items={[
+            { title: "Technické základy", text: "Strukturovaná data (Schema.org), indexace, technické chyby a propojení stránek mezi sebou." },
+            { title: "Obsah", text: "Stránky služeb a lokalit, odpovědi na časté otázky a články k tématům, na která se zákazníci ptají." },
+            { title: "Lokální viditelnost", text: "Profil firmy na Googlu, jednotné údaje o firmě (název, adresa, telefon), místní katalogy a zdroje." },
+            { title: "Čitelnost pro AI", text: "Přehledně uspořádané informace, všude stejné údaje o firmě a soubor llms.txt, pokud dává smysl." },
+          ]}
+        />
+      </Band>
 
-      <Section>
-        <H2>Méně změn, ale ty správné.</H2>
-        <P>Neděláme všechno najednou. Začínáme tím, co má na doporučení AI největší vliv, a zbytek přijde na řadu potom.</P>
-      </Section>
+      <Band label="04 – méně změn" title="Méně změn, ale ty správné.">
+        <Text>Neděláme všechno najednou. Začínáme tím, co má na doporučení AI největší vliv, a zbytek přijde na řadu potom.</Text>
+      </Band>
 
-      <Section>
-        <CtaBox title="Máte strategii. Teď ji uvedeme do reality.">
-          Pojďme probrat, jak by implementace mohla vypadat u vás.
-        </CtaBox>
-      </Section>
-    </>
+      <FinalCta number="05" title="Máte strategii. Teď ji uvedeme do reality.">
+        Pojďme probrat, jak by implementace mohla vypadat u vás.
+      </FinalCta>
+    </div>
   );
 }

@@ -203,3 +203,82 @@ export function DashList({ items }: { items: string[] }) {
     </ul>
   );
 }
+
+// ——— Katalogový zápis: stavební prvky úvodní stránky, sdílené s podstránkami ———
+
+// Svislý rytmus sekcí na plnou šířku
+export const SECTION_Y = "py-20 md:py-28 lg:py-40";
+export const TWO_COLS = "grid grid-cols-1 gap-x-[clamp(48px,6vw,96px)] gap-y-12 md:grid-cols-2";
+
+// Nadpis sekce a odstavec; navy varianty: nadpisy #EFE9DD, odstavce #BDB6A8, štítky #9C9586
+export const H2_CLASS =
+  "font-serif text-[32px] font-normal leading-[1.15] tracking-[-0.005em] text-ink md:text-[40px] lg:text-[48px]";
+export const H2_ON_NAVY = H2_CLASS.replace("text-ink", "text-on-navy");
+export const BODY = "max-w-[34em] text-[18px] leading-[1.7] text-ink-2";
+export const BODY_ON_NAVY = BODY.replace("text-ink-2", "text-on-navy-2");
+export const LABEL_ON_NAVY = "font-mono text-[13px] tracking-[0.04em] text-on-navy-muted";
+// Úvodní odstavec pod H1
+export const LEAD = "max-w-[34em] text-[17px] leading-[1.7] text-ink-2 md:text-[clamp(18px,1.5vw,20px)]";
+
+// Obrysové světlé tlačítko na navy: při najetí plné světlé pozadí s navy textem
+export const BTN_ON_NAVY_OUTLINE =
+  "inline-flex min-h-12 items-center border border-on-navy bg-transparent px-7 py-4 text-base font-semibold leading-none tracking-[0.02em] text-on-navy transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] hover:bg-on-navy hover:text-navy active:scale-[0.97] motion-reduce:active:scale-100";
+
+// Cena první schůzky, stejný řádek pod každým tlačítkem na konzultaci
+export const CONSULTATION_PRICE = "60 min – 4\u00a0500 Kč, odečte se z\u00a0auditu";
+
+// Štítek sekce se zlatou linkou, aby se sekce na mobilu vizuálně oddělily
+export function SectionLabel({ children, tone = "paper" }: { children: React.ReactNode; tone?: "paper" | "navy" }) {
+  const navy = tone === "navy";
+  return (
+    <p className={`flex items-start gap-3 font-mono text-[13px] leading-[1.5] tracking-[0.04em] ${navy ? "text-on-navy-muted" : "text-muted"}`}>
+      <span aria-hidden="true" className={`mt-[0.75em] h-px w-8 flex-none ${navy ? "bg-gold-on-navy" : "bg-gold"}`} />
+      {children}
+    </p>
+  );
+}
+
+// Katalogový štítek: mono popisek vlevo, hodnota vpravo; na mobilu popisek nad hodnotou
+export function CatalogFacts({ rows, className = "" }: { rows: [string, React.ReactNode][]; className?: string }) {
+  return (
+    <dl className={`grid grid-cols-1 border-t border-rule md:grid-cols-[minmax(104px,140px)_1fr] md:gap-x-5 ${className}`}>
+      {rows.map(([k, v]) => (
+        <div key={k} className="flex flex-col gap-0.5 border-b border-rule py-2.5 md:contents">
+          <dt className={`md:border-b md:border-rule md:py-3.5 ${LABEL}`}>{k}</dt>
+          <dd className="text-[15px] leading-[1.5] text-ink md:border-b md:border-rule md:py-3.5 md:text-base md:leading-[1.55]">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+// Závěrečná navy výzva: štítek „první krok“, velký nadpis, tlačítko na konzultaci a cena
+export function FinalCta({
+  number,
+  title,
+  children,
+}: {
+  number: string;
+  title: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  return (
+    <section className="bg-navy text-on-navy">
+      <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-7`}>
+        <SectionLabel tone="navy">{number} – první krok</SectionLabel>
+        <h2 className="max-w-[16em] font-serif text-[36px] font-light leading-[1.12] tracking-[-0.01em] text-on-navy md:text-[48px] lg:text-[60px]">
+          {title}
+        </h2>
+        {children && (
+          <p className="max-w-[30em] font-serif text-[22px] leading-[1.4] text-on-navy-2 md:text-[28px]">{children}</p>
+        )}
+        <div className="mt-4 flex flex-col items-start gap-4">
+          <Link href={CONSULTATION_HREF} className={BTN_ON_NAVY_OUTLINE}>
+            Domluvit úvodní konzultaci
+          </Link>
+          <span className="font-mono text-[15px] tracking-[0.04em] text-gold-on-navy">{CONSULTATION_PRICE}</span>
+        </div>
+      </div>
+    </section>
+  );
+}

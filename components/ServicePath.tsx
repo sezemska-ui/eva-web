@@ -11,7 +11,7 @@ const steps = [
     href: "/sluzby/strategicka-konzultace",
     short: "Šedesát minut, po kterých víte, jestli vás AI doporučuje a jestli má audit smysl.",
     side: "odečte se z auditu",
-    tag: "00 — začněte zde",
+    tag: "00 – začněte zde",
     note: "Cenu konzultace odečtu z auditu.",
     text: "Odejdete s jasnou odpovědí, jestli vás AI dnes doporučuje a jestli má audit smysl. 60 minut, přijdu s prvními zjištěními o vaší firmě.",
   },
@@ -57,7 +57,8 @@ const steps = [
 type Step = (typeof steps)[number] & { note?: string; tag?: string };
 
 // Celý řádek je odkaz: mono číslo, název s popisem, cena a poznámka vpravo
-export default function ServicePath({ compact = false }: { compact?: boolean }) {
+// tint: sekce má pozadí paper-2, zvýrazněný první krok proto dostane paper
+export default function ServicePath({ compact = false, tint = false }: { compact?: boolean; tint?: boolean }) {
   return (
     <>
       {!compact && (
@@ -68,7 +69,7 @@ export default function ServicePath({ compact = false }: { compact?: boolean }) 
       )}
       <ol className="border-b border-rule">
         {(steps as Step[]).map((s) => (
-          <li key={s.href} className={s.tag ? "border-l-2 border-t border-gold border-t-rule bg-paper-2 px-5 md:px-6" : "border-t border-rule"}>
+          <li key={s.href} className={s.tag ? `border-l-2 border-t border-gold border-t-rule ${tint ? "bg-paper" : "bg-paper-2"} px-5 md:px-6` : "border-t border-rule"}>
             <Link
               href={s.href}
               className="group grid grid-cols-1 items-baseline gap-x-8 gap-y-3 py-8 text-ink lg:gap-x-12 md:grid-cols-[140px_minmax(0,1fr)_190px] lg:grid-cols-[200px_minmax(0,1fr)_220px]"
