@@ -3,7 +3,7 @@ import { LABEL } from "./Ui";
 
 // Služby a ceny jako cesta: od konzultace po dlouhodobé budování důvěryhodnosti.
 // Používá ji úvodní stránka (krátká věta) i /sluzby (celý text). Ceny musí odpovídat JSON-LD v SiteJsonLd.tsx.
-const steps = [
+export const steps = [
   {
     label: "00",
     title: "Úvodní konzultace",
@@ -54,7 +54,7 @@ const steps = [
 ];
 
 
-type Step = (typeof steps)[number] & { note?: string; tag?: string };
+export type Step = (typeof steps)[number] & { note?: string; tag?: string };
 
 // Celý řádek je odkaz: mono číslo, název s popisem, cena a poznámka vpravo
 // tint: sekce má pozadí paper-2, zvýrazněný první krok proto dostane paper
@@ -92,23 +92,30 @@ export default function ServicePath({ compact = false, tint = false }: { compact
           </li>
         ))}
       </ol>
-      <div className="mt-12 grid grid-cols-1 gap-x-[clamp(48px,6vw,96px)] md:grid-cols-2">
-        <PriceQuestion title="Na čem cena závisí?">
-          Spodní hranice odpovídá živnostníkům a malým firmám do tří
-          zaměstnanců s jednoduchým webem. Horní hranice se týká například
-          hotelu s vícejazyčným webem, mnoha službami nebo několika
-          provozovnami. Pro větší firmy a sítě poboček připravím cenu
-          individuálně. Přesnou cenu vám vždy řeknu předem, po úvodní
-          konzultaci.
-        </PriceQuestion>
-        <PriceQuestion title="Proč jsou kroky oddělené?">
-          Nemusíte hned investovat do celého řešení. Audit vám ukáže, co a v
-          jakém pořadí má smysl řešit. Některé kroky zvládnete sami nebo s
-          webmasterem, jiné můžete nechat na později. Rozhodujete se postupně,
-          podle výsledků.
-        </PriceQuestion>
-      </div>
+      <PriceFaq className="mt-12" />
     </>
+  );
+}
+
+// Dvě otázky k cenám; na /sluzby mají vlastní sekci
+export function PriceFaq({ className = "" }: { className?: string }) {
+  return (
+    <div className={`grid grid-cols-1 gap-x-[clamp(48px,6vw,96px)] md:grid-cols-2 ${className}`}>
+      <PriceQuestion title="Na čem cena závisí?">
+        Spodní hranice odpovídá živnostníkům a malým firmám do tří
+        zaměstnanců s jednoduchým webem. Horní hranice se týká například
+        hotelu s vícejazyčným webem, mnoha službami nebo několika
+        provozovnami. Pro větší firmy a sítě poboček připravím cenu
+        individuálně. Přesnou cenu vám vždy řeknu předem, po úvodní
+        konzultaci.
+      </PriceQuestion>
+      <PriceQuestion title="Proč jsou kroky oddělené?">
+        Nemusíte hned investovat do celého řešení. Audit vám ukáže, co a v
+        jakém pořadí má smysl řešit. Některé kroky zvládnete sami nebo s
+        webmasterem, jiné můžete nechat na později. Rozhodujete se postupně,
+        podle výsledků.
+      </PriceQuestion>
+    </div>
   );
 }
 
