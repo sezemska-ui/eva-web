@@ -1,5 +1,5 @@
-import { Eyebrow, H1, H2, P, Section, CtaBox, FactBox, DashList } from "@/components/Ui";
-import { Breadcrumbs } from "@/components/Seo";
+import { DashList, FinalCta, LEAD } from "@/components/Ui";
+import { Band, ServiceHero, Text } from "@/components/ServicePage";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -12,29 +12,33 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Strategie() {
   return (
-    <>
-      <Section>
-        <Breadcrumbs items={[{ label: "Domů", href: "/" }, { label: "Služby", href: "/sluzby" }, { label: "Strategie AI viditelnosti" }]} />
-        <Eyebrow>Strategie AI viditelnosti</Eyebrow>
-        <H1>Plán, co změnit, v jakém pořadí a proč.</H1>
-        <P>
+    <div data-full-bleed>
+      <ServiceHero
+        crumbs={[{ label: "Domů", href: "/" }, { label: "Služby", href: "/sluzby" }, { label: "Strategie AI viditelnosti" }]}
+        eyebrow="Strategie AI viditelnosti"
+        title="Plán, co změnit, v jakém pořadí a proč."
+        facts={[
+          ["cena", "15 000–50 000 Kč podle rozsahu. Přesnou cenu stanovím podle výsledků auditu."],
+          ["výstup", "Podklady připravené k vložení na web a plán kroků s prioritami."],
+        ]}
+      >
+        <p className={LEAD}>
           Ze zjištění auditu připravím konkrétní podklady: co změnit na webu
           a v profilech, v jakém pořadí a proč právě tohle.
-        </P>
-        <FactBox
-          rows={[
-            ["Cena", "15 000–50 000 Kč podle rozsahu. Přesnou cenu stanovím podle výsledků auditu."],
-            ["Výstup", "Podklady připravené k vložení na web a plán kroků s prioritami."],
-          ]}
-        />
-      </Section>
+        </p>
+      </ServiceHero>
 
-      <Section>
-        <H2>Co dostanete</H2>
-        <P>
-          Strategie je rozpis opravy. Zjištění z auditu převedu na podklady, se
-          kterými můžete vy nebo váš webmaster rovnou pracovat:
-        </P>
+      <Band
+        tone="paper-2"
+        label="01 – co dostanete"
+        title="Co dostanete"
+        intro={
+          <Text>
+            Strategie je rozpis opravy. Zjištění z auditu převedu na podklady, se
+            kterými můžete vy nebo váš webmaster rovnou pracovat:
+          </Text>
+        }
+      >
         <DashList
           items={[
             "návrh struktury webu – které stránky přidat, upravit nebo sloučit,",
@@ -44,21 +48,19 @@ export default function Strategie() {
             "témata dalšího obsahu a pořadí, v jakém je zpracovat.",
           ]}
         />
-      </Section>
+      </Band>
 
-      <Section>
-        <H2>Kde chcete být doporučováni?</H2>
-        <P>
+      <Band label="02 – kde být doporučeni" title="Kde chcete být doporučováni?">
+        <Text>
           Nezačínám klíčovými slovy, ale situacemi, ve kterých se vaši
           zákazníci ptají AI. Třeba rodina, která hledá ubytování
           s programem pro děti, nebo majitel domu, který chce ověřenou firmu
           na fasádu. U každé situace řeším, co o vás AI musí vědět, aby vás
           jmenovala.
-        </P>
-      </Section>
+        </Text>
+      </Band>
 
-      <Section>
-        <H2>Strategie řeší</H2>
+      <Band tone="paper-2" label="03 – co strategie řeší" title="Strategie řeší">
         <DashList
           items={[
             "situace a dotazy, ve kterých chcete být v odpovědích AI,",
@@ -71,21 +73,18 @@ export default function Strategie() {
             "jak budeme měřit, jestli změny fungují.",
           ]}
         />
-      </Section>
+      </Band>
 
-      <Section>
-        <H2>Výstup</H2>
-        <P>
+      <Band label="04 – výstup" title="Výstup">
+        <Text>
           Hotové texty a podklady k vložení na web a plán kroků s prioritami.
           Podle něj změny provedete sami, s webmasterem, nebo v rámci implementace se mnou.
-        </P>
-      </Section>
+        </Text>
+      </Band>
 
-      <Section>
-        <CtaBox title="Máte audit. Teď potřebujete plán.">
-          Pojďme probrat, jak by mohla vypadat strategie pro vaši firmu.
-        </CtaBox>
-      </Section>
-    </>
+      <FinalCta number="05" title="Máte audit. Teď potřebujete plán.">
+        Pojďme probrat, jak by mohla vypadat strategie pro vaši firmu.
+      </FinalCta>
+    </div>
   );
 }
