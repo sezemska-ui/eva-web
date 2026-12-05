@@ -119,6 +119,16 @@ main:has(> [data-full-bleed]) {
   block-size: auto;
 }
 
+/* Služby: detail vybraného kroku cesty se plynule vymění (při omezeném pohybu okamžitě) */
+.journey-fade {
+  animation: journey-fade 260ms var(--ease-out);
+}
+
+@keyframes journey-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
