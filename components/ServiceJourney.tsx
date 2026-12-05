@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { steps, type Step } from "./ServicePath";
 
-// Cesta spolupráce na navy: pět kroků vedle sebe, pod nimi měřicí stopa a detail vybraného kroku.
-// Na mobilu kroky pod sebou, každý se rozbalí. Ceny a texty kroků bere ze ServicePath (shodují se s JSON-LD).
+// Cesta spolupráce na navy: pět kroků vedle sebe, pod nimi mapa linky (zastávky, časy, odbočky k výstupu)
+// a detail vybraného kroku. Na mobilu svislá linka, kroky pod sebou, každý se rozbalí. Ceny a texty kroků bere ze ServicePath (shodují se s JSON-LD).
 
 type Track = {
   kind: "measure" | "milestone";
   mark: string;
   when: string;
+  exit?: string;
   measure: string;
   decide: string;
 };
@@ -27,6 +28,7 @@ const TRACK: Track[] = [
     kind: "measure",
     mark: "výchozí měření",
     when: "týdny 1–3",
+    exit: "plán realizujete sami",
     measure:
       "Výchozí měření: dotazy vašich zákazníků ve třech nástrojích, odpovědi archivované jako doklad.",
     decide: "Plán realizujete sami nebo s webmasterem, nebo pokračujete strategií.",
@@ -35,6 +37,7 @@ const TRACK: Track[] = [
     kind: "milestone",
     mark: "cíle",
     when: "týdny 4–5",
+    exit: "podklady předáte webmasterovi",
     measure: "Cíle: u kterých dotazů chcete být doporučeni.",
     decide: "Podklady předáte webmasterovi, nebo pokračujete implementací.",
   },
@@ -42,6 +45,7 @@ const TRACK: Track[] = [
     kind: "measure",
     mark: "kontrolní měření",
     when: "týdny 5–8 podle webmastera, kontrolní měření cca 4 týdny po nasazení",
+    exit: "hotovo, ověřeno měřením",
     measure: "Kontrolní měření: stejné dotazy po nasazení změn.",
     decide: "Skončit, nebo pokračovat budováním důvěryhodnosti.",
   },
@@ -59,8 +63,18 @@ const ALL = steps as Step[];
 const MONO = "font-mono text-[12px] tracking-[0.04em]";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-on-navy";
 
-function Mark() {
-  return <span aria-hidden="true" className="inline-block size-2 flex-none bg-gold-on-navy" />;
+// Zastávka linky: kroužek, u měření zlatý střed, vybraná zastávka zlatý obrys
+function Station({ kind, on = false }: { kind: Track["kind"]; on?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`relative flex size-4 flex-none items-center justify-center rounded-full border-[3px] bg-navy transition-colors duration-200 motion-reduce:transition-none ${
+        on ? "border-gold-on-navy" : "border-on-navy"
+      }`}
+    >
+      {kind === "measure" && <span className="size-1.5 rounded-full bg-gold-on-navy" />}
+    </span>
+  );
 }
 
 // Štítek u kroků, kde se měří stejnými dotazy
@@ -183,21 +197,39 @@ export default function ServiceJourney() {
           })}
         </div>
 
-        {/* Časová osa: orientační čas každého kroku, u měření štítek */}
-        <div className="relative mt-8 grid grid-cols-5">
-          <span aria-hidden="true" className="absolute inset-x-0 top-[3px] h-px bg-rule-navy" />
+        {/* Mapa linky: zastávky v ose kroků, pod nimi čas a odbočka k výstupu, kde můžete skončit */}
+        <div className="relative mt-8 grid grid-cols-5" aria-hidden="true">
+          <span className="absolute left-5 right-0 top-[6.5px] h-[3px] bg-on-navy" />
+          <span className="absolute right-0 top-[3px] font-mono text-[12px] leading-none text-on-navy">→</span>
           {TRACK.map((t, i) => (
-            <div key={t.mark} className="relative flex flex-col gap-2 pr-5">
-              <span className={`w-fit ${i === active ? "outline outline-offset-2 outline-gold-on-navy" : ""}`}>
-                <Mark />
-              </span>
-              <span className={`${MONO} ${i === active ? "text-on-navy" : "text-on-navy-muted"}`}>{t.mark}</span>
-              <span className="text-[13px] leading-[1.45] text-on-navy-2">{t.when}</span>
-              {t.kind === "measure" && (
-                <span>
-                  <MeasureTag />
-                </span>
-              )}
+            <div
+              key={t.mark}
+              onClick={() => setActive(i)}
+              className="relative flex cursor-pointer flex-col pl-5 pr-4"
+            >
+              <Station kind={t.kind} on={i === active} />
+              <div
+                className={`ml-[7px] mt-1 flex flex-1 flex-col gap-2 border-l border-dashed pb-1 pl-4 pt-3 ${
+                  t.exit ? "border-on-navy-muted" : "border-transparent"
+                }`}
+              >
+                <span className={`${MONO} ${i === active ? "text-on-navy" : "text-on-navy-muted"}`}>{t.mark}</span>
+                <span className="text-[13px] leading-[1.45] text-on-navy-2">{t.when}</span>
+                {t.kind === "measure" && (
+                  <span>
+                    <MeasureTag />
+                  </span>
+                )}
+                {t.exit && (
+                  <span className="mt-auto flex items-baseline gap-2 pt-3 text-[13px] leading-[1.4] text-on-navy">
+                    <span className="-ml-4 h-px w-3 flex-none translate-y-[-4px] border-t border-dashed border-on-navy-muted" />
+                    <span>
+                      <span className={`${MONO} block text-on-navy-muted`}>výstup</span>
+                      {t.exit}
+                    </span>
+                  </span>
+                )}
+              </div>
             </div>
           ))}
         </div>
@@ -224,13 +256,14 @@ export default function ServiceJourney() {
       </div>
 
       {/* Mobil a tablet: kroky pod sebou, každý se rozbalí */}
-      <ol className="border-b border-rule-navy lg:hidden">
+      <ol className="relative lg:hidden">
+        <span aria-hidden="true" className="absolute bottom-6 left-[6.5px] top-7 w-[3px] bg-on-navy" />
         {ALL.map((step, i) => (
-          <li key={step.href} className="border-t border-rule-navy">
+          <li key={step.href} className="relative">
             <details className="price-q group" open={i === 0}>
               <summary className={`flex min-h-11 cursor-pointer items-start gap-4 py-5 ${FOCUS}`}>
-                <span className="pt-[7px]">
-                  <Mark />
+                <span className="pt-[3px]">
+                  <Station kind={TRACK[i].kind} />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className={`${MONO} text-on-navy-muted`}>
@@ -249,12 +282,18 @@ export default function ServiceJourney() {
                   +
                 </span>
               </summary>
-              <div className="flex flex-col gap-5 pb-7 pl-[26px]">
+              <div className="flex flex-col gap-5 pb-7 pl-8">
                 <p className="text-[16px] leading-[1.65] text-on-navy-2">
                   {step.text}
                   {step.note ? ` ${step.note}` : ""}
                 </p>
                 <Facts i={i} />
+                {TRACK[i].exit && (
+                  <p className="text-[15px] text-on-navy">
+                    <span className={`${MONO} mr-2 text-on-navy-muted`}>výstup</span>
+                    {TRACK[i].exit}
+                  </p>
+                )}
                 <div>
                   <DetailLink i={i} />
                 </div>
