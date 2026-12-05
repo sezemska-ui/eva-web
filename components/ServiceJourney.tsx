@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { steps, type Step } from "./ServicePath";
 
 // Cesta spolupráce na navy: jedna řada, linka se zastávkami a pod každou číslo, název, čas a cena.
@@ -12,6 +12,7 @@ type Track = {
   mark: string;
   when: string;
   exit?: string;
+  video?: boolean;
   measure: string;
   decide: string;
 };
@@ -29,6 +30,7 @@ const TRACK: Track[] = [
     mark: "výchozí měření",
     when: "týdny 1–3",
     exit: "plán realizujete sami",
+    video: true,
     measure:
       "Výchozí měření: dotazy vašich zákazníků ve třech nástrojích, odpovědi archivované jako doklad.",
     decide: "Plán realizujete sami nebo s webmasterem, nebo pokračujete strategií.",
@@ -86,6 +88,50 @@ function MeasureTag() {
   );
 }
 
+// Ukázka výstupu auditu: stejné video jako na /sluzby/ai-search-visibility-audit.
+// Náhled i video se začnou načítat, až když je přehrávač vidět; bez automatického přehrávání.
+const VIDEO = {
+  src: "/videos/ukazka-auditu-ai-viditelnosti.mp4",
+  poster: "/images/ukazka-auditu-ai-viditelnosti.webp",
+};
+
+function AuditVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <span className="flex flex-col gap-2">
+      <video
+        ref={ref}
+        controls
+        muted
+        playsInline
+        preload="none"
+        poster={visible ? VIDEO.poster : undefined}
+        aria-label="Video: ukázka webové aplikace s výsledky auditu AI viditelnosti"
+        className="aspect-video w-full border border-rule-navy bg-navy"
+      >
+        {visible && <source src={VIDEO.src} type="video/mp4" />}
+      </video>
+      <span className={`${MONO} text-on-navy-muted`}>ukázka na vymyšlené firmě</span>
+    </span>
+  );
+}
+
 // Údaje pod zastávkou: číslo, název, čas, cena, štítek měření
 function StopInfo({ i, on }: { i: number; on: boolean }) {
   const step = ALL[i];
@@ -119,6 +165,7 @@ function Detail({ i }: { i: number }) {
     ["orientační čas", t.when],
     ["pak se rozhodnete", t.decide],
     ...(t.exit ? ([["výstup", t.exit]] as [string, React.ReactNode][]) : []),
+    ...(t.video ? ([["ukázka výstupu", <AuditVideo key="v" />]] as [string, React.ReactNode][]) : []),
   ];
   return (
     <div className="journey-fade grid grid-cols-1 gap-x-[clamp(48px,6vw,96px)] gap-y-8 lg:grid-cols-2">

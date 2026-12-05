@@ -65,7 +65,7 @@ export default function Sluzby() {
         title="Pět kroků, po každém se rozhodujete vy."
         intro={
           <Text tone="navy">
-            Od konzultace k prvnímu ověřenému výsledku obvykle 2–3 měsíce.
+            Od konzultace k prvnímu ověřenému výsledku obvykle 2–3 měsíce. Cenu, čas i výstup každého kroku znáte předem.
           </Text>
         }
       >
