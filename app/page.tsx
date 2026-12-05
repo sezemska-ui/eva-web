@@ -1,13 +1,25 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
+  BODY,
+  BODY_ON_NAVY,
+  BTN_ON_NAVY_OUTLINE,
   BTN_PRIMARY,
   BTN_SECONDARY,
+  CatalogFacts,
   CONSULTATION_HREF,
+  CONSULTATION_PRICE,
+  FinalCta,
+  H2_CLASS as H2,
+  H2_ON_NAVY,
   LABEL,
-  TEXT_LINK,
+  LABEL_ON_NAVY,
+  SECTION_Y,
+  SectionLabel,
+  TWO_COLS,
   WRAP,
 } from "@/components/Ui";
+import ReviewCard from "@/components/ReviewCard";
 import RecommendationTest, {
   TEST_COUNT,
   TEST_QUERY,
@@ -20,22 +32,8 @@ import NoteList from "@/components/NoteList";
 import { latestNotes } from "@/lib/fieldNotes";
 
 const CASE_STUDY_HREF = "/field-notes/vysledky-po-31-dnech";
-// Přímý odkaz na profil firmy na Googlu s recenzemi
-const GOOGLE_REVIEWS_HREF = "https://share.google/K6dCfHNYKXWieBgiI";
-
-const H2 = "font-serif text-[32px] font-normal leading-[1.15] tracking-[-0.005em] text-ink md:text-[40px] lg:text-[48px]";
-const BODY = "max-w-[34em] text-[18px] leading-[1.7] text-ink-2";
-const SECTION_Y = "py-20 md:py-28 lg:py-40";
 // Dvojice tlačítek, která nejsou vedle sebe: stejná šířka, na mobilu přes celý řádek
 const PAIR_BTN = "w-full justify-center sm:w-auto sm:min-w-[19rem]";
-// Navy sekce: nadpisy a text #EFE9DD, odstavce #BDB6A8, štítky #9C9586, linky #22385A
-const H2_ON_NAVY = H2.replace("text-ink", "text-on-navy");
-const BODY_ON_NAVY = BODY.replace("text-ink-2", "text-on-navy-2");
-const LABEL_ON_NAVY = "font-mono text-[13px] tracking-[0.04em] text-on-navy-muted";
-// Obrysové světlé tlačítko na navy: při najetí plné světlé pozadí s navy textem
-const BTN_ON_NAVY_OUTLINE =
-  "inline-flex min-h-12 items-center border border-on-navy bg-transparent px-7 py-4 text-base font-semibold leading-none tracking-[0.02em] text-on-navy transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] hover:bg-on-navy hover:text-navy active:scale-[0.97] motion-reduce:active:scale-100";
-const TWO_COLS = "grid grid-cols-1 gap-x-[clamp(48px,6vw,96px)] gap-y-12 md:grid-cols-2";
 
 // Katalogový štítek v úvodu: pro koho, co dostanete, doložený výsledek, první krok
 const HERO_FACTS: [string, React.ReactNode][] = [
@@ -67,7 +65,7 @@ export default function Home() {
       >
         {/* Na mobilu se levý sloupec rozpustí (contents), aby šlo vyhledávání hned pod tlačítka a štítek až za něj */}
         <div className="contents md:flex md:flex-col md:gap-[26px]">
-          <p className={`max-md:order-1 ${LABEL}`}>Eva Sezemská — AI Search Strategist, Mladá Boleslav</p>
+          <p className={`max-md:order-1 ${LABEL}`}>Eva Sezemská – AI Search Strategist, Mladá Boleslav</p>
           <h1 className="font-serif text-[36px] font-light max-md:order-2 md:text-[clamp(40px,5vw,64px)] leading-[1.08] tracking-[-0.01em] text-ink">
             Zjistím, jestli vás AI doporučuje zákazníkům, a&nbsp;ukážu, co změnit.
           </h1>
@@ -77,14 +75,7 @@ export default function Home() {
             o&nbsp;zákazníka dřív, než si otevře její web.
           </p>
           {/* Na mobilu jeden sloupec: popisek nad hodnotou */}
-          <dl className="grid grid-cols-1 border-t border-rule max-md:order-6 max-md:mt-4 md:grid-cols-[minmax(104px,140px)_1fr] md:gap-x-5">
-            {HERO_FACTS.map(([k, v]) => (
-              <div key={k} className="flex flex-col gap-0.5 border-b border-rule py-2.5 md:contents">
-                <dt className={`md:border-b md:border-rule md:py-3.5 ${LABEL}`}>{k}</dt>
-                <dd className="text-[15px] leading-[1.5] text-ink md:border-b md:border-rule md:py-3.5 md:text-base md:leading-[1.55]">{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <CatalogFacts rows={HERO_FACTS} className="max-md:order-6 max-md:mt-4" />
           {/* Obě tlačítka stejně široká: na mobilu přes celou šířku, jinak podle delšího */}
           <div className="mt-1 grid grid-cols-1 gap-3 max-md:order-4 sm:w-fit sm:grid-cols-2 sm:gap-4">
             <Link href={CONSULTATION_HREF} className={`justify-center ${BTN_PRIMARY}`}>
@@ -103,7 +94,7 @@ export default function Home() {
       {/* 01 DŮKAZY: výsledek případové studie a recenze klientů */}
       <section className="bg-navy text-on-navy">
         <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
-          <SectionLabel tone="navy">01 — co říkají klienti z různých oborů</SectionLabel>
+          <SectionLabel tone="navy">01 – co říkají klienti z různých oborů</SectionLabel>
           <div className="grid grid-cols-1 items-start gap-x-[clamp(48px,6vw,96px)] gap-y-14 lg:grid-cols-2">
             {/* Portrét přes celý sloupec, karta Zápis přesahuje jen spodní okraj fotky */}
             <div className="relative max-lg:max-w-[560px]">
@@ -117,7 +108,7 @@ export default function Home() {
               />
               {/* Karta Zápis: jediný prvek se stínem */}
               <div className="relative -mt-16 ml-auto mr-4 w-[80%] border border-rule bg-paper p-5 shadow-[0_20px_50px_rgba(11,23,38,0.10)] sm:-mt-20 sm:mr-6 sm:w-[min(340px,72%)] sm:p-6">
-                <p className={LABEL}>Případová studie — fotografka, Český ráj</p>
+                <p className={LABEL}>Případová studie – fotografka, Český ráj</p>
                 <p className="mb-2.5 mt-3 font-serif text-[52px] font-light leading-none tracking-[-0.02em] text-ink sm:mt-3.5 sm:text-[72px]">
                   6 → 23
                 </p>
@@ -127,16 +118,16 @@ export default function Home() {
               </div>
             </div>
             <div className="flex flex-col gap-6">
-              <Review
+              <ReviewCard
                 quote="„Díky jejímu úsilí je můj web lépe dohledatelný…“"
                 author="Michaela Čížková"
-                meta="fotografka, Český ráj — recenze na Googlu"
+                meta="fotografka, Český ráj – recenze na Googlu"
                 studyHref={CASE_STUDY_HREF}
               />
-              <Review
+              <ReviewCard
                 quote="„Dostali jsme naprosto skvělé výsledky.“"
                 author="Lukáš Kaudl"
-                meta="Přijedeme Umyjeme, čištění fasád — Audit AI viditelnosti"
+                meta="Přijedeme Umyjeme, čištění fasád – Audit AI viditelnosti"
                 studyHref="/field-notes/jak-ai-doporucuje-firmu-na-cisteni-fasad"
               />
             </div>
@@ -147,7 +138,7 @@ export default function Home() {
       {/* 02 KDE SE ROZHODUJE */}
       <section className={`${WRAP} ${SECTION_Y} ${TWO_COLS} items-start`}>
         <div className="flex flex-col gap-6">
-          <SectionLabel>02 — kde se rozhoduje</SectionLabel>
+          <SectionLabel>02 – kde se rozhoduje</SectionLabel>
           <h2 className={H2}>Vaši zákazníci vás nehledají vždy jménem.</h2>
           <p className={BODY}>
             Tohle jsou skutečné dotazy z&nbsp;mých testů pro klienty. AI na ně
@@ -169,7 +160,7 @@ export default function Home() {
       <section className="bg-navy text-on-navy">
         <div className={`${WRAP} ${SECTION_Y} ${TWO_COLS} items-start`}>
           <div className="flex flex-col gap-6">
-            <SectionLabel tone="navy">03 — test doporučení</SectionLabel>
+            <SectionLabel tone="navy">03 – test doporučení</SectionLabel>
             <h2 className={H2_ON_NAVY}>Co se stane, když zákazník nezná vaše jméno?</h2>
             <p className={BODY_ON_NAVY}>
               Tohle je skutečný výstup {TEST_TOOL} na běžný zákaznický dotaz — bez
@@ -198,7 +189,7 @@ export default function Home() {
       {/* 04 SLUŽBY */}
       <section className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
         <div className="flex max-w-[760px] flex-col gap-6">
-          <SectionLabel>04 — SEO pro AI vyhledávání: jak vám mohu pomoci</SectionLabel>
+          <SectionLabel>04 – SEO pro AI vyhledávání: jak vám mohu pomoci</SectionLabel>
           <h2 className={H2}>Každá spolupráce začíná rozhovorem.</h2>
           <p className={BODY}>Další kroky volíte podle toho, co vám dává smysl.</p>
         </div>
@@ -209,7 +200,7 @@ export default function Home() {
           <Link href={CONSULTATION_HREF} className={`${PAIR_BTN} ${BTN_PRIMARY}`}>
             Domluvit úvodní konzultaci
           </Link>
-          <span className={LABEL}>60 min — 4&nbsp;500 Kč, odečte se z&nbsp;auditu</span>
+          <span className={LABEL}>{CONSULTATION_PRICE}</span>
           <Link href="/pro-koho" className={`sm:ml-auto ${PAIR_BTN} ${BTN_SECONDARY}`}>
             Pro koho pracuji
           </Link>
@@ -220,7 +211,7 @@ export default function Home() {
       <section className="bg-navy text-on-navy">
         <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
           <div className="flex max-w-[760px] flex-col gap-6">
-            <SectionLabel tone="navy">05 — z praxe</SectionLabel>
+            <SectionLabel tone="navy">05 – z praxe</SectionLabel>
             <h2 className={H2_ON_NAVY}>Co jsem zjistila u&nbsp;firem jako je ta vaše</h2>
             <p className={BODY_ON_NAVY}>Skutečné testy a&nbsp;výsledky z&nbsp;ubytování, řemesel a&nbsp;služeb.</p>
           </div>
@@ -244,7 +235,7 @@ export default function Home() {
           className="block aspect-[3/2] w-full object-cover"
         />
         <div className="flex flex-col gap-6">
-          <SectionLabel>06 — o autorce</SectionLabel>
+          <SectionLabel>06 – o autorce</SectionLabel>
           <h2 className={H2}>S&nbsp;kým budete mluvit</h2>
           <p className={BODY}>
             Jsem Eva Sezemská, AI Search Strategist z&nbsp;Mladé Boleslavi.
@@ -260,77 +251,9 @@ export default function Home() {
       </section>
 
       {/* 07 ZÁVĚREČNÁ VÝZVA */}
-      <section className="bg-navy text-on-navy">
-        <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-7`}>
-          <p className="font-mono text-[13px] tracking-[0.04em] text-on-navy-muted">07 — první krok</p>
-          <h2 className="max-w-[16em] font-serif text-[36px] font-light leading-[1.12] tracking-[-0.01em] text-on-navy md:text-[48px] lg:text-[60px]">
-            Otázka není, jestli jste online.
-          </h2>
-          <p className="max-w-[30em] font-serif text-[22px] leading-[1.4] text-on-navy-2 md:text-[28px]">
-            Otázka je, jestli jste tou odpovědí, kterou AI dá vašemu zákazníkovi.
-          </p>
-          <div className="mt-4 flex flex-col items-start gap-4">
-            <Link href={CONSULTATION_HREF} className={BTN_ON_NAVY_OUTLINE}>
-              Domluvit úvodní konzultaci
-            </Link>
-            <span className="font-mono text-[15px] tracking-[0.04em] text-gold-on-navy">
-              60 min — 4&nbsp;500 Kč, odečte se z&nbsp;auditu
-            </span>
-          </div>
-        </div>
-      </section>
+      <FinalCta number="07" title="Otázka není, jestli jste online.">
+        Otázka je, jestli jste tou odpovědí, kterou AI dá vašemu zákazníkovi.
+      </FinalCta>
     </div>
-  );
-}
-
-// Štítek sekce se zlatou linkou, aby se sekce na mobilu vizuálně oddělily
-function SectionLabel({ children, tone = "paper" }: { children: React.ReactNode; tone?: "paper" | "navy" }) {
-  const navy = tone === "navy";
-  return (
-    <p className={`flex items-start gap-3 font-mono text-[13px] leading-[1.5] tracking-[0.04em] ${navy ? "text-on-navy-muted" : "text-muted"}`}>
-      <span aria-hidden="true" className={`mt-[0.75em] h-px w-8 flex-none ${navy ? "bg-gold-on-navy" : "bg-gold"}`} />
-      {children}
-    </p>
-  );
-}
-
-// Citace z recenze na Googlu: podpis, odkaz na studii a na celou recenzi
-function Review({
-  quote,
-  author,
-  meta,
-  studyHref,
-}: {
-  quote: string;
-  author: string;
-  meta: string;
-  studyHref: string;
-}) {
-  return (
-    <figure className="flex flex-col gap-5 border border-rule bg-paper p-6 sm:p-8">
-      <p className="text-[20px] leading-none tracking-[0.12em] text-gold-text" aria-label="Hodnocení 5 z 5 hvězdiček">
-        ★★★★★
-      </p>
-      <blockquote className="font-serif text-[26px] leading-[1.3] text-ink md:text-[30px] lg:text-[34px]">
-        <p>{quote}</p>
-      </blockquote>
-      <figcaption className="flex flex-col gap-1 border-t border-rule pt-5">
-        <span className="text-[17px] font-semibold text-ink">{author}</span>
-        <span className={LABEL}>{meta}</span>
-      </figcaption>
-      <div className="flex flex-wrap gap-x-6 gap-y-2">
-        <Link href={studyHref} className={`py-3 text-base ${TEXT_LINK}`}>
-          Přečíst případovou studii
-        </Link>
-        <a
-          href={GOOGLE_REVIEWS_HREF}
-          target="_blank"
-          rel="noopener"
-          className="py-3 text-base font-medium text-ink-2 underline decoration-rule underline-offset-[6px] hover:text-ink hover:decoration-ink"
-        >
-          Celá recenze na Googlu
-        </a>
-      </div>
-    </figure>
   );
 }

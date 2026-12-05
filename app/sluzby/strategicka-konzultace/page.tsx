@@ -1,6 +1,8 @@
-import { Eyebrow, H1, H2, P, Photo, Section } from "@/components/Ui";
+import Image from "next/image";
+import { LEAD, StepList } from "@/components/Ui";
+import { Band, ServiceHero, Text } from "@/components/ServicePage";
+import ReviewCard from "@/components/ReviewCard";
 import ConsultationForm from "@/components/ConsultationForm";
-import { Breadcrumbs } from "@/components/Seo";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -13,120 +15,115 @@ export const metadata: Metadata = pageMetadata({
 
 export default function StrategickaKonzultace() {
   return (
-    <>
-      <Section>
-        <Breadcrumbs items={[{ label: "Domů", href: "/" }, { label: "Služby", href: "/sluzby" }, { label: "Úvodní konzultace" }]} />
-        <Eyebrow>Úvodní konzultace</Eyebrow>
-        <H1>60 minut na to, abychom zjistili, kde začít.</H1>
-        <P>
+    <div data-full-bleed>
+      <ServiceHero
+        crumbs={[{ label: "Domů", href: "/" }, { label: "Služby", href: "/sluzby" }, { label: "Úvodní konzultace" }]}
+        eyebrow="Úvodní konzultace"
+        title="60 minut na to, abychom zjistili, kde začít."
+        facts={[
+          [
+            "cena",
+            <>
+              <span className="font-serif text-[22px]">4 500 Kč</span> nejsem plátce DPH
+            </>,
+          ],
+          ["délka a forma", "60 minut · online nebo osobně"],
+          ["audit", "Pokud budete pokračovat auditem AI viditelnosti, cenu konzultace odečtu z ceny auditu."],
+        ]}
+      >
+        <p className={LEAD}>
           Někdy stačí jeden rozhovor, aby bylo jasné, kde je skutečný problém
           a jaký další krok dává smysl.
-        </P>
+        </p>
+      </ServiceHero>
 
-        <div className="mt-6 border border-rule bg-paper-2 p-5 sm:p-6">
-          <p className="mb-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="font-serif text-3xl text-ink">4 500 Kč</span>
-            <span className="text-[14px] text-ink-2">
-              nejsem plátce DPH · 60 minut · online nebo osobně
-            </span>
-          </p>
-          <p className="text-[14px] text-ink-2">
-            Pokud budete pokračovat auditem AI viditelnosti, cenu
-            konzultace odečtu z ceny auditu.
-          </p>
-        </div>
-      </Section>
-
-      <Section>
-        <H2>Proč tato cena</H2>
-        <P>
-          Na každou konzultaci se připravuji dvě až dvě a půl hodiny předem.
-          Projdu váš web, profil na Googlu a otestuji, jak vás dnes vidí AI. Na
-          schůzku tak nepřicházím s prázdnýma rukama, ale s prvními zjištěními
-          o vaší firmě.
-        </P>
-        <Photo
+      <Band
+        tone="paper-2"
+        label="01 – proč tato cena"
+        title="Proč tato cena"
+        intro={
+          <Text>
+            Na každou konzultaci se připravuji dvě až dvě a půl hodiny předem.
+            Projdu váš web, profil na Googlu a otestuji, jak vás dnes vidí AI. Na
+            schůzku tak nepřicházím s prázdnýma rukama, ale s prvními zjištěními
+            o vaší firmě.
+          </Text>
+        }
+      >
+        <Image
           src="/images/konzultace-priprava.webp"
           alt="Eva Sezemská, AI Search Strategist, při přípravě na konzultaci: poznámkový blok, káva a notebook na stole"
           width={680}
           height={533}
-          maxWidth={560}
+          sizes="(max-width: 768px) 100vw, 560px"
+          className="h-auto w-full max-w-[560px]"
         />
-      </Section>
+      </Band>
 
-      <Section>
-        <H2>Konzultace je vždy první krok</H2>
-        <P>
+      <Band label="02 – vždy první krok" title="Konzultace je vždy první krok">
+        <Text>
           Zjistíme, kde je skutečný problém a jaký další krok dává smysl. A obě
           strany zjistíme, jestli si sedneme. Pokud vám nebudu umět pomoct,
           řeknu vám to rovnou.
-        </P>
-      </Section>
+        </Text>
+      </Band>
 
-      <Section>
-        <H2>Pro koho je konzultace vhodná</H2>
-        <P>
+      <Band tone="paper-2" label="03 – pro koho" title="Pro koho je konzultace vhodná">
+        <Text>
           Pokud si nejste jistí, zda potřebujete Audit, Strategii nebo rovnou
           Implementaci, konzultace vám pomůže se zorientovat dřív, než do
           něčeho investujete.
-        </P>
-      </Section>
+        </Text>
+      </Band>
 
-      <Section>
-        <H2>Co se v hodině stane</H2>
-        <div className="flex flex-col gap-4">
-          {[
-            ["01", "Popíšete mi svou situaci a to, co vás trápí."],
-            ["02", "Podívám se s vámi na to, jak vás dnes vidí vyhledávače a AI."],
-            ["03", "Doporučím, jaký další krok dává v tuto chvíli smysl."],
-          ].map(([n, t]) => (
-            <div key={n} className="flex gap-4 border-b border-rule pb-4 last:border-b-0">
-              <span className="font-mono text-[13px] text-muted">{n}</span>
-              <span className="text-[15px] text-ink-2">{t}</span>
-            </div>
-          ))}
+      <Band label="04 – průběh hodiny" title="Co se v hodině stane">
+        <StepList
+          steps={[
+            "Popíšete mi svou situaci a to, co vás trápí.",
+            "Podívám se s vámi na to, jak vás dnes vidí vyhledávače a AI.",
+            "Doporučím, jaký další krok dává v tuto chvíli smysl.",
+          ]}
+        />
+      </Band>
+
+      <Band tone="navy" split={false} label="05 – recenze">
+        <div className="max-w-[760px]">
+          <ReviewCard
+            long
+            author="Michaela Čížková"
+            meta="fotografka"
+            googleLabel="recenze na Googlu"
+            quote={
+              <>
+                <p>
+                  „S Evou Sezemskou jsem spolupracovala na vylepšení svého webu a
+                  její práci mohu jedině doporučit. Díky jejím odborným znalostem v
+                  oblasti SEO, AI Search a optimalizace webu se jí podařilo společně
+                  s IT specialistou dotáhnout můj web k dokonalosti.
+                </p>
+                <p>
+                  Velmi oceňuji její profesionalitu, flexibilitu, pracovitost a
+                  důraz na každý detail. Čas věnovaný spolupráci byl vždy maximálně
+                  efektivně využitý a výsledky její práce mají skutečný přínos pro
+                  mé podnikání. Díky jejímu úsilí je můj web lépe dohledatelný a mám
+                  větší šanci oslovit nové klienty.
+                </p>
+                <p>
+                  Pokud hledáte někoho, kdo své práci opravdu rozumí, přemýšlí nad
+                  věcmi v souvislostech a odvádí svou práci s maximální péčí, Evu
+                  mohu jedině doporučit. Děkuji za skvělou spolupráci! :)“
+                </p>
+              </>
+            }
+          />
         </div>
-      </Section>
+      </Band>
 
-      <Section>
-        <figure className="border-l-2 border-rule bg-paper-2 px-5 py-5 sm:px-6">
-          <blockquote className="flex flex-col gap-3 text-[17px] leading-relaxed text-ink-2">
-            <p>
-              „S Evou Sezemskou jsem spolupracovala na vylepšení svého webu a
-              její práci mohu jedině doporučit. Díky jejím odborným znalostem v
-              oblasti SEO, AI Search a optimalizace webu se jí podařilo společně
-              s IT specialistou dotáhnout můj web k dokonalosti.
-            </p>
-            <p>
-              Velmi oceňuji její profesionalitu, flexibilitu, pracovitost a
-              důraz na každý detail. Čas věnovaný spolupráci byl vždy maximálně
-              efektivně využitý a výsledky její práce mají skutečný přínos pro
-              mé podnikání. Díky jejímu úsilí je můj web lépe dohledatelný a mám
-              větší šanci oslovit nové klienty.
-            </p>
-            <p>
-              Pokud hledáte někoho, kdo své práci opravdu rozumí, přemýšlí nad
-              věcmi v souvislostech a odvádí svou práci s maximální péčí, Evu
-              mohu jedině doporučit. Děkuji za skvělou spolupráci! :)“
-            </p>
-          </blockquote>
-          <figcaption className="mt-4 font-mono text-[12px] text-muted">
-            Michaela Čížková, fotografka ·{" "}
-            <a
-              href="https://share.google/K6dCfHNYKXWieBgiI"
-              target="_blank"
-              rel="noopener"
-              className="underline decoration-rule underline-offset-4 hover:text-ink-2 hover:decoration-ink"
-            >
-              recenze na Googlu
-            </a>
-          </figcaption>
-        </figure>
-      </Section>
-
-      <Section>
-        <ConsultationForm />
-      </Section>
-    </>
+      <Band split={false} label="06 – první krok">
+        <div className="max-w-[760px]">
+          <ConsultationForm />
+        </div>
+      </Band>
+    </div>
   );
 }
