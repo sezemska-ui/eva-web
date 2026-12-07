@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   BODY,
-  CatalogFacts,
+  BODY_ON_NAVY,
   FinalCta,
   H2_CLASS,
+  H2_ON_NAVY,
   LABEL,
+  LABEL_ON_NAVY,
   LEAD,
   SECTION_Y,
   SectionLabel,
@@ -39,7 +41,7 @@ const groups: {
   caseLink?: GroupLink;
   start: GroupLink[];
   price: string;
-  tone: "paper" | "paper-2";
+  tone: "paper-2" | "navy";
 }[] = [
   {
     n: "01",
@@ -78,7 +80,7 @@ const groups: {
       { label: "Audit AI viditelnosti", href: "/sluzby/ai-search-visibility-audit" },
       { label: "Budování důvěryhodnosti", href: "/sluzby/digital-authority" },
     ],
-    tone: "paper",
+    tone: "navy",
   },
   {
     n: "03",
@@ -113,6 +115,8 @@ const notFor = [
 
 const linkClass =
   "text-ink underline decoration-rule underline-offset-4 transition-colors duration-200 hover:decoration-ink";
+const linkClassNavy =
+  "text-on-navy underline decoration-on-navy-muted underline-offset-4 transition-colors duration-200 hover:decoration-on-navy";
 
 // Rozcestník v úvodu: tři skupiny jako velké řádky s odkazem na svou sekci
 function GroupIndex() {
@@ -141,32 +145,79 @@ function GroupIndex() {
   );
 }
 
-function Group({ g }: { g: (typeof groups)[number] }) {
+// Dotaz zákazníka jako okno vyhledávání v AI: kdo píše, dotaz a blikající kurzor jako ve znaku ES|
+function AskBox({ who, ask, navy }: { who: string; ask: string; navy: boolean }) {
   return (
-    <section id={g.id} className={`scroll-mt-16 ${g.tone === "paper-2" ? "bg-paper-2" : ""}`}>
+    <figure
+      className={`flex flex-col gap-4 border p-6 md:p-8 ${navy ? "border-rule-navy bg-navy-2" : "border-rule bg-paper"}`}
+    >
+      <figcaption className={navy ? LABEL_ON_NAVY : LABEL}>{who}</figcaption>
+      <blockquote
+        className={`font-serif text-[24px] font-light leading-[1.3] md:text-[clamp(26px,2.4vw,32px)] ${navy ? "text-on-navy" : "text-ink"}`}
+      >
+        {ask}
+        <span aria-hidden="true" className={`es-cursor ${navy ? "!bg-gold-on-navy" : ""}`} />
+      </blockquote>
+    </figure>
+  );
+}
+
+// Katalogová karta vpravo: na co se dívám, z praxe, kde začít a výraznější orientační cena
+function FactsCard({ rows, price, navy }: { rows: [string, React.ReactNode][]; price: string; navy: boolean }) {
+  const label = navy ? LABEL_ON_NAVY : LABEL;
+  const rule = navy ? "border-rule-navy" : "border-rule";
+  return (
+    <dl className={`flex flex-col border p-6 md:mt-11 md:p-8 ${rule} ${navy ? "bg-navy-2" : "bg-paper"}`}>
+      {rows.map(([k, v], i) => (
+        <div key={k} className={`flex flex-col gap-1 py-4 ${i > 0 ? `border-t ${rule}` : "pt-0"}`}>
+          <dt className={label}>{k}</dt>
+          <dd className={`text-[15px] leading-[1.55] md:text-base ${navy ? "text-on-navy" : "text-ink"}`}>{v}</dd>
+        </div>
+      ))}
+      <div className={`flex flex-col gap-1 border-t pt-5 ${rule}`}>
+        <dt className={label}>orientační cena</dt>
+        <dd className={`font-serif text-[22px] leading-[1.3] md:text-[24px] ${navy ? "text-on-navy" : "text-ink"}`}>{price}</dd>
+      </div>
+    </dl>
+  );
+}
+
+function Group({ g }: { g: (typeof groups)[number] }) {
+  const navy = g.tone === "navy";
+  const link = navy ? linkClassNavy : linkClass;
+  // Prostřední skupina má strany prohozené, aby se sekce neopakovaly stejně
+  const flip = navy;
+  return (
+    <section id={g.id} className={`scroll-mt-16 ${navy ? "bg-navy" : "bg-paper-2"}`}>
       <div className={`${WRAP} ${SECTION_Y} ${TWO_COLS} items-start`}>
-        <div className="flex max-w-[760px] flex-col gap-6">
-          <SectionLabel>
+        <div className={`flex max-w-[760px] flex-col gap-6 ${flip ? "md:order-2" : ""}`}>
+          <SectionLabel tone={navy ? "navy" : "paper"}>
             {g.n} – {g.label}
           </SectionLabel>
-          <h2 className={H2_CLASS}>{g.title}</h2>
-          <div className="flex flex-col gap-4 pt-2">
-            {g.who && <p className={LABEL}>{g.who}</p>}
-            <p className="border-l-2 border-gold pl-5 font-serif text-[24px] font-light leading-[1.3] text-ink md:text-[clamp(26px,2.4vw,32px)]">
-              {g.ask}
-            </p>
-            <p className={BODY}>{g.rest}</p>
+          <h2 className={navy ? H2_ON_NAVY : H2_CLASS}>{g.title}</h2>
+          <div className="flex flex-col gap-5 pt-2">
+            {g.who ? (
+              <AskBox who={g.who} ask={g.ask} navy={navy} />
+            ) : (
+              <p
+                className={`border-l-2 pl-5 font-serif text-[24px] font-light leading-[1.3] md:text-[clamp(26px,2.4vw,32px)] ${navy ? "border-gold-on-navy text-on-navy" : "border-gold text-ink"}`}
+              >
+                {g.ask}
+              </p>
+            )}
+            <p className={navy ? BODY_ON_NAVY : BODY}>{g.rest}</p>
           </div>
         </div>
-        <CatalogFacts
-          className="md:mt-11"
+        <FactsCard
+          navy={navy}
+          price={g.price}
           rows={[
             ["na co se dívám", g.focus],
             ...(g.caseLink
               ? [
                   [
                     "z praxe",
-                    <Link key="c" href={g.caseLink.href} className={linkClass}>
+                    <Link key="c" href={g.caseLink.href} className={link}>
                       {g.caseLink.label}
                     </Link>,
                   ] as [string, React.ReactNode],
@@ -177,15 +228,14 @@ function Group({ g }: { g: (typeof groups)[number] }) {
               <>
                 {g.start.map((s, i) => (
                   <span key={s.href}>
-                    {i > 0 && <span className="text-muted">, dlouhodobě </span>}
-                    <Link href={s.href} className={linkClass}>
+                    {i > 0 && <span className={navy ? "text-on-navy-muted" : "text-muted"}>, dlouhodobě </span>}
+                    <Link href={s.href} className={link}>
                       {s.label}
                     </Link>
                   </span>
                 ))}
               </>,
             ],
-            ["orientační cena", g.price],
           ]}
         />
       </div>
