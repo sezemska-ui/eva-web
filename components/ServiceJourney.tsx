@@ -90,13 +90,13 @@ function MeasureTag() {
 
 // Ukázka výstupu auditu: stejné video jako na /sluzby/ai-search-visibility-audit.
 // Náhled i video se začnou načítat, až když je přehrávač vidět; bez automatického přehrávání.
-// V detailu je přehrávač malý, proto se po spuštění otevře přes celou obrazovku (iPhone: nativní přehrávač).
+// Na desktopu jde tlačítkem zvětšit přes celou šířku detailu (jako kino režim na YouTube); prvek videa zůstává stejný, takže přehrávání nepřeruší.
 const VIDEO = {
   src: "/videos/ukazka-auditu-ai-viditelnosti.mp4",
   poster: "/images/ukazka-auditu-ai-viditelnosti.webp",
 };
 
-function AuditVideo() {
+function AuditVideo({ wide, onToggle }: { wide: boolean; onToggle: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -114,23 +114,21 @@ function AuditVideo() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  // Při spuštění zvětšit na celou obrazovku; prohlížeč to dovolí, protože spuštění přišlo z kliknutí
-  function onPlay() {
-    const v = ref.current as
-      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void; webkitDisplayingFullscreen?: boolean })
-      | null;
-    if (!v || document.fullscreenElement || v.webkitDisplayingFullscreen) return;
-    if (v.requestFullscreen) {
-      v.requestFullscreen().catch(() => {});
-    } else if (v.webkitEnterFullscreen) {
-      v.webkitEnterFullscreen();
-    }
-  }
   return (
     <span className="flex flex-col gap-2">
+      <span className="flex items-center justify-between gap-4">
+        <span className={`${MONO} text-on-navy-muted`}>ukázka výstupu</span>
+        <button
+          type="button"
+          aria-pressed={wide}
+          onClick={onToggle}
+          className={`hidden min-h-11 items-center px-1 font-mono text-[12px] tracking-[0.04em] text-on-navy underline decoration-on-navy-muted underline-offset-4 transition-colors duration-150 hover:decoration-on-navy lg:inline-flex ${FOCUS}`}
+        >
+          {wide ? "menší video" : "větší video"}
+        </button>
+      </span>
       <video
         ref={ref}
-        onPlay={onPlay}
         controls
         muted
         playsInline
@@ -165,6 +163,7 @@ function StopInfo({ i, on }: { i: number; on: boolean }) {
 
 // Detail kroku: text, katalogový štítek (cena, co se měří, orientační čas, pak se rozhodnete, výstup) a odkaz
 function Detail({ i }: { i: number }) {
+  const [wide, setWide] = useState(false);
   const s = ALL[i];
   const t = TRACK[i];
   const rows: [string, React.ReactNode][] = [
@@ -179,7 +178,6 @@ function Detail({ i }: { i: number }) {
     ["orientační čas", t.when],
     ["pak se rozhodnete", t.decide],
     ...(t.exit ? ([["výstup", t.exit]] as [string, React.ReactNode][]) : []),
-    ...(t.video ? ([["ukázka výstupu", <AuditVideo key="v" />]] as [string, React.ReactNode][]) : []),
   ];
   return (
     <div className="journey-fade grid grid-cols-1 gap-x-[clamp(48px,6vw,96px)] gap-y-8 lg:grid-cols-2">
@@ -208,6 +206,11 @@ function Detail({ i }: { i: number }) {
           </div>
         ))}
       </dl>
+      {t.video && (
+        <div className={wide ? "lg:col-span-2" : "lg:col-start-2"}>
+          <AuditVideo wide={wide} onToggle={() => setWide((w) => !w)} />
+        </div>
+      )}
     </div>
   );
 }
