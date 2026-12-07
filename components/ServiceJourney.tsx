@@ -90,7 +90,6 @@ function MeasureTag() {
 
 // Ukázka výstupu auditu: stejné video jako na /sluzby/ai-search-visibility-audit.
 // Náhled i video se začnou načítat, až když je přehrávač vidět; bez automatického přehrávání.
-// V detailu je přehrávač malý, proto se po spuštění otevře přes celou obrazovku (iPhone: nativní přehrávač).
 const VIDEO = {
   src: "/videos/ukazka-auditu-ai-viditelnosti.mp4",
   poster: "/images/ukazka-auditu-ai-viditelnosti.webp",
@@ -114,23 +113,10 @@ function AuditVideo() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  // Při spuštění zvětšit na celou obrazovku; prohlížeč to dovolí, protože spuštění přišlo z kliknutí
-  function onPlay() {
-    const v = ref.current as
-      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void; webkitDisplayingFullscreen?: boolean })
-      | null;
-    if (!v || document.fullscreenElement || v.webkitDisplayingFullscreen) return;
-    if (v.requestFullscreen) {
-      v.requestFullscreen().catch(() => {});
-    } else if (v.webkitEnterFullscreen) {
-      v.webkitEnterFullscreen();
-    }
-  }
   return (
     <span className="flex flex-col gap-2">
       <video
         ref={ref}
-        onPlay={onPlay}
         controls
         muted
         playsInline
