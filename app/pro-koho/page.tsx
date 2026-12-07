@@ -37,10 +37,11 @@ const groups: {
   who?: string;
   ask: string;
   rest: string;
-  focus: string;
+  find: string[];
   caseLink?: GroupLink;
   start: GroupLink[];
   price: string;
+  priceNote: string;
   tone: "paper-2" | "navy";
 }[] = [
   {
@@ -51,13 +52,17 @@ const groups: {
     who: "Host napíše",
     ask: "„chceme s dětmi na víkend do Českého ráje, doporuč nám ubytování“.",
     rest: "AI odpoví několika jmény a ke každému přidá vlastní popis. V mém testu dávala párům hlavně hotely, rodinám penziony, a občas se spletla v tom, komu je podnik určený.",
-    focus:
-      "Jestli vás AI řadí ke správnému typu hosta, co o vás píše a odkud to bere: web, Profil firmy na Googlu, rezervační portály, recenze a katalogy.",
+    find: [
+      "ke kterému typu hosta vás AI řadí",
+      "co o vás píše a jestli to sedí",
+      "odkud to bere: web, Google, portály, recenze",
+    ],
     caseLink: {
       label: "Páry dostanou hotel, rodiny penzion: 30 odpovědí AI z Českého ráje",
       href: "/field-notes/ai-ubytovani-cesky-raj-pary-a-rodiny",
     },
-    price: "audit obvykle 20 000–30 000 Kč.",
+    price: "20 000–30 000 Kč",
+    priceNote: "audit obvykle",
     start: [{ label: "Audit AI viditelnosti", href: "/sluzby/ai-search-visibility-audit" }],
     tone: "paper-2",
   },
@@ -69,13 +74,17 @@ const groups: {
     who: "Zákazník napíše",
     ask: "„doporuč mi ověřenou firmu na čištění fasády“,",
     rest: "nebo se rovnou zeptá „je tahle firma spolehlivá?“. Odpověď se skládá z map, recenzí, katalogů a vašeho webu. Stačí, aby si tyto zdroje protiřečily, a doporučení dostane někdo jiný.",
-    focus:
-      "Profil firmy na Googlu, mapy, recenze, katalogy, reference a to, jestli všude říkají totéž co váš web.",
+    find: [
+      "jestli vás AI doporučí, když se zákazník ptá na vaši službu",
+      "kde si mapy, recenze, katalogy a web protiřečí",
+      "co sjednotit, aby všude stálo totéž",
+    ],
     caseLink: {
       label: "Jak AI vyhledávače doporučují firmu na čištění fasád",
       href: "/field-notes/jak-ai-doporucuje-firmu-na-cisteni-fasad",
     },
-    price: "audit obvykle 20 000–40 000 Kč podle počtu služeb a lokalit.",
+    price: "20 000–40 000 Kč",
+    priceNote: "audit obvykle, podle počtu služeb a lokalit",
     start: [
       { label: "Audit AI viditelnosti", href: "/sluzby/ai-search-visibility-audit" },
       { label: "Budování důvěryhodnosti", href: "/sluzby/digital-authority" },
@@ -89,13 +98,17 @@ const groups: {
     title: "Živnostníci a osobní značky",
     ask: "Vaší značkou je vaše jméno, třeba jako fotografka nebo poradce.",
     rest: "AI vás ale může zaměnit s někým jiným, nebo neví, čím se živíte a kde působíte.",
-    focus:
-      "Jestli systémy chápou, kdo jste, co děláte a kde. A jestli pro to existují důkazy i mimo váš web.",
+    find: [
+      "jestli si vás AI neplete s někým jiným",
+      "jestli ví, čím se živíte a kde působíte",
+      "jaké důkazy o vás chybí mimo váš web",
+    ],
     caseLink: {
       label: "Jak AI zaměnila identitu mé klientky",
       href: "/field-notes/proc-ai-zamenila-identitu",
     },
-    price: "audit obvykle kolem 20 000 Kč.",
+    price: "kolem 20 000 Kč",
+    priceNote: "audit obvykle",
     start: [{ label: "Úvodní konzultace (60 minut)", href: "/sluzby/strategicka-konzultace" }],
     tone: "paper-2",
   },
@@ -162,8 +175,18 @@ function AskBox({ who, ask, navy }: { who: string; ask: string; navy: boolean })
   );
 }
 
-// Katalogová karta vpravo: na co se dívám, z praxe, kde začít a výraznější orientační cena
-function FactsCard({ rows, price, navy }: { rows: [string, React.ReactNode][]; price: string; navy: boolean }) {
+// Katalogová karta vpravo: co zjistíte, kde začít a výraznější orientační cena
+function FactsCard({
+  rows,
+  price,
+  priceNote,
+  navy,
+}: {
+  rows: [string, React.ReactNode][];
+  price: string;
+  priceNote: string;
+  navy: boolean;
+}) {
   const label = navy ? LABEL_ON_NAVY : LABEL;
   const rule = navy ? "border-rule-navy" : "border-rule";
   return (
@@ -176,7 +199,10 @@ function FactsCard({ rows, price, navy }: { rows: [string, React.ReactNode][]; p
       ))}
       <div className={`flex flex-col gap-1 border-t pt-5 ${rule}`}>
         <dt className={label}>orientační cena</dt>
-        <dd className={`font-serif text-[22px] leading-[1.3] md:text-[24px] ${navy ? "text-on-navy" : "text-ink"}`}>{price}</dd>
+        <dd className="flex flex-col gap-1">
+          <span className={`font-serif text-[24px] leading-[1.25] md:text-[28px] ${navy ? "text-on-navy" : "text-ink"}`}>{price}</span>
+          <span className={`text-[14px] ${navy ? "text-on-navy-muted" : "text-muted"}`}>{priceNote}</span>
+        </dd>
       </div>
     </dl>
   );
@@ -206,23 +232,34 @@ function Group({ g }: { g: (typeof groups)[number] }) {
               </p>
             )}
             <p className={navy ? BODY_ON_NAVY : BODY}>{g.rest}</p>
+            {g.caseLink && (
+              <p className="flex flex-col gap-1 pt-1">
+                <span className={navy ? LABEL_ON_NAVY : LABEL}>z praxe</span>
+                <Link href={g.caseLink.href} className={`self-start text-base ${link}`}>
+                  {g.caseLink.label}
+                </Link>
+              </p>
+            )}
           </div>
         </div>
         <FactsCard
           navy={navy}
           price={g.price}
+          priceNote={g.priceNote}
           rows={[
-            ["na co se dívám", g.focus],
-            ...(g.caseLink
-              ? [
-                  [
-                    "z praxe",
-                    <Link key="c" href={g.caseLink.href} className={link}>
-                      {g.caseLink.label}
-                    </Link>,
-                  ] as [string, React.ReactNode],
-                ]
-              : []),
+            [
+              "co zjistíte",
+              <ul key="f" className="flex flex-col gap-1.5">
+                {g.find.map((f) => (
+                  <li key={f} className="flex gap-2.5">
+                    <span aria-hidden="true" className={navy ? "text-gold-on-navy" : "text-gold"}>
+                      –
+                    </span>
+                    {f}
+                  </li>
+                ))}
+              </ul>,
+            ],
             [
               "kde začít",
               <>
