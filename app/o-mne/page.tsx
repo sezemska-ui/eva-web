@@ -5,6 +5,7 @@ import {
   BODY_ON_NAVY,
   FinalCta,
   H2_CLASS,
+  H2_ON_NAVY,
   LABEL,
   LEAD,
   SECTION_Y,
@@ -14,6 +15,7 @@ import {
   WRAP,
 } from "@/components/Ui";
 import { Band, ServiceHero } from "@/components/ServicePage";
+import ProofCounter from "@/components/ProofCounter";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -25,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // Osobní stránka: velký portrét, navy manifest, důkaz v číslech a vizitka jako katalogový zápis.
-// Rytmus: úvod světlý, 01 navy, 02 béžová, 03 světlá, 04 béžová, 05 světlá, 06 béžová, 07 navy.
+// Rytmus: úvod světlý, 01 béžová, 02 světlá, 03 navy, 04 béžová, 05 světlá, 06 béžová, 07 navy.
 
 const CARD: [string, string][] = [
   ["jméno", "Eva Sezemská"],
@@ -116,7 +118,7 @@ function Chain() {
         <li key={c.word} className="relative flex items-start gap-4 md:flex-col md:gap-5">
           <span
             aria-hidden="true"
-            className={`relative z-10 mt-1 size-[15px] flex-none rounded-full border-2 bg-paper-2 md:mt-0 ${
+            className={`relative z-10 mt-1 size-[15px] flex-none rounded-full border-2 bg-paper md:mt-0 ${
               i === CHAIN.length - 1 ? "border-gold bg-gold" : "border-ink"
             }`}
           />
@@ -150,28 +152,38 @@ export default function OMne() {
         <Card />
       </ServiceHero>
 
-      {/* 01 – manifest na navy */}
-      <section className="bg-navy text-on-navy">
-        <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
-          <SectionLabel tone="navy">01 – jak to vidím</SectionLabel>
-          <h2 className="max-w-[18em] font-serif text-[38px] font-light leading-[1.1] tracking-[-0.01em] text-on-navy md:text-[56px] lg:text-[72px]">
+      {/* 01 – manifest */}
+      <section className="bg-paper-2">
+        <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
+          <SectionLabel>01 – jak to vidím</SectionLabel>
+          <h2 className="max-w-[18em] font-serif text-[38px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[56px] lg:text-[72px]">
             Když zákazník zná vaše jméno, je pozdě.
           </h2>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-[clamp(48px,6vw,96px)]">
-            <p className={BODY_ON_NAVY}>
-              Pokud zákazník hledá přímo vaši firmu, už o vás pravděpodobně ví.
-              Zajímavější je okamžik předtím — když hledá hotel, specialistu,
-              řešení, když se ptá, koho by měl vybrat.
-            </p>
-            <p className="font-serif text-[24px] leading-[1.35] text-on-navy md:text-[28px]">
-              A potom: koho mu vyhledávač doporučí? To je přesně moje území.
-            </p>
+          <div className={`${TWO_COLS} items-end`}>
+            <div className="flex flex-col gap-6">
+              <p className={BODY}>
+                Pokud zákazník hledá přímo vaši firmu, už o vás pravděpodobně ví.
+                Zajímavější je okamžik předtím — když hledá hotel, specialistu,
+                řešení, když se ptá, koho by měl vybrat.
+              </p>
+              <p className="border-l-2 border-gold pl-5 font-serif text-[24px] leading-[1.35] text-ink md:text-[28px]">
+                A potom: koho mu vyhledávač doporučí? To je přesně moje území.
+              </p>
+            </div>
+            <Image
+              src="/images/zapisnik.jpg"
+              alt="Eva Sezemská si při práci zapisuje poznámky do zápisníku"
+              width={800}
+              height={1200}
+              sizes="(max-width: 768px) 100vw, 560px"
+              className="aspect-[4/5] w-full object-cover"
+            />
           </div>
         </div>
       </section>
 
       {/* 02 – co dělám */}
-      <section className="bg-paper-2">
+      <section>
         <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-14`}>
           <div className="flex max-w-[760px] flex-col gap-6">
             <SectionLabel>02 – co vlastně dělám</SectionLabel>
@@ -185,52 +197,31 @@ export default function OMne() {
         </div>
       </section>
 
-      {/* 03 – důkaz v číslech */}
-      <section>
+      {/* 03 – důkaz v číslech na navy, mřížka se po zobrazení doplní */}
+      <section className="bg-navy text-on-navy">
         <div className={`${WRAP} ${SECTION_Y} ${TWO_COLS} items-center`}>
           <div className="flex flex-col gap-6">
-            <SectionLabel>03 – z praxe</SectionLabel>
-            <h2 className={H2_CLASS}>Dobrá pověst se do AI sama nepřenese.</h2>
-            <p className={BODY}>
+            <SectionLabel tone="navy">03 – z praxe</SectionLabel>
+            <h2 className={H2_ON_NAVY}>Dobrá pověst se do AI sama nepřenese.</h2>
+            <p className={BODY_ON_NAVY}>
               Firma může mít roky zkušeností a stovky spokojených zákazníků,
               a AI o tom přesto nemusí vědět. Fotografku z Českého ráje, se
               kterou jsem pracovala, AI na začátku doporučila jen v 6 z 30
               dotazů a jednou ji zaměnila s jinou osobou.
             </p>
-            <div className="flex items-end gap-6 border-y border-rule py-6 md:gap-10">
-              <div className="flex flex-col gap-1">
-                <span className={LABEL}>na začátku</span>
-                <span className="font-serif text-[48px] font-light leading-none text-muted md:text-[64px]">
-                  6<span className="text-[20px] md:text-[24px]"> z 30</span>
-                </span>
-              </div>
-              <span aria-hidden="true" className="pb-3 font-serif text-[28px] text-muted">
-                →
-              </span>
-              <div className="flex flex-col gap-1">
-                <span className={LABEL}>po 31 dnech</span>
-                <span className="font-serif text-[48px] font-light leading-none text-ink md:text-[64px]">
-                  23<span className="text-[20px] md:text-[24px]"> z 30</span>
-                </span>
-              </div>
-            </div>
-            <p className={BODY}>
+            <p className={BODY_ON_NAVY}>
               AI potřebuje vaši pověst vidět: na webu, v recenzích, v katalozích
               a ve zmínkách na jiných webech. Hledám, kde chybí, a pomáhám ji
               doplnit. U fotografky to po 31 dnech bylo 23 z 30.
             </p>
-            <Link href="/field-notes/vysledky-po-31-dnech" className={`self-start ${TEXT_LINK}`}>
+            <Link
+              href="/field-notes/vysledky-po-31-dnech"
+              className="self-start font-semibold text-on-navy underline decoration-on-navy-muted underline-offset-[6px] transition-colors duration-200 hover:decoration-on-navy"
+            >
               Případová studie: od záměny identity k 23 z 30 doporučení
             </Link>
           </div>
-          <Image
-            src="/images/zapisnik.jpg"
-            alt="Eva Sezemská si při práci zapisuje poznámky do zápisníku"
-            width={800}
-            height={1200}
-            sizes="(max-width: 768px) 100vw, 560px"
-            className="aspect-[4/5] w-full object-cover"
-          />
+          <ProofCounter />
         </div>
       </section>
 
