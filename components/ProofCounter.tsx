@@ -2,40 +2,54 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Důkaz v číslech na navy: 30 testů jako mřížka, po zobrazení se doplní z 6 na 23 a číslo napočítá.
-// Bez JavaScriptu a při omezení animací se rovnou ukáže konečný stav.
+// Důkaz v číslech na navy: 30 testů jako mřížka. Když se sekce objeví, čtverečky naskakují jeden po druhém:
+// nejdřív 6 doporučení na začátku, po krátké pauze přibývají další až na 23 a velké číslo počítá s nimi.
+// Animace se spustí znovu při každém návratu k sekci. Bez JavaScriptu a při omezení animací je vidět rovnou konečný stav.
 
 const TOTAL = 30;
 const FROM = 6;
 const TO = 23;
-const DURATION = 1400;
+const PHASE1 = 600; // naskočí prvních 6
+const PAUSE = 450;
+const PHASE2 = 1900; // přibude 17 dalších
+
+const easeOut = (p: number) => 1 - Math.pow(1 - p, 3);
+
+function countAt(t: number) {
+  if (t <= 0) return 0;
+  if (t < PHASE1) return Math.ceil((FROM * t) / PHASE1);
+  const t2 = t - PHASE1 - PAUSE;
+  if (t2 <= 0) return FROM;
+  if (t2 >= PHASE2) return TO;
+  return FROM + Math.round((TO - FROM) * easeOut(t2 / PHASE2));
+}
 
 export default function ProofCounter() {
   const ref = useRef<HTMLDivElement>(null);
-  const [n, setN] = useState(TO);
+  const [shown, setShown] = useState(TO);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Začít od výchozího stavu jen tehdy, když sekce ještě není vidět
-    const r = el.getBoundingClientRect();
-    if (r.top < window.innerHeight && r.bottom > 0) return;
-    setN(FROM);
     let raf = 0;
+    setShown(0);
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        const start = performance.now() + 300;
-        const tick = (t: number) => {
-          const p = Math.min(1, Math.max(0, (t - start) / DURATION));
-          const eased = 1 - Math.pow(1 - p, 3);
-          setN(Math.round(FROM + (TO - FROM) * eased));
-          if (p < 1) raf = requestAnimationFrame(tick);
+        cancelAnimationFrame(raf);
+        if (!e.isIntersecting) {
+          // Úplně mimo obrazovku: připravit na další přehrání
+          setShown(0);
+          return;
+        }
+        const start = performance.now() + 200;
+        const tick = (now: number) => {
+          const t = now - start;
+          setShown(countAt(t));
+          if (t < PHASE1 + PAUSE + PHASE2) raf = requestAnimationFrame(tick);
         };
         raf = requestAnimationFrame(tick);
       },
-      { threshold: 0.5 },
+      { threshold: 0.35 },
     );
     io.observe(el);
     return () => {
@@ -43,6 +57,9 @@ export default function ProofCounter() {
       cancelAnimationFrame(raf);
     };
   }, []);
+
+  const big = Math.max(shown, FROM);
+  const growing = shown > FROM && shown < TO;
 
   return (
     <div
@@ -61,20 +78,25 @@ export default function ProofCounter() {
         </span>
         <span className="flex flex-col items-end gap-2">
           <span className="font-mono text-[13px] tracking-[0.04em] text-on-navy-muted">po 31 dnech</span>
-          <span className="font-serif text-[72px] font-light leading-none tabular-nums text-on-navy md:text-[104px]">
-            {n}
-            <span className="text-[24px] md:text-[30px]"> z {TOTAL}</span>
+          <span
+            className={`font-serif text-[72px] font-light leading-none tabular-nums transition-colors duration-300 md:text-[104px] ${
+              growing ? "text-gold-on-navy" : "text-on-navy"
+            }`}
+          >
+            {big}
+            <span className="text-[24px] text-on-navy md:text-[30px]"> z {TOTAL}</span>
           </span>
         </span>
       </div>
       <div aria-hidden="true" className="grid grid-cols-10 gap-1.5 md:gap-2">
         {Array.from({ length: TOTAL }, (_, i) => (
-          <span
-            key={i}
-            className={`aspect-square transition-colors duration-300 motion-reduce:transition-none ${
-              i < FROM ? "bg-on-navy-muted/50" : i < n ? "bg-on-navy" : "border border-rule-navy"
-            }`}
-          />
+          <span key={i} className="relative aspect-square border border-rule-navy">
+            {i < shown && (
+              <span
+                className={`proof-pop absolute -inset-px ${i < FROM ? "bg-on-navy-muted/50" : "bg-on-navy"}`}
+              />
+            )}
+          </span>
         ))}
       </div>
       <p aria-hidden="true" className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[12px] tracking-[0.04em] text-on-navy-muted">

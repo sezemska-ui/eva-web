@@ -129,6 +129,17 @@ main:has(> [data-full-bleed]) {
   to { opacity: 1; transform: none; }
 }
 
+/* Čtvereček v mřížce důkazu na /o-mne: naskočí s lehkým přeskokem */
+.proof-pop {
+  animation: proof-pop 420ms var(--ease-out) both;
+}
+
+@keyframes proof-pop {
+  0% { opacity: 0; transform: scale(0.3); }
+  60% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
