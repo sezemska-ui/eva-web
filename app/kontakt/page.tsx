@@ -14,7 +14,7 @@ import {
   WRAP,
 } from "@/components/Ui";
 import { ServiceHero } from "@/components/ServicePage";
-import ConsultationForm from "@/components/ConsultationForm";
+import ContactWizard from "@/components/ContactWizard";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -136,8 +136,8 @@ export default function Kontakt() {
         <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
           <SectionLabel>01 – napište mi</SectionLabel>
           <div className="grid grid-cols-1 items-start gap-x-[clamp(48px,6vw,96px)] gap-y-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-            <div className="[&>div]:bg-paper">
-              <ConsultationForm variant="contact" />
+            <div>
+              <ContactWizard />
             </div>
             <NextSteps />
           </div>
