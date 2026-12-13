@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  BODY_ON_NAVY,
+  BODY,
   CONSULTATION_HREF,
   CONSULTATION_PRICE,
-  BTN_ON_NAVY_OUTLINE,
+  BTN_PRIMARY,
   H2_CLASS,
   H2_ON_NAVY,
   LABEL,
+  LABEL_ON_NAVY,
   LEAD,
   SECTION_Y,
   SectionLabel,
@@ -26,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // Kontakt je sám výzvou, proto bez závěrečného „první krok“.
-// Rytmus: úvod světlý s vizitkou, 01 béžová (formulář a co bude následovat), 02 navy (úvodní konzultace).
+// Rytmus: úvod světlý s vizitkou, 01 navy (formulář a co bude následovat), 02 béžová (úvodní konzultace).
 
 const LINK =
   "text-ink underline decoration-rule underline-offset-4 transition-colors duration-200 hover:decoration-ink";
@@ -94,20 +95,20 @@ function ContactCard() {
 function NextSteps() {
   return (
     <div className="flex flex-col gap-8">
-      <h2 className={H2_CLASS}>Co bude následovat</h2>
+      <h2 className={H2_ON_NAVY}>Co bude následovat</h2>
       <ol className="relative flex flex-col gap-8">
-        <span aria-hidden="true" className="absolute bottom-3 left-[7px] top-3 w-px bg-ink" />
+        <span aria-hidden="true" className="absolute bottom-3 left-[7px] top-3 w-px bg-on-navy-muted" />
         {NEXT.map((s, i) => (
           <li key={s.n} className="relative flex items-start gap-5">
             <span
               aria-hidden="true"
               className={`relative z-10 mt-1.5 size-[15px] flex-none rounded-full border-2 ${
-                i === NEXT.length - 1 ? "border-gold bg-paper-2" : "border-ink bg-paper-2"
+                i === NEXT.length - 1 ? "border-gold-on-navy bg-navy" : "border-on-navy bg-navy"
               }`}
             />
             <span className="flex flex-col gap-1">
-              <span className={LABEL}>{s.n}</span>
-              <span className="font-serif text-[22px] leading-[1.3] text-ink md:text-[24px]">{s.text}</span>
+              <span className={LABEL_ON_NAVY}>{s.n}</span>
+              <span className="font-serif text-[22px] leading-[1.3] text-on-navy md:text-[24px]">{s.text}</span>
             </span>
           </li>
         ))}
@@ -131,10 +132,10 @@ export default function Kontakt() {
         </p>
       </ServiceHero>
 
-      {/* 01 – formulář a co bude následovat */}
-      <section className="bg-paper-2">
+      {/* 01 – formulář a co bude následovat na navy */}
+      <section className="bg-navy text-on-navy">
         <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
-          <SectionLabel>01 – napište mi</SectionLabel>
+          <SectionLabel tone="navy">01 – napište mi</SectionLabel>
           <div className="grid grid-cols-1 items-start gap-x-[clamp(48px,6vw,96px)] gap-y-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
             <div>
               <ContactWizard />
@@ -144,20 +145,20 @@ export default function Kontakt() {
         </div>
       </section>
 
-      {/* 02 – úvodní konzultace na navy */}
-      <section className="bg-navy text-on-navy">
+      {/* 02 – úvodní konzultace */}
+      <section className="bg-paper-2">
         <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-7`}>
-          <SectionLabel tone="navy">02 – úvodní konzultace</SectionLabel>
-          <h2 className={H2_ON_NAVY}>Úvodní konzultace</h2>
-          <p className={`${BODY_ON_NAVY} md:text-[20px]`}>
+          <SectionLabel>02 – úvodní konzultace</SectionLabel>
+          <h2 className={H2_CLASS}>Úvodní konzultace</h2>
+          <p className={`${BODY} md:text-[20px]`}>
             Nejrychlejší cesta, jak začít — 60 minut na to, abychom společně
             zjistili, kde je problém a jaký další krok dává smysl.
           </p>
           <div className="mt-2 flex flex-col items-start gap-4">
-            <Link href={CONSULTATION_HREF} className={BTN_ON_NAVY_OUTLINE}>
+            <Link href={CONSULTATION_HREF} className={BTN_PRIMARY}>
               Domluvit konzultaci
             </Link>
-            <span className="font-mono text-[15px] tracking-[0.04em] text-gold-on-navy">{CONSULTATION_PRICE}</span>
+            <span className="font-mono text-[15px] tracking-[0.04em] text-ink-2">{CONSULTATION_PRICE}</span>
           </div>
         </div>
       </section>
