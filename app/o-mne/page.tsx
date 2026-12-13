@@ -71,7 +71,7 @@ const PRINCIPLES = [
 const CREDENTIALS: [string, string][] = [
   ["certifikace", "HubSpot AEO Fundamentals, 08/2026"],
   ["otestováno", "více než 500 analyzovaných odpovědí AI"],
-  ["obory", "hotely a ubytování, řemeslné služby (čištění fasád), fotografie"],
+  ["obory", "hotely a ubytování, řemeslné služby, autobazar, fotografie"],
 ];
 
 // Vizitka: katalogový zápis o mně, mono popisky vlevo
