@@ -152,33 +152,33 @@ export default function OMne() {
         <Card />
       </ServiceHero>
 
-      {/* 01 – manifest */}
+      {/* 01 – manifest: text vlevo, fotka vpravo, obojí svisle na střed */}
       <section className="bg-paper-2">
-        <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
-          <SectionLabel>01 – jak to vidím</SectionLabel>
-          <h2 className="max-w-[18em] font-serif text-[38px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[56px] lg:text-[72px]">
-            Když zákazník zná vaše jméno, je pozdě.
-          </h2>
-          <div className={`${TWO_COLS} items-end`}>
-            <div className="flex flex-col gap-6">
-              <p className={BODY}>
-                Pokud zákazník hledá přímo vaši firmu, už o vás pravděpodobně ví.
-                Zajímavější je okamžik předtím — když hledá hotel, specialistu,
-                řešení, když se ptá, koho by měl vybrat.
-              </p>
-              <p className="border-l-2 border-gold pl-5 font-serif text-[24px] leading-[1.35] text-ink md:text-[28px]">
-                A potom: koho mu vyhledávač doporučí? To je přesně moje území.
-              </p>
-            </div>
-            <Image
-              src="/images/zapisnik.jpg"
-              alt="Eva Sezemská si při práci zapisuje poznámky do zápisníku"
-              width={800}
-              height={1200}
-              sizes="(max-width: 768px) 100vw, 560px"
-              className="aspect-[4/5] w-full object-cover"
-            />
+        <div
+          className={`${WRAP} ${SECTION_Y} grid grid-cols-1 items-center gap-x-[clamp(48px,6vw,96px)] gap-y-12 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]`}
+        >
+          <div className="flex flex-col gap-8">
+            <SectionLabel>01 – jak to vidím</SectionLabel>
+            <h2 className="font-serif text-[38px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[clamp(44px,4.6vw,64px)]">
+              Když zákazník zná vaše jméno, je pozdě.
+            </h2>
+            <p className={BODY}>
+              Pokud zákazník hledá přímo vaši firmu, už o vás pravděpodobně ví.
+              Zajímavější je okamžik předtím — když hledá hotel, specialistu,
+              řešení, když se ptá, koho by měl vybrat.
+            </p>
+            <p className="border-l-2 border-gold pl-5 font-serif text-[24px] leading-[1.35] text-ink md:text-[28px]">
+              A potom: koho mu vyhledávač doporučí? To je přesně moje území.
+            </p>
           </div>
+          <Image
+            src="/images/zapisnik.jpg"
+            alt="Eva Sezemská si při práci zapisuje poznámky do zápisníku"
+            width={800}
+            height={1200}
+            sizes="(max-width: 768px) 100vw, 480px"
+            className="aspect-[4/5] w-full object-cover"
+          />
         </div>
       </section>
 
