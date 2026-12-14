@@ -151,3 +151,23 @@ main:has(> [data-full-bleed]) {
     scroll-behavior: auto;
   }
 }
+
+/* Zápisy z praxe: podnadpisy číslované jako v zápisníku (01, 02 …), stejně jako obsah na okraji */
+.note-body {
+  counter-reset: note-h2;
+}
+.note-body h2 {
+  counter-increment: note-h2;
+  scroll-margin-top: 2rem;
+}
+.note-body h2::before {
+  content: counter(note-h2, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--color-muted);
+}

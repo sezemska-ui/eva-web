@@ -13,6 +13,10 @@ export type FieldNote = {
   summary: string;
   datePublished: string; // RRRR-MM-DD
   dateModified: string; // RRRR-MM-DD, poslední commit, který měnil text článku
+  // Obor a místo klienta nebo testu pro „spis“ zápisu, u průvodců chybí
+  field?: string;
+  // Tři hlavní zjištění pro potenciálního klienta, jen z textu článku
+  findings: [string, string, string];
 };
 
 export const fieldNotes: FieldNote[] = [
@@ -24,6 +28,12 @@ export const fieldNotes: FieldNote[] = [
     part: "1. část ze 2",
     datePublished: "2026-11-19",
     dateModified: "2026-11-19",
+    field: "ubytování · Český ráj",
+    findings: [
+      "Stejný hotel může AI doporučit párům, a rodinám přitom skoro vůbec.",
+      "AI dává přednost podnikům, o kterých jde říct jedna jasná věta pro jeden typ hosta a potvrzuje ji i někdo jiný.",
+      "Pomáhá napsat na webu výslovně, pro koho podnik je, a dostat totéž i na další weby.",
+    ],
   },
   {
     href: "/field-notes/jak-ai-doporucuje-firmu-na-cisteni-fasad",
@@ -32,6 +42,12 @@ export const fieldNotes: FieldNote[] = [
     group: "audit",
     datePublished: "2026-11-14",
     dateModified: "2026-11-14",
+    field: "čištění fasád · Mladá Boleslav",
+    findings: [
+      "AI firmu doporučila, když zákazník hledal konkrétní službu, ale skoro nikdy, když chtěl ověřenou firmu.",
+      "Neověřený profil na Firmy.cz se špatným oborem ji vyřadil z katalogu, ze kterého AI čerpala nejvíc.",
+      "Když AI chyběly důkazy, domýšlela si, a to podkopává důvěru zákazníka.",
+    ],
   },
   {
     href: "/field-notes/jak-funguje-ai-vyhledavani",
@@ -40,6 +56,11 @@ export const fieldNotes: FieldNote[] = [
     group: "guide",
     datePublished: "2026-10-14",
     dateModified: "2026-10-14",
+    findings: [
+      "Google dá seznam odkazů, AI rovnou vybere a doporučí.",
+      "Do SEO se vyplatí investovat dál, AI často hledá přes stejný vyhledávač.",
+      "Nestačí být vidět, AI vás musí pochopit a věřit vám. Důvěra se buduje postupně.",
+    ],
   },
   {
     href: "/field-notes/proc-ai-zamenila-identitu",
@@ -49,6 +70,12 @@ export const fieldNotes: FieldNote[] = [
     part: "Díl 1/5",
     datePublished: "2026-08-20",
     dateModified: "2026-10-11",
+    field: "fotografka · Český ráj",
+    findings: [
+      "Kvalitní práce nestačí: AI dávala přednost jménům s delší historií a víc recenzemi.",
+      "Google ji v Přehledu od AI zaměnil s jinou fotografkou stejného jména.",
+      "Problém nebyl v portfoliu, ale ve webu: AI z něj nepoznala, kdo je, kde a co fotí.",
+    ],
   },
   {
     href: "/field-notes/co-jsme-museli-nasadit",
@@ -58,6 +85,12 @@ export const fieldNotes: FieldNote[] = [
     part: "Díl 2/5",
     datePublished: "2026-09-01",
     dateModified: "2026-10-11",
+    field: "fotografka · Český ráj",
+    findings: [
+      "Hezký web bez technického základu zůstává pro AI skoro neviditelný.",
+      "Obecné fráze jako „kvalitní služby“ AI nic neřeknou, potřebuje konkrétní slova.",
+      "Nejde o jednu opravu, ale o návazné kroky ověřené měřením.",
+    ],
   },
   {
     href: "/field-notes/implementace-a-overeni",
@@ -67,6 +100,12 @@ export const fieldNotes: FieldNote[] = [
     part: "Díl 3/5",
     datePublished: "2026-09-15",
     dateModified: "2026-10-11",
+    field: "fotografka · Český ráj",
+    findings: [
+      "Strategie bez nasazení zůstane dokumentem, potřebuje webmastera a někoho, kdo hlídá pořadí kroků.",
+      "Validátory po nasazení najdou chyby, které běžné proklikání přehlédne.",
+      "Rychlost webu ovlivňuje i to, jak snadno vás AI přečte.",
+    ],
   },
   {
     href: "/field-notes/vysledky-po-31-dnech",
@@ -76,6 +115,12 @@ export const fieldNotes: FieldNote[] = [
     part: "Díl 4/5",
     datePublished: "2026-09-18",
     dateModified: "2026-10-11",
+    field: "fotografka · Český ráj",
+    findings: [
+      "Po 31 dnech ji AI doporučila ve 23 z 30 testů, na začátku v 6.",
+      "Rozhodl souhrn změn: web jako zdroj pravdy, strukturovaná data a všude stejné údaje.",
+      "Sociální sítě nestačí, AI potřebuje fakta přímo na vašem webu.",
+    ],
   },
   {
     href: "/field-notes/jak-budovat-ai-viditelnost-v-case",
@@ -85,6 +130,12 @@ export const fieldNotes: FieldNote[] = [
     part: "Díl 5/5",
     datePublished: "2026-10-04",
     dateModified: "2026-10-11",
+    field: "fotografka · Český ráj",
+    findings: [
+      "Technický základ je jen první vrstva, pak přichází obsah, recenze a místní signály.",
+      "Výsledky se liší podle dotazu, místa i AI nástroje, proto dává smysl průběžné měření.",
+      "AI viditelnost je běh na dlouhou trať, ne jednorázová oprava.",
+    ],
   },
 ];
 
@@ -123,6 +174,12 @@ export const NOTE_KIND: Record<FieldNote["group"], string> = {
   caseStudy: "případová studie",
   guide: "průvodce",
 };
+
+// Číslo zápisu podle pořadí vydání: nejstarší je zápis č. 01
+export function noteNumber(href: string): string {
+  const order = [...fieldNotes].sort((a, b) => a.datePublished.localeCompare(b.datePublished));
+  return String(order.findIndex((n) => n.href === href) + 1).padStart(2, "0");
+}
 
 export function latestNotes(count: number): FieldNote[] {
   return [...fieldNotes].sort(byNewest).slice(0, count);

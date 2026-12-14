@@ -2,6 +2,7 @@ import Link from "next/link";
 import { H1, H2, P, Section, CtaBox } from "@/components/Ui";
 import { ArticleMeta, AuthorBox } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs, FAQJsonLd } from "@/components/Seo";
+import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { getNote } from "@/lib/fieldNotes";
@@ -46,7 +47,7 @@ const faq = [
 
 export default function Article() {
   return (
-    <>
+    <NoteArticle href="/field-notes/jak-funguje-ai-vyhledavani">
       <ArticleJsonLd
         headline={HEADLINE}
         description={DESCRIPTION}
@@ -104,6 +105,7 @@ export default function Article() {
           konverzace doptat a výběr zpřesnit.
         </P>
       </Section>
+      <NoteFindings href="/field-notes/jak-funguje-ai-vyhledavani" className="mb-14 lg:hidden" />
 
       <Section>
         <H2>Rozdíl mezi AI vyhledáváním a klasickým Googlem na příkladu</H2>
@@ -394,6 +396,6 @@ export default function Article() {
         ))}
         <AuthorBox />
       </Section>
-    </>
+    </NoteArticle>
   );
 }

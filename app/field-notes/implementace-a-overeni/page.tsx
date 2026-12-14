@@ -2,6 +2,7 @@ import Link from "next/link";
 import { H1, H2, P, Section } from "@/components/Ui";
 import { ArticleMeta, WhatThisMeans, AuthorBox, RelatedNotes } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
+import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Article() {
   return (
-    <>
+    <NoteArticle href="/field-notes/implementace-a-overeni">
       <ArticleJsonLd
         headline="Strategie nestačí. Jak jsme ji dostali na živý web — a co ukazuje ověření po nasazení."
         description="Případová studie o implementaci AI viditelnosti fotografky ve spolupráci s webmasterem a o ověření výsledků po nasazení."
@@ -34,6 +35,7 @@ export default function Article() {
           webmasterem na implementaci a to, co odhalila kontrola po spuštění.
         </P>
       </Section>
+      <NoteFindings href="/field-notes/implementace-a-overeni" className="mb-14 lg:hidden" />
 
       <Section>
         <H2>Jak probíhala spolupráce s webmasterem?</H2>
@@ -169,6 +171,6 @@ export default function Article() {
           ]}
         />
       </Section>
-    </>
+    </NoteArticle>
   );
 }
