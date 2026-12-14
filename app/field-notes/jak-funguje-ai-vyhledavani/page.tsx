@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { getNote } from "@/lib/fieldNotes";
 
-const TITLE = "Jak funguje AI vyhledávání a čím se liší od Googlu — Eva Sezemská";
+const TITLE = "Jak funguje AI vyhledávání a čím se liší od Googlu | Eva Sezemská";
 const HEADLINE = "Jak funguje AI vyhledávání a čím se liší od klasického Googlu?";
 const DESCRIPTION =
   "Klasický Google vám dá seznam odkazů, AI rovnou odpověď a doporučení. Co to mění pro firmy a jak zjistit, jestli vás AI zákazníkům doporučuje.";

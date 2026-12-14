@@ -69,7 +69,7 @@ export const fieldNotes: FieldNote[] = [
   {
     href: "/field-notes/proc-ai-zamenila-identitu",
     summary: "Proč AI fotografku z Českého ráje nedoporučovala a jednou ji dokonce zaměnila za jinou osobu.",
-    title: "Jak AI zaměnila identitu mé klientky — a co to prozradilo o její viditelnosti",
+    title: "Jak AI zaměnila identitu mé klientky a co to prozradilo o její viditelnosti",
     group: "caseStudy",
     part: "Díl 1/5",
     datePublished: "2026-08-20",
@@ -100,7 +100,7 @@ export const fieldNotes: FieldNote[] = [
   {
     href: "/field-notes/implementace-a-overeni",
     summary: "Jak se strategie dostala na živý web a co ukázalo ověření po nasazení.",
-    title: "Strategie nestačí. Jak jsme ji dostali na živý web — a co ukazuje ověření po nasazení.",
+    title: "Strategie nestačí. Jak jsme ji dostali na živý web a co ukazuje ověření po nasazení.",
     group: "caseStudy",
     part: "Díl 3/5",
     datePublished: "2026-09-15",

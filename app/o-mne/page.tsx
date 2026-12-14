@@ -20,9 +20,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "O mně — Eva Sezemská",
+  title: "O mně | Eva Sezemská",
   description:
-    "Dívám se na vyhledávání z druhé strany. Eva Sezemská, AI Search Strategist — jak přemýšlím o AI viditelnosti firem.",
+    "Dívám se na vyhledávání z druhé strany. Eva Sezemská, AI Search Strategist: jak přemýšlím o AI viditelnosti firem.",
   path: "/o-mne",
 });
 
@@ -164,7 +164,7 @@ export default function OMne() {
             </h2>
             <p className={BODY}>
               Pokud zákazník hledá přímo vaši firmu, už o vás pravděpodobně ví.
-              Zajímavější je okamžik předtím — když hledá hotel, specialistu,
+              Zajímavější je okamžik předtím: když hledá hotel, specialistu,
               řešení, když se ptá, koho by měl vybrat.
             </p>
             <p className="border-l-2 border-gold pl-5 font-serif text-[24px] leading-[1.35] text-ink md:text-[28px]">
@@ -281,8 +281,7 @@ export default function OMne() {
             </p>
             <p className="text-[15px] leading-[1.65] text-ink-2">
               Tento obor bývá označovaný také jako GEO (Generative Engine
-              Optimization) nebo AEO (Answer Engine Optimization) — souhrnně pro
-              něj používám pojem SEO pro AI vyhledávání: práce na tom, aby vás
+              Optimization) nebo AEO (Answer Engine Optimization). Souhrnně pro něj používám pojem SEO pro AI vyhledávání: práce na tom, aby vás
               AI systémy jako ChatGPT nebo Přehled od AI v Googlu jmenovaly ve
               svých odpovědích.
             </p>

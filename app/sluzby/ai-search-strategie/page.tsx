@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Strategie AI viditelnosti — Eva Sezemská",
+  title: "Strategie AI viditelnosti | Eva Sezemská",
   description:
     "Strategický plán, co konkrétně opravit a v jakém pořadí, aby se z vaší firmy stala pro AI jasně rozpoznatelná a doporučovaná entita.",
   path: "/sluzby/ai-search-strategie",

@@ -195,7 +195,7 @@ export function DashList({ items }: { items: string[] }) {
       {items.map((t) => (
         <li key={t} className="flex gap-4 border-b border-rule py-3.5 text-[17px] leading-[1.65] text-ink-2">
           <span aria-hidden="true" className="flex-none font-mono text-[13px] leading-[1.9] text-muted">
-            —
+            –
           </span>
           <span>{t}</span>
         </li>

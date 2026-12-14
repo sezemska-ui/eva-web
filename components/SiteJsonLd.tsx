@@ -93,7 +93,7 @@ export default function SiteJsonLd() {
       {
         "@type": "ProfessionalService",
         "@id": `${SITE_URL}/#business`,
-        name: "Eva Sezemská — AI Search Strategist",
+        name: "Eva Sezemská, AI Search Strategist",
         description: "SEO pro AI vyhledávání: pomáhám firmám, aby je ChatGPT i Google doporučily, když se zákazník zeptá na jejich obor.",
         url: SITE_URL,
         image: `${SITE_URL}/images/eva-portrait.jpg`,
@@ -124,7 +124,7 @@ export default function SiteJsonLd() {
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        name: "Eva Sezemská — AI Search Strategist",
+        name: "Eva Sezemská, AI Search Strategist",
         url: SITE_URL,
         inLanguage: "cs-CZ",
         publisher: { "@id": `${SITE_URL}/#person` },

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Implementace — Eva Sezemská",
+  title: "Implementace | Eva Sezemská",
   description:
     "Pomáhám dostat změny ze strategie na web. Rozdělíme si, co uděláte vy, co váš webmaster a co já, a nasazení koordinuji od struktury po Schema.org.",
   path: "/sluzby/implementace-strategie",

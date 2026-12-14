@@ -94,8 +94,7 @@ export default function RecommendationReveal({ names, tool }: { names: string[];
             style={{ "--i": count + 3 } as React.CSSProperties}
             className="typed-row mt-5 text-[15px] leading-[1.6] text-ink-2"
           >
-            Ke každému podniku AI automaticky vygenerovala vlastní popis atmosféry a doporučení —
-            zdarma, bez jakékoli reklamy. Podnik, který na tomhle seznamu není, o&nbsp;tenhle moment
+            Ke každému podniku AI automaticky vygenerovala vlastní popis atmosféry a doporučení. Zdarma, bez jakékoli reklamy. Podnik, který na tomhle seznamu není, o&nbsp;tenhle moment
             přichází úplně.
           </p>
         </div>

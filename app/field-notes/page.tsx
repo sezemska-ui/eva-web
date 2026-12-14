@@ -19,7 +19,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Z praxe — Eva Sezemská",
+  title: "Z praxe | Eva Sezemská",
   description:
     "Průvodce AI vyhledáváním, vlastní výzkumy a případové studie z praxe: jak Google a AI systémy rozhodují o tom, koho zákazník uvidí.",
   path: "/field-notes",

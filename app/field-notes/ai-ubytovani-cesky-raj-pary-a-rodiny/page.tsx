@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { pageMetadata } from "@/lib/metadata";
 import { getNote } from "@/lib/fieldNotes";
 
-const TITLE = "Páry dostanou hotel, rodiny penzion: 30 odpovědí AI z Českého ráje — Eva Sezemská";
+const TITLE = "Páry dostanou hotel, rodiny penzion: 30 odpovědí AI z Českého ráje | Eva Sezemská";
 const HEADLINE = "Kam vás AI pošle na víkend v Českém ráji? 1. část: páry a rodiny";
 const DESCRIPTION =
   "Test 30 odpovědí ChatGPT, Přehledu od AI v Googlu a Perplexity: párům AI doporučuje hlavně hotel, rodinám penzion. Koho doporučuje, odkud čerpá, kde chybuje a co si může ověřit každý ubytovatel.";

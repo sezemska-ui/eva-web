@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Od záměny identity k 23 z 30 doporučení — Eva Sezemská",
+  title: "Od záměny identity k 23 z 30 doporučení | Eva Sezemská",
   description:
     "Případová studie: jak se AI viditelnost fotografky Michaely Čížkové zvýšila z 20 % na 76,7 % za 31 dní po nasazení strukturovaných dat a NAP konzistence.",
   path: "/field-notes/vysledky-po-31-dnech",
@@ -28,8 +28,7 @@ export default function Article() {
         <P>
           Michaela Čížková je profesionální fotografka od roku 2022, žije v
           Mladějově v Čechách a fotí rodiny, těhotenství, miminka (newborn) a
-          svatby v Českém ráji. Kvalitní portfolio, skvělé reference — a
-          přesto ji AI systémy buď nedoporučovaly vůbec, nebo si ji pletly s
+          svatby v Českém ráji. Kvalitní portfolio, skvělé reference, a přesto ji AI systémy buď nedoporučovaly vůbec, nebo si ji pletly s
           někým jiným. Tohle je záznam toho, co se změnilo za 31 dní po
           nasazení nového webu.
         </P>
@@ -66,7 +65,7 @@ export default function Article() {
               Celková AI viditelnost vzrostla na 76,7 % (23/30 dotazů).
               ChatGPT dosáhl 90 %, Přehled od AI v Googlu 80 %, Perplexity 60 %.
               V klasickém vyhledávání Google dosáhla hlavní strana CTR
-              17,24 % — i když je potřeba mít na paměti, že se tahle čísla
+              17,24 %, i když je potřeba mít na paměti, že se tahle čísla
               zatím dělí mezi několik duplicitních variant URL, které ještě
               čekají na sjednocení.
             </p>
@@ -113,14 +112,14 @@ export default function Article() {
           <li className="text-[15px] text-ink-2">
             <span className="font-semibold text-ink">
               Původní skóre viditelnosti
-            </span>{" "}
-            — pouze 6 ze 30 případů (20 %), z toho 3 na branded dotazy.
+            </span>:{" "}
+            pouze 6 ze 30 případů (20 %), z toho 3 na branded dotazy.
           </li>
           <li className="text-[15px] text-ink-2">
             <span className="font-semibold text-ink">
               Záměna identity u Google AI
-            </span>{" "}
-            — na branded dotaz „Michaela Čížková fotografka – je dobrá?“
+            </span>:{" "}
+            na branded dotaz „Michaela Čížková fotografka – je dobrá?“
             Přehled od AI v Googlu zobrazil informace o jiné fotografce a
             školitelce spojené s Foto Škoda. Michaele tak přisoudil cizí
             identitu.
@@ -128,15 +127,15 @@ export default function Article() {
           <li className="text-[15px] text-ink-2">
             <span className="font-semibold text-ink">
               Slabá viditelnost u ChatGPT
-            </span>{" "}
-            — ChatGPT Michaelu doporučil jen v jednom z deseti dotazů a u
+            </span>:{" "}
+            ChatGPT Michaelu doporučil jen v jednom z deseti dotazů a u
             lokálních dotazů na Jičín, Turnov či Sobotku ji nezmínil vůbec.
           </li>
           <li className="text-[15px] text-ink-2">
             <span className="font-semibold text-ink">
               Nepřesné informace u Perplexity
-            </span>{" "}
-            — Perplexity tvrdila, že Michaela nemá studio, a odkazovala na
+            </span>:{" "}
+            Perplexity tvrdila, že Michaela nemá studio, a odkazovala na
             cizí doménu (orlovefotografie).
           </li>
         </ul>
@@ -152,23 +151,23 @@ export default function Article() {
           <li className="text-[15px] text-ink-2">
             <span className="font-semibold text-ink">
               Pomalé načítání (LCP 14,5 s, naměřeno v dubnu 2026)
-            </span>{" "}
-            — podle PageSpeed Insights vykazovala mobilní verze skóre
+            </span>:{" "}
+            podle PageSpeed Insights vykazovala mobilní verze skóre
             výkonu pouze 57/100.
           </li>
           <li className="text-[15px] text-ink-2">
             <span className="font-semibold text-ink">
               Chybějící strukturovaná data
-            </span>{" "}
-            — na webu neexistoval žádný schema markup (JSON-LD), který by AI
+            </span>:{" "}
+            na webu neexistoval žádný schema markup (JSON-LD), který by AI
             systémům pomohl pochopit, kdo je autorka, jaké nabízí služby a v
             jaké oblasti působí.
           </li>
           <li className="text-[15px] text-ink-2">
             <span className="font-semibold text-ink">
               Nekonzistentní NAP údaje
-            </span>{" "}
-            — jméno, adresa a telefon se na webu a sociálních sítích mírně
+            </span>:{" "}
+            jméno, adresa a telefon se na webu a sociálních sítích mírně
             lišily.
           </li>
         </ul>
@@ -197,7 +196,7 @@ export default function Article() {
           čistý kód. Jak přesně spolupráce s webmasterem probíhala, popisuju
           v článku{" "}
           <Link href="/field-notes/implementace-a-overeni" className="text-ink underline decoration-rule underline-offset-4 hover:decoration-ink">
-            Strategie nestačí — jak jsme ji dostali na živý web
+            Strategie nestačí: jak jsme ji dostali na živý web
           </Link>
           .
         </P>
@@ -209,34 +208,34 @@ export default function Article() {
         </P>
         <ul className="flex flex-col gap-3">
           <li className="text-[15px] text-ink-2">
-            <span className="font-semibold text-ink">Person</span> —
+            <span className="font-semibold text-ink">Person</span>:
             definice Michaely s propojením na její oficiální profily
             (sameAs).
           </li>
           <li className="text-[15px] text-ink-2">
-            <span className="font-semibold text-ink">LocalBusiness</span>{" "}
-            — označení studia v Mladějově s geo-souřadnicemi a spádovou
+            <span className="font-semibold text-ink">LocalBusiness</span>:{" "}
+            označení studia v Mladějově s geo-souřadnicemi a spádovou
             oblastí (Jičín, Turnov, Sobotka, Mladá Boleslav).
           </li>
           <li className="text-[15px] text-ink-2">
-            <span className="font-semibold text-ink">OfferCatalog</span> —
+            <span className="font-semibold text-ink">OfferCatalog</span>:
             strukturovaný ceník a přehled hlavních služeb.
           </li>
           <li className="text-[15px] text-ink-2">
-            <span className="font-semibold text-ink">WebSite</span> —
+            <span className="font-semibold text-ink">WebSite</span>:
             definice webu jako celku a jeho základních vlastností.
           </li>
           <li className="text-[15px] text-ink-2">
-            <span className="font-semibold text-ink">WebPage</span> —
+            <span className="font-semibold text-ink">WebPage</span>:
             označení jednotlivých podstránek, aby AI rozuměla struktuře webu.
           </li>
           <li className="text-[15px] text-ink-2">
-            <span className="font-semibold text-ink">ImageObject</span> —
+            <span className="font-semibold text-ink">ImageObject</span>:
             popisek profilové fotografie, aby AI měla jasně přiřazený vizuální
             podklad k autorčině identitě.
           </li>
           <li className="text-[15px] text-ink-2">
-            <span className="font-semibold text-ink">FAQPage</span> —
+            <span className="font-semibold text-ink">FAQPage</span>:
             strukturovaná data k nejčastějším klientským dotazům.
           </li>
         </ul>
@@ -313,7 +312,7 @@ export default function Article() {
           </table>
         </div>
         <P>
-          Jde o výrazné zlepšení — ale nejde o izolovaný experiment. Během
+          Jde o výrazné zlepšení, ale nejde o izolovaný experiment. Během
           těch 31 dnů se změnilo víc věcí najednou (nový web, schema markup,
           NAP konzistence, čas na indexaci), takže nelze s jistotou říct,
           která konkrétní úprava přispěla nejvíc. Jedno je ale jasně
@@ -340,7 +339,7 @@ export default function Article() {
       <Section>
         <H2>Souvislost s klasickým SEO: Prvních 28 dní v Google Search Console</H2>
         <P>
-          Optimalizace pro AI viditelnost nefunguje izolovaně — souvisí i s
+          Optimalizace pro AI viditelnost nefunguje izolovaně, souvisí i s
           klasickým vyhledáváním Google. Data z prvních 28 dní ukázala: CTR
           hlavní strany 17,24 % (20 prokliků ze 116 zobrazení), průměrná
           pozice hlavní strany 3,0, a většina prokliků přichází z mobilních
@@ -365,9 +364,9 @@ export default function Article() {
         <WhatThisMeans
           points={[
             "Web zůstává klíčovým zdrojem pravdy. Sociální sítě jsou skvělé pro budování komunity, ale AI systémy potřebují strukturovaná fakta přímo na vašem webu.",
-            "Strukturovaná data pomáhají, ale nejsou zázrak. Schema markup dává AI systémům jasnější kontext — nejde ale o jedinou ani zaručenou cestu k viditelnosti.",
+            "Strukturovaná data pomáhají, ale nejsou zázrak. Schema markup dává AI systémům jasnější kontext, nejde ale o jedinou ani zaručenou cestu k viditelnosti.",
             "NAP konzistence je základ. Pokud se vaše adresa nebo telefon liší napříč katalogy, AI si vás může hůř ověřit jako důvěryhodnou entitu.",
-            "Změny mohou být vidět rychle. Technická optimalizace může přinést měřitelný posun během měsíce — i když jde spíš o souhrn víc změn najednou, ne o jednu kouzelnou úpravu.",
+            "Změny mohou být vidět rychle. Technická optimalizace může přinést měřitelný posun během měsíce, i když jde spíš o souhrn víc změn najednou, ne o jednu kouzelnou úpravu.",
           ]}
         />
       </Section>
@@ -378,7 +377,7 @@ export default function Article() {
           notes={[
             { title: "Jak AI zaměnila identitu mé klientky", href: "/field-notes/proc-ai-zamenila-identitu" },
             { title: "Co jsme museli nasadit, aby AI web přečetla", href: "/field-notes/co-jsme-museli-nasadit" },
-            { title: "Strategie nestačí — jak jsme ji dostali na živý web", href: "/field-notes/implementace-a-overeni" },
+            { title: "Strategie nestačí: jak jsme ji dostali na živý web", href: "/field-notes/implementace-a-overeni" },
             { title: "Jak budovat AI viditelnost v čase", href: "/field-notes/jak-budovat-ai-viditelnost-v-case" },
             { title: "Průvodce: Jak funguje AI vyhledávání", href: "/field-notes/jak-funguje-ai-vyhledavani" },
           ]}

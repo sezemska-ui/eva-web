@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Ochrana osobních údajů — Eva Sezemská",
+  title: "Ochrana osobních údajů | Eva Sezemská",
   description:
     "Zásady ochrany osobních údajů: jaké údaje Eva Sezemská shromažďuje, proč, jak dlouho je uchovává a jaká máte práva.",
   path: "/ochrana-osobnich-udaju",
@@ -85,7 +85,7 @@ export default function PrivacyPolicy() {
         <H2>Komu údaje předávám</H2>
         <P>
           Údaje ze vstupního dotazníku ukládám kromě Google Sheets i do
-          Notionu, kde si spravuji přehled klientů — Notion tak vystupuje
+          Notionu, kde si spravuji přehled klientů. Notion tak vystupuje
           jako zpracovatel osobních údajů. Data z Google Analytics zpracovává
           Google Ireland Limited, přičemž část dat může být přenášena na
           servery Google LLC v USA v rámci standardních smluvních doložek
