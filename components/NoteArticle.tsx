@@ -4,7 +4,7 @@ import { WRAP } from "./Ui";
 import NoteToc from "./NoteToc";
 
 // Šablona zápisu z praxe: vlevo okraj zápisníku (číslo zápisu, spis, hlavní zjištění, obsah),
-// za ním tenká linka a text článku. Podnadpisy dostávají čísla na okraji (globals.css, .note-body).
+// uprostřed kroužková vazba jako v otevřeném notesu, vpravo text článku. Podnadpisy dostávají čísla na okraji (globals.css, .note-body).
 
 export function NoteFindings({ href, className = "" }: { href: string; className?: string }) {
   const note = getNote(href);
@@ -66,7 +66,9 @@ export default function NoteArticle({ href, children }: { href: string; children
         className={`${WRAP} grid grid-cols-1 gap-x-[clamp(40px,5vw,72px)] pb-[clamp(80px,9vw,128px)] pt-[clamp(40px,5vw,72px)] lg:grid-cols-[280px_minmax(0,1fr)]`}
       >
         {/* Okraj zápisníku, na mobilu jen číslo a spis nahoře */}
-        <aside className="mb-10 lg:mb-0 lg:border-r lg:border-gold/60 lg:pr-8">
+        <aside className="relative mb-10 lg:mb-0">
+          {/* Kroužková vazba uprostřed mezery: okraj a text jako dvě stránky otevřeného notesu */}
+          <span aria-hidden="true" className="ring-spine hidden lg:block" />
           <div className="flex flex-col gap-6 lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto lg:pb-8">
             <div className="flex items-end gap-4">
               <span className="font-serif text-[56px] leading-[0.9] text-ink">{noteNumber(href)}</span>
