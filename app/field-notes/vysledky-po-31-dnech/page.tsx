@@ -2,6 +2,7 @@ import Link from "next/link";
 import { H1, H2, P, Section } from "@/components/Ui";
 import { ArticleMeta, WhatThisMeans, AuthorBox, RelatedNotes } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
+import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Article() {
   return (
-    <>
+    <NoteArticle href="/field-notes/vysledky-po-31-dnech">
       <ArticleJsonLd
         headline="Od záměny identity k 23 z 30 doporučení: případová studie AI viditelnosti po 31 dnech"
         description="Případová studie o tom, jak se AI viditelnost fotografky Michaely Čížkové zvýšila z 20 % na 76,7 % za 31 dní."
@@ -33,6 +34,7 @@ export default function Article() {
           nasazení nového webu.
         </P>
       </Section>
+      <NoteFindings href="/field-notes/vysledky-po-31-dnech" className="mb-14 lg:hidden" />
 
       <Section>
         <div className="border border-rule bg-paper-2 p-6 sm:p-8">
@@ -73,7 +75,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>1. Příběh na začátku: Když skvělá práce vyhledávačům nestačí</H2>
+        <H2>Příběh na začátku: Když skvělá práce vyhledávačům nestačí</H2>
         <P>
           Michaela Čížková je profesionální fotografka od roku 2022. Žije v
           Mladějově v Čechách a její parketou je přirozená rodinná,
@@ -100,7 +102,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>2. Audit v květnu 2026: Proč AI klientku nedoporučovala?</H2>
+        <H2>Audit v květnu 2026: Proč AI klientku nedoporučovala?</H2>
         <P>
           Před zahájením jakýchkoliv prací jsme v květnu 2026 provedli audit
           AI viditelnosti. Otestovali jsme 10 reálných zákaznických dotazů
@@ -180,7 +182,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>3. Strategický plán: Jak jsme postavili novou digitální identitu?</H2>
+        <H2>Strategický plán: Jak jsme postavili novou digitální identitu?</H2>
         <P>
           Abychom Michaelu v očích AI vyhledávačů ukotvili jako důvěryhodnou
           volbu pro Český ráj, postupovali jsme takto:
@@ -266,7 +268,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>4. Výsledky po 31 dnech: Z 20 % na 76,7 %</H2>
+        <H2>Výsledky po 31 dnech: Z 20 % na 76,7 %</H2>
         <P>
           Web byl v nové verzi spuštěn 18. srpna 2026. Přesně po 31 dnech
           provozu (18. září 2026) jsem provedla kontrolní test na identické
@@ -320,7 +322,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>5. Konkrétní příklady z AI vyhledávačů</H2>
+        <H2>Konkrétní příklady z AI vyhledávačů</H2>
         <P>
           Konec záměny identity. U branded dotazu „Michaela Čížková
           fotografka – je dobrá? Co fotí?“ ji teď všechny tři systémy
@@ -336,7 +338,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>6. Souvislost s klasickým SEO: Prvních 28 dní v Google Search Console</H2>
+        <H2>Souvislost s klasickým SEO: Prvních 28 dní v Google Search Console</H2>
         <P>
           Optimalizace pro AI viditelnost nefunguje izolovaně — souvisí i s
           klasickým vyhledáváním Google. Data z prvních 28 dní ukázala: CTR
@@ -352,7 +354,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>7. Co si z této případové studie odnést pro váš byznys?</H2>
+        <H2>Co si z této případové studie odnést pro váš byznys?</H2>
         <P>
           Zajímá vás audit AI viditelnosti pro váš web? Napište mi na
           LinkedIn nebo přes web a podíváme se, jak na tom vaše značka je.
@@ -382,6 +384,6 @@ export default function Article() {
           ]}
         />
       </Section>
-    </>
+    </NoteArticle>
   );
 }

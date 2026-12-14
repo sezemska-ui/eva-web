@@ -3,6 +3,7 @@ import Image from "next/image";
 import { H1, H2, P, Section, CtaBox } from "@/components/Ui";
 import { ArticleMeta, AuthorBox } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
+import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { getNote } from "@/lib/fieldNotes";
@@ -89,7 +90,7 @@ function Screenshot({
 
 export default function Article() {
   return (
-    <>
+    <NoteArticle href="/field-notes/jak-ai-doporucuje-firmu-na-cisteni-fasad">
       <ArticleJsonLd headline={HEADLINE} description={DESCRIPTION} url={URL_PATH} />
       <Section>
         <Breadcrumbs
@@ -139,6 +140,7 @@ export default function Article() {
           </ul>
         </div>
       </Section>
+      <NoteFindings href="/field-notes/jak-ai-doporucuje-firmu-na-cisteni-fasad" className="mb-14 lg:hidden" />
 
       <Section>
         <H2>O jakou firmu jde a co chtěla vědět?</H2>
@@ -516,6 +518,6 @@ export default function Article() {
         </p>
         <AuthorBox />
       </Section>
-    </>
+    </NoteArticle>
   );
 }

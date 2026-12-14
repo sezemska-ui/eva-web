@@ -2,6 +2,7 @@ import Image from "next/image";
 import { H1, H2, P, Section, CtaBox } from "@/components/Ui";
 import { ArticleMeta, AuthorBox } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
+import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { pageMetadata } from "@/lib/metadata";
@@ -137,7 +138,7 @@ function Bullets({ items }: { items: ReactNode[] }) {
 
 export default function Article() {
   return (
-    <>
+    <NoteArticle href="/field-notes/ai-ubytovani-cesky-raj-pary-a-rodiny">
       <ArticleJsonLd headline={HEADLINE} description={DESCRIPTION} url={URL_PATH} />
       <Section>
         <Breadcrumbs
@@ -170,6 +171,7 @@ export default function Article() {
           ta za něj hledá. Výsledek má za pár sekund.
         </P>
       </Section>
+      <NoteFindings href="/field-notes/ai-ubytovani-cesky-raj-pary-a-rodiny" className="mb-14 lg:hidden" />
 
       <Section>
         <H2>Jak jsem testovala?</H2>
@@ -782,6 +784,6 @@ export default function Article() {
         </p>
         <AuthorBox />
       </Section>
-    </>
+    </NoteArticle>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { H1, H2, P, Section } from "@/components/Ui";
 import { ArticleMeta, AuthorBox } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
+import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { getNote } from "@/lib/fieldNotes";
@@ -29,7 +30,7 @@ const listItemClass = "text-[15px] text-ink-2";
 
 export default function Article() {
   return (
-    <>
+    <NoteArticle href="/field-notes/jak-budovat-ai-viditelnost-v-case">
       <ArticleJsonLd
         headline="Jak budovat AI viditelnost v čase"
         description={DESCRIPTION}
@@ -71,9 +72,10 @@ export default function Article() {
           </em>
         </P>
       </Section>
+      <NoteFindings href="/field-notes/jak-budovat-ai-viditelnost-v-case" className="mb-14 lg:hidden" />
 
       <Section>
-        <H2>1. Proč nestačí jen technické základy?</H2>
+        <H2>Proč nestačí jen technické základy?</H2>
         <P>
           Technický základ webu je <strong className={strongClass}>první vrstva</strong>,
           na které teď může růst Michaelina digitální autorita. Tato první
@@ -136,7 +138,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>2. Jak vypadá pyramida vrstev pro AI viditelnost?</H2>
+        <H2>Jak vypadá pyramida vrstev pro AI viditelnost?</H2>
         <P>
           Pro tento projekt jsem si AI viditelnost rozdělila do několika vrstev,
           které mi pomáhají při auditu určit, kde může být problém a co má
@@ -187,7 +189,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>3. Jak má vypadat budování obsahové autority u fotografky?</H2>
+        <H2>Jak má vypadat budování obsahové autority u fotografky?</H2>
         <P>
           Na budoucí fázi budování autority bylo potřeba myslet už při stavění
           nového webu, kde byla připravena nová stránka blogu s názvem „Fotoblog
@@ -243,7 +245,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>4. Jakou roli hrají sociální sítě v AI viditelnosti?</H2>
+        <H2>Jakou roli hrají sociální sítě v AI viditelnosti?</H2>
         <P>
           Sociální sítě mohou pro vizuální obor jako je fotografie fungovat jako
           hlavní poptávkový kanál. Michaelu zde skutečně její klienti nacházejí
@@ -281,7 +283,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>5. A co recenze, jsou pro AI důležité?</H2>
+        <H2>A co recenze, jsou pro AI důležité?</H2>
         <P>
           Ze své praxe si dovolím říct, že recenze jsou oprávněně hned za
           kvalitně optimalizovaným webem. Pro AI je recenze veřejný signál, že
@@ -319,7 +321,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>6. Jak si AI viditelnost udržet v čase?</H2>
+        <H2>Jak si AI viditelnost udržet v čase?</H2>
         <P>
           Pro udržení AI viditelnosti je potřeba postupovat systematicky tak, aby
           se všechny vrstvy, které AI potřebuje, neustále zpevňovaly.{" "}
@@ -384,7 +386,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>7. Je AI viditelnost jednorázová práce, nebo běh na dlouhou trať?</H2>
+        <H2>Je AI viditelnost jednorázová práce, nebo běh na dlouhou trať?</H2>
         <P>
           Budování AI viditelnosti je dlouhodobá práce. Výsledky se mohou měnit
           podle dotazu, lokality, služby i konkrétního AI systému, proto dává
@@ -521,6 +523,6 @@ export default function Article() {
           </li>
         </ul>
       </Section>
-    </>
+    </NoteArticle>
   );
 }

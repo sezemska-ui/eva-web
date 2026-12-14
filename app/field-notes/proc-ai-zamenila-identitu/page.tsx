@@ -2,6 +2,7 @@ import Link from "next/link";
 import { H1, H2, P, Section } from "@/components/Ui";
 import { ArticleMeta, WhatThisMeans, AuthorBox, RelatedNotes } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
+import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Article() {
   return (
-    <>
+    <NoteArticle href="/field-notes/proc-ai-zamenila-identitu">
       <ArticleJsonLd
         headline="Jak AI zaměnila identitu mé klientky — a co to prozradilo o její viditelnosti"
         description="Případová studie z auditu AI viditelnosti fotografky."
@@ -32,6 +33,7 @@ export default function Article() {
           digitálního.
         </P>
       </Section>
+      <NoteFindings href="/field-notes/proc-ai-zamenila-identitu" className="mb-14 lg:hidden" />
 
       <Section>
         <H2>Co testování ukázalo</H2>
@@ -92,6 +94,6 @@ export default function Article() {
           ]}
         />
       </Section>
-    </>
+    </NoteArticle>
   );
 }

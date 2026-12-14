@@ -151,3 +151,38 @@ main:has(> [data-full-bleed]) {
     scroll-behavior: auto;
   }
 }
+
+/* Zápisy z praxe: podnadpisy číslované jako v zápisníku (01, 02 …), stejně jako obsah na okraji */
+.note-body {
+  counter-reset: note-h2;
+}
+.note-body h2 {
+  counter-increment: note-h2;
+  scroll-margin-top: 2rem;
+}
+.note-body h2::before {
+  content: counter(note-h2, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+
+/* Zápis z praxe: svislé měřítko mezi hlavičkou protokolu a textem, drobné čárky po 12 px, delší po 60 px */
+.ruler-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(-0.5 * clamp(40px, 5vw, 72px) - 4px);
+  width: 9px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--color-rule), var(--color-rule)) 100% 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--color-ink-2) 0 1px, transparent 1px 60px) 0 0 / 9px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--color-rule) 0 1px, transparent 1px 12px) 100% 0 / 5px 100% no-repeat;
+}

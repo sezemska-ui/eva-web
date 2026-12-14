@@ -2,6 +2,7 @@ import Link from "next/link";
 import { H1, H2, P, Section } from "@/components/Ui";
 import { ArticleMeta, WhatThisMeans, AuthorBox, RelatedNotes } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
+import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Article() {
   return (
-    <>
+    <NoteArticle href="/field-notes/co-jsme-museli-nasadit">
       <ArticleJsonLd
         headline="Nový web nestačí. Co jsme museli nasadit, aby ho AI vůbec „přečetla“"
         description="Případová studie o technickém a strategickém nasazení pro AI viditelnost."
@@ -32,6 +33,7 @@ export default function Article() {
           webem, kterému AI rozumí.
         </P>
       </Section>
+      <NoteFindings href="/field-notes/co-jsme-museli-nasadit" className="mb-14 lg:hidden" />
 
       <Section>
         <H2>Technologie webu má význam</H2>
@@ -94,6 +96,6 @@ export default function Article() {
           ]}
         />
       </Section>
-    </>
+    </NoteArticle>
   );
 }
