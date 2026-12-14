@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { audits, caseStudy, guides, noteNumber, research } from "@/lib/fieldNotes";
+import { audits, caseStudy, guides, noteCode, research } from "@/lib/fieldNotes";
 import {
   BODY,
   BODY_ON_NAVY,
@@ -79,7 +79,7 @@ export default function FieldNotes() {
                       />
                       <span className="flex flex-col gap-1">
                         <span className="font-mono text-[13px] tracking-[0.04em] text-on-navy-muted">
-                          zápis {noteNumber(n.href)} · {n.part?.toLowerCase()}
+                          {noteCode(n.href)} · {n.part?.toLowerCase()}
                         </span>
                         <span className="font-serif text-[20px] leading-[1.3] text-on-navy decoration-on-navy-muted underline-offset-[5px] group-hover:underline md:text-[22px]">
                           {n.title}

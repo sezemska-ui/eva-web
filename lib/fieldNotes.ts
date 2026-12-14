@@ -15,6 +15,8 @@ export type FieldNote = {
   dateModified: string; // RRRR-MM-DD, poslední commit, který měnil text článku
   // Obor a místo klienta nebo testu pro „spis“ zápisu, u průvodců chybí
   field?: string;
+  // Čím se měřilo, jen u zápisů s vlastním testem
+  method?: string;
   // Tři hlavní zjištění pro potenciálního klienta, jen z textu článku
   findings: [string, string, string];
 };
@@ -29,6 +31,7 @@ export const fieldNotes: FieldNote[] = [
     datePublished: "2026-11-19",
     dateModified: "2026-11-19",
     field: "ubytování · Český ráj",
+    method: "ChatGPT, Přehled od AI v Googlu, Perplexity",
     findings: [
       "Stejný hotel může AI doporučit párům, a rodinám přitom skoro vůbec.",
       "AI dává přednost podnikům, o kterých jde říct jedna jasná věta pro jeden typ hosta a potvrzuje ji i někdo jiný.",
@@ -43,6 +46,7 @@ export const fieldNotes: FieldNote[] = [
     datePublished: "2026-11-14",
     dateModified: "2026-11-14",
     field: "čištění fasád · Mladá Boleslav",
+    method: "ChatGPT, Google Režim AI, Perplexity",
     findings: [
       "AI firmu doporučila, když zákazník hledal konkrétní službu, ale skoro nikdy, když chtěl ověřenou firmu.",
       "Neověřený profil na Firmy.cz se špatným oborem ji vyřadil z katalogu, ze kterého AI čerpala nejvíc.",
@@ -71,6 +75,7 @@ export const fieldNotes: FieldNote[] = [
     datePublished: "2026-08-20",
     dateModified: "2026-10-11",
     field: "fotografka · Český ráj",
+    method: "ChatGPT, Přehled od AI v Googlu, Perplexity",
     findings: [
       "Kvalitní práce nestačí: AI dávala přednost jménům s delší historií a víc recenzemi.",
       "Google ji v Přehledu od AI zaměnil s jinou fotografkou stejného jména.",
@@ -116,6 +121,7 @@ export const fieldNotes: FieldNote[] = [
     datePublished: "2026-09-18",
     dateModified: "2026-10-11",
     field: "fotografka · Český ráj",
+    method: "ChatGPT, Přehled od AI v Googlu, Perplexity",
     findings: [
       "Po 31 dnech ji AI doporučila ve 23 z 30 testů, na začátku v 6.",
       "Rozhodl souhrn změn: web jako zdroj pravdy, strukturovaná data a všude stejné údaje.",
@@ -174,6 +180,11 @@ export const NOTE_KIND: Record<FieldNote["group"], string> = {
   caseStudy: "případová studie",
   guide: "průvodce",
 };
+
+// Evidenční kód zápisu, např. „ZP-04“
+export function noteCode(href: string): string {
+  return `ZP-${noteNumber(href)}`;
+}
 
 // Číslo zápisu podle pořadí vydání: nejstarší je zápis č. 01
 export function noteNumber(href: string): string {

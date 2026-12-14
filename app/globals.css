@@ -172,31 +172,17 @@ main:has(> [data-full-bleed]) {
   color: var(--color-muted);
 }
 
-/* Kroužková vazba na okraji karty zápisu: dírky v papíře a kovové kroužky přes hranu tmavého okraje */
-.ring-binding::after {
-  content: "";
-  position: absolute;
-  top: 84px; /* kroužky až pod číslem zápisu */
-  bottom: 14px;
-  right: -11px;
-  width: 22px;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 17px 50%, var(--color-ink) 0 2.5px, transparent 3px) 0 0 / 22px 34px repeat-y,
-    radial-gradient(ellipse 10px 4.5px at 50% 50%, transparent 0 6.5px, var(--color-on-navy-2) 7px 9px, transparent 9.5px) 0 0 / 22px 34px repeat-y;
-}
 
-/* Kroužková vazba v článku: hřbet otevřeného notesu uprostřed mezery mezi okrajem a textem */
-.ring-spine {
+/* Zápis z praxe: svislé měřítko mezi hlavičkou protokolu a textem, drobné čárky po 12 px, delší po 60 px */
+.ruler-spine {
   position: absolute;
   top: 0;
   bottom: 0;
-  right: calc(-0.5 * clamp(40px, 5vw, 72px) - 12px);
-  width: 24px;
+  right: calc(-0.5 * clamp(40px, 5vw, 72px) - 4px);
+  width: 9px;
   pointer-events: none;
   background:
-    radial-gradient(circle at 4px 50%, var(--color-muted) 0 2.5px, transparent 3px) 0 0 / 24px 34px repeat-y,
-    radial-gradient(circle at 20px 50%, var(--color-muted) 0 2.5px, transparent 3px) 0 0 / 24px 34px repeat-y,
-    radial-gradient(ellipse 11px 5px at 50% 50%, transparent 0 7.5px, var(--color-ink-2) 8px 10px, transparent 10.5px) 0 0 / 24px 34px repeat-y,
-    linear-gradient(var(--color-rule), var(--color-rule)) 50% 0 / 1px 100% no-repeat;
+    linear-gradient(var(--color-rule), var(--color-rule)) 100% 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--color-ink-2) 0 1px, transparent 1px 60px) 0 0 / 9px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--color-rule) 0 1px, transparent 1px 12px) 100% 0 / 5px 100% no-repeat;
 }

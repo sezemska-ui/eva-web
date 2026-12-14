@@ -43,8 +43,8 @@ export default function NoteToc() {
 
   if (items.length < 2) return null;
   return (
-    <nav aria-label="Obsah zápisu" className="hidden flex-col gap-3 lg:flex">
-      <p className="font-mono text-[13px] tracking-[0.04em] text-muted">obsah</p>
+    <nav aria-label="Osnova zápisu" className="hidden flex-col gap-3 lg:flex">
+      <p className="font-mono text-[13px] tracking-[0.04em] text-muted">osnova</p>
       <ol className="flex flex-col gap-2">
         {items.map((it) => (
           <li key={it.id}>

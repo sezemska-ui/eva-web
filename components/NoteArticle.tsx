@@ -1,16 +1,19 @@
 import Link from "next/link";
-import { NOTE_KIND, caseStudy, formatNoteDate, getNote, noteNumber } from "@/lib/fieldNotes";
+import { NOTE_KIND, caseStudy, formatNoteDate, getNote, noteCode, noteNumber } from "@/lib/fieldNotes";
 import { WRAP } from "./Ui";
 import NoteToc from "./NoteToc";
 
-// Šablona zápisu z praxe: vlevo okraj zápisníku (číslo zápisu, spis, hlavní zjištění, obsah),
-// uprostřed kroužková vazba jako v otevřeném notesu, vpravo text článku. Podnadpisy dostávají čísla na okraji (globals.css, .note-body).
+// Šablona zápisu z praxe jako protokol z měření: vlevo hlavička (číslo, údaje, výsledek, osnova),
+// uprostřed svislé měřítko, vpravo text článku. Podnadpisy dostávají čísla na okraji (globals.css, .note-body).
 
 export function NoteFindings({ href, className = "" }: { href: string; className?: string }) {
   const note = getNote(href);
   return (
     <div className={`flex flex-col gap-3 border border-rule bg-paper-2 p-5 ${className}`}>
-      <p className="font-mono text-[13px] tracking-[0.04em] text-muted">hlavní zjištění</p>
+      <p className="flex items-center gap-3 font-mono text-[13px] tracking-[0.04em] text-muted">
+        <span aria-hidden="true" className="h-px w-6 bg-ink" />
+        výsledek
+      </p>
       <ol className="flex flex-col gap-3">
         {note.findings.map((f, i) => (
           <li key={f} className="flex gap-3 text-[15px] leading-[1.55] text-ink">
@@ -58,6 +61,7 @@ export default function NoteArticle({ href, children }: { href: string; children
   const facts: [string, string][] = [
     ["typ", `${NOTE_KIND[note.group]}${note.part ? ` · ${note.part.toLowerCase()}` : ""}`],
     ...(note.field ? ([["obor a místo", note.field]] as [string, string][]) : []),
+    ...(note.method ? ([["metoda", note.method]] as [string, string][]) : []),
     ["vydáno", formatNoteDate(note.datePublished)],
   ];
   return (
@@ -65,14 +69,14 @@ export default function NoteArticle({ href, children }: { href: string; children
       <div
         className={`${WRAP} grid grid-cols-1 gap-x-[clamp(40px,5vw,72px)] pb-[clamp(80px,9vw,128px)] pt-[clamp(40px,5vw,72px)] lg:grid-cols-[280px_minmax(0,1fr)]`}
       >
-        {/* Okraj zápisníku, na mobilu jen číslo a spis nahoře */}
+        {/* Hlavička protokolu, na mobilu jen číslo a údaje nahoře */}
         <aside className="relative mb-10 lg:mb-0">
-          {/* Kroužková vazba uprostřed mezery: okraj a text jako dvě stránky otevřeného notesu */}
-          <span aria-hidden="true" className="ring-spine hidden lg:block" />
+          {/* Svislé měřítko uprostřed mezery mezi hlavičkou a textem */}
+          <span aria-hidden="true" className="ruler-spine hidden lg:block" />
           <div className="flex flex-col gap-6 lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto lg:pb-8">
             <div className="flex items-end gap-4">
               <span className="font-serif text-[56px] leading-[0.9] text-ink">{noteNumber(href)}</span>
-              <span className="pb-1 font-mono text-[13px] tracking-[0.04em] text-muted">zápis z praxe</span>
+              <span className="pb-1 font-mono text-[13px] tracking-[0.04em] text-muted">protokol {noteCode(href)}</span>
             </div>
             <dl className="border-t border-rule">
               {facts.map(([k, v]) => (
