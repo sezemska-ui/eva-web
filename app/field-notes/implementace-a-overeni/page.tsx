@@ -7,9 +7,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Od strategie k nasazení — Eva Sezemská",
+  title: "Od strategie k nasazení | Eva Sezemská",
   description:
-    "Případová studie: spolupráce s webmasterem, implementace AI viditelnosti a co odhalilo ověření po nasazení — zrychlení načítání z 14,5 s na 2,9 s.",
+    "Případová studie: spolupráce s webmasterem, implementace AI viditelnosti a co odhalilo ověření po nasazení, včetně zrychlení načítání z 14,5 s na 2,9 s.",
   path: "/field-notes/implementace-a-overeni",
 });
 
@@ -17,7 +17,7 @@ export default function Article() {
   return (
     <NoteArticle href="/field-notes/implementace-a-overeni">
       <ArticleJsonLd
-        headline="Strategie nestačí. Jak jsme ji dostali na živý web — a co ukazuje ověření po nasazení."
+        headline="Strategie nestačí. Jak jsme ji dostali na živý web a co ukazuje ověření po nasazení."
         description="Případová studie o implementaci AI viditelnosti fotografky ve spolupráci s webmasterem a o ověření výsledků po nasazení."
         url="/field-notes/implementace-a-overeni"
       />
@@ -25,12 +25,12 @@ export default function Article() {
         <Breadcrumbs items={[{ label: "Domů", href: "/" }, { label: "Z praxe", href: "/field-notes" }, { label: "Od strategie k nasazení" }]} />
         <ArticleMeta category="Případová studie · část 3/5" href="/field-notes/implementace-a-overeni" />
         <H1>
-          Strategie nestačí. Jak jsme ji dostali na živý web — a co ukazuje
+          Strategie nestačí. Jak jsme ji dostali na živý web a co ukazuje
           ověření po nasazení.
         </H1>
         <P>
           Dobrá strategie AI viditelnosti je jen plán. Aby fungovala, musí ji
-          někdo skutečně nasadit — a pak ověřit, že to, co mělo být hotové,
+          někdo skutečně nasadit a pak ověřit, že to, co mělo být hotové,
           opravdu funguje tak, jak má. Tohle je záznam obojího: spolupráce s
           webmasterem na implementaci a to, co odhalila kontrola po spuštění.
         </P>
@@ -42,7 +42,7 @@ export default function Article() {
         <P>
           Implementace probíhala v úzké spolupráci s webmasterem Michalem
           Jirákem, který web technicky realizoval na Next.js a Sanity CMS.
-          Celá komunikace proběhla na dálku — bez jediné dlouhé osobní
+          Celá komunikace proběhla na dálku, bez jediné dlouhé osobní
           schůzky, jen s jedním telefonátem těsně před spuštěním.
         </P>
         <P>
@@ -62,38 +62,37 @@ export default function Article() {
         </P>
         <ul className="flex flex-col gap-3">
           <li className="text-[15px] text-ink-2">
-            <span className="font-semibold text-ink">Technický základ</span>{" "}
-            — server-side rendering (Next.js), robots.txt a sitemap, aby byl
+            <span className="font-semibold text-ink">Technický základ</span>:{" "}
+            server-side rendering (Next.js), robots.txt a sitemap, aby byl
             web vůbec dostupný a čitelný pro crawling.
           </li>
           <li className="text-[15px] text-ink-2">
             <span className="font-semibold text-ink">
               Strukturovaná data a obsah
-            </span>{" "}
-            — schema markup (Person, LocalBusiness/ProfessionalService,
+            </span>:{" "}
+            schema markup (Person, LocalBusiness/ProfessionalService,
             OfferCatalog, WebSite, WebPage, FAQPage, ImageObject) propojený s
             Wikidaty míst, title tagy, geo meta tagy a viditelná FAQ sekce.
           </li>
           <li className="text-[15px] text-ink-2">
-            <span className="font-semibold text-ink">Obsah fotek</span> —
+            <span className="font-semibold text-ink">Obsah fotek</span>:
             přejmenování souborů fotografií (např.
             rodinne-foceni-jicin.png) a alt popisky, které si klientka
             spravuje sama přímo v Sanity CMS.
           </li>
           <li className="text-[15px] text-ink-2">
-            <span className="font-semibold text-ink">Blog</span> — nová
+            <span className="font-semibold text-ink">Blog</span>: nová
             sekce, kterou webmaster propojil tak, že každý nový článek
             automaticky vygeneruje i vlastní BlogPosting schema.
           </li>
           <li className="text-[15px] text-ink-2">
-            <span className="font-semibold text-ink">llms.txt</span> —
+            <span className="font-semibold text-ink">llms.txt</span>:
             nasazený přímo webmasterem na server.
           </li>
         </ul>
         <P>
           Design a obsah šly ruku v ruce se stejnou pečlivostí: do hero sekce
-          bylo potřeba přidat, kdo klientka je — „Fotografka z Českého ráje“ —
-          a lokality, kde působí, aniž by to narušilo dominantní postavení
+          bylo potřeba přidat, kdo klientka je („Fotografka z Českého ráje“), a lokality, kde působí, aniž by to narušilo dominantní postavení
           jejího jména. Řešením bylo menší písmo, verzálky a nižší
           průhlednost pro popisek i lokality.
         </P>
@@ -103,7 +102,7 @@ export default function Article() {
         <H2>Jak jsme ověřovali, že všechno skutečně funguje?</H2>
         <P>
           Web byl spuštěn 18. 8. 2026, pod tlakem končícího starého hostingu.
-          Vyhodnocení jsem proto stavěla na vlastním testování — před
+          Vyhodnocení jsem proto stavěla na vlastním testování. Před
           spuštěním se klientka v Google rankingu pohybovala zhruba na 4.–5.
           straně, srovnávací analytická data z původního webu chybí, protože
           tam nebyla nasazená.
@@ -113,26 +112,25 @@ export default function Article() {
           Overview a Perplexity ukázalo zlepšení oproti květnu. Až s
           odstupem ale technická validace na produkci odhalila nesrovnalost:
           schema.org validátor našel neplatnou hodnotu „Photographer“ místo
-          správného „LocalBusiness“ jako součásti typu business entity — ne
-          kritická chyba, ale stálo za to ji opravit kvůli čistotě dat.
+          správného „LocalBusiness“ jako součásti typu business entity. Nebyla to kritická chyba, ale stálo za to ji opravit kvůli čistotě dat.
         </P>
         <P>
           Test v PageSpeed Insights zase v sekci „Procházení agenty“ odhalil,
           že odkazy na podstránky služeb chyběly hned u výčtu služeb a byly
-          až na konci souboru — přesunula jsem je přímo k příslušným sekcím.
+          až na konci souboru. Přesunula jsem je přímo k příslušným sekcím.
           Stejný test zachytil i výrazné zrychlení načítání hlavního obsahu
           stránky (LCP):
         </P>
         <div className="grid grid-cols-2 gap-6 border border-rule p-5">
           <div>
             <div className="mb-1 font-mono text-[13px] tracking-[0.04em] text-muted">
-              LCP — duben 2026
+              LCP, duben 2026
             </div>
             <div className="font-serif text-3xl text-ink">14,5 s</div>
           </div>
           <div>
             <div className="mb-1 font-mono text-[13px] tracking-[0.04em] text-muted">
-              LCP — září 2026
+              LCP, září 2026
             </div>
             <div className="font-serif text-3xl text-ink">2,9 s</div>
           </div>
@@ -140,8 +138,7 @@ export default function Article() {
         <P>
           Projekt je stále v rané fázi a výsledky zatím nejde přičítat
           jednotlivým úpravám izolovaně. V dalších dílech budu pracovat se
-          standardizovanými testy stejných dotazů a sledovat vývoj v čase —
-          přesně to shrnuje článek{" "}
+          standardizovanými testy stejných dotazů a sledovat vývoj v čase. Přesně to shrnuje článek{" "}
           <Link href="/field-notes/vysledky-po-31-dnech" className="text-ink underline decoration-rule underline-offset-4 hover:decoration-ink">
             Od záměny identity k 23 z 30 doporučení
           </Link>
@@ -152,9 +149,9 @@ export default function Article() {
       <Section>
         <WhatThisMeans
           points={[
-            "Strategie bez implementace zůstává jen dokumentem — potřebuje webmastera, jasnou komunikaci a někoho, kdo hlídá pořadí kroků.",
+            "Strategie bez implementace zůstává jen dokumentem. Potřebuje webmastera, jasnou komunikaci a někoho, kdo hlídá pořadí kroků.",
             "Validátory (schema.org, PageSpeed Insights) najdou chyby, které při běžném testování přehlédnete. Stojí za to je po nasazení spustit a jejich výsledky projít.",
-            "Rychlost načítání není jen otázka pohodlí uživatele — ovlivňuje i to, jak snadno vás dokážou přečíst vyhledávače a AI systémy.",
+            "Rychlost načítání není jen otázka pohodlí uživatele, ovlivňuje i to, jak snadno vás dokážou přečíst vyhledávače a AI systémy.",
           ]}
         />
       </Section>

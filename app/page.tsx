@@ -163,7 +163,7 @@ export default function Home() {
             <SectionLabel tone="navy">03 – test doporučení</SectionLabel>
             <h2 className={H2_ON_NAVY}>Co se stane, když zákazník nezná vaše jméno?</h2>
             <p className={BODY_ON_NAVY}>
-              Tohle je skutečný výstup {TEST_TOOL} na běžný zákaznický dotaz — bez
+              Tohle je skutečný výstup {TEST_TOOL} na běžný zákaznický dotaz, bez
               jména jakékoli konkrétní firmy, jen s&nbsp;popisem toho, co člověk hledá.
             </p>
             <dl className="mt-4 grid grid-cols-[110px_1fr] items-baseline gap-4 border-t border-rule-navy pt-7 sm:grid-cols-[140px_1fr]">

@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Audit AI viditelnosti — Eva Sezemská",
+  title: "Audit AI viditelnosti | Eva Sezemská",
   description:
-    "Zjistím, jak vás dnes vidí ChatGPT, Perplexity a Přehled od AI v Googlu — a proč AI někdy doporučí konkurenci místo vás.",
+    "Zjistím, jak vás dnes vidí ChatGPT, Perplexity a Přehled od AI v Googlu a proč AI někdy doporučí konkurenci místo vás.",
   path: "/sluzby/ai-search-visibility-audit",
 });
 

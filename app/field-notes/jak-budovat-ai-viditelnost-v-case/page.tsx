@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { getNote } from "@/lib/fieldNotes";
 
-const TITLE = "Jak budovat AI viditelnost v čase — Eva Sezemská";
+const TITLE = "Jak budovat AI viditelnost v čase | Eva Sezemská";
 const DESCRIPTION =
   "Po technickém základu přichází obsah, recenze a lokální autorita. Závěr případové studie AI viditelnosti fotografky z Českého ráje: co dělat průběžně.";
 const URL_PATH = "/field-notes/jak-budovat-ai-viditelnost-v-case";

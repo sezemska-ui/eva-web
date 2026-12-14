@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "FAQ — Eva Sezemská",
+  title: "FAQ | Eva Sezemská",
   description:
     "Odpovědi na otázky o AI viditelnosti, cenách, auditu, strategii, implementaci a budování důvěryhodnosti.",
   path: "/faq",
@@ -31,14 +31,14 @@ const questions = [
           ale potřeba dodržet základní kroky pro správné testování:
         </P>
         <ul className="mb-4 flex flex-col gap-2 text-[15px] text-ink-2">
-          <li>— odpojte se od firemní wifi, použijte mobilní data,</li>
+          <li>– odpojte se od firemní wifi, použijte mobilní data,</li>
           <li>
-            — zapněte Google v anonymním režimu (inkognito) a v ChatGPT nový
+            – zapněte Google v anonymním režimu (inkognito) a v ChatGPT nový
             nebo nepersonalizovaný chat,
           </li>
-          <li>— zakažte přístup k GPS, pokud se vás prohlížeč zeptá,</li>
+          <li>– zakažte přístup k GPS, pokud se vás prohlížeč zeptá,</li>
           <li>
-            — zeptejte se tak, jak by vaše služby mohl hledat váš zákazník,
+            – zeptejte se tak, jak by vaše služby mohl hledat váš zákazník,
             ale nezmiňujte svůj název, např. „Najdi mi místo na svatbu v
             Českém ráji, kde mohu ubytovat 100 lidí“, a klidně dotaz
             opakujte v novém chatu nebo zadejte nový.
@@ -92,27 +92,27 @@ const questions = [
         <P>V praxi u klientů např. sleduji:</P>
         <ul className="mb-4 flex flex-col gap-2 text-[15px] text-ink-2">
           <li>
-            — jak dlouho váš web existuje. U nových webů pozoruji, že může
+            – jak dlouho váš web existuje. U nových webů pozoruji, že může
             trvat déle, než si vyhledávače a AI vytvoří dostatečně jasnou
             představu o firmě a začnou její web stabilně využívat jako
             zdroj,
           </li>
           <li>
-            — máte nastavené on-page SEO tak, aby odpovídalo hledání
+            – máte nastavené on-page SEO tak, aby odpovídalo hledání
             zákazníků a napříč webem popisovalo, kdo jste, co nabízíte, kde
             působíte a pro koho,
           </li>
           <li>
-            — píšete na svém webu odborný (ne generický) obsah, který AI
+            – píšete na svém webu odborný (ne generický) obsah, který AI
             může citovat,
           </li>
           <li>
-            — u lokálních firem máte založený aspoň Profil firmy na Googlu a
+            – u lokálních firem máte založený aspoň Profil firmy na Googlu a
             sbíráte na něm recenze,
           </li>
           <li>
-            — v PR kampaních vytváříte vazby a posilujete svoji digitální
-            identitu — zmínky v médiích, diskuzích, článcích, podcastech
+            – v PR kampaních vytváříte vazby a posilujete svoji digitální
+            identitu: zmínky v médiích, diskuzích, článcích, podcastech
             nebo přes backlinky.
           </li>
         </ul>
@@ -367,7 +367,7 @@ const questionsPlain = [
   },
   {
     q: questions[8].q,
-    a: "Ano, v rámci strategie lze navrhnout posílení důvěryhodnosti mimo web — odborné články, média, rozhovory, partnerské weby, katalogy nebo profesní profily, podle oboru a cílových zákazníků.",
+    a: "Ano, v rámci strategie lze navrhnout posílení důvěryhodnosti mimo web: odborné články, média, rozhovory, partnerské weby, katalogy nebo profesní profily, podle oboru a cílových zákazníků.",
   },
   {
     q: questions[9].q,

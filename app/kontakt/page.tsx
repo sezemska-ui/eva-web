@@ -20,7 +20,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Kontakt — Eva Sezemská",
+  title: "Kontakt | Eva Sezemská",
   description:
     "Nejste si jistí, jak vás vyhledávače a AI systémy vnímají? Domluvte si konzultaci, nebo napište přímo.",
   path: "/kontakt",
@@ -151,7 +151,7 @@ export default function Kontakt() {
           <SectionLabel>02 – úvodní konzultace</SectionLabel>
           <h2 className={H2_CLASS}>Úvodní konzultace</h2>
           <p className={`${BODY} md:text-[20px]`}>
-            Nejrychlejší cesta, jak začít — 60 minut na to, abychom společně
+            Nejrychlejší cesta, jak začít: 60 minut na to, abychom společně
             zjistili, kde je problém a jaký další krok dává smysl.
           </p>
           <div className="mt-2 flex flex-col items-start gap-4">

@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { getNote } from "@/lib/fieldNotes";
 
-const TITLE = "Jak AI vyhledávače doporučují firmu na čištění fasád — Eva Sezemská";
+const TITLE = "Jak AI vyhledávače doporučují firmu na čištění fasád | Eva Sezemská";
 const HEADLINE = "Případová studie: Jak AI vyhledávače doporučují firmu na čištění fasád";
 const DESCRIPTION =
   "Audit AI viditelnosti firmy Přijedeme Umyjeme: 111 odpovědí ChatGPT, Google Režimu AI a Perplexity. Kdy AI firmu doporučí, odkud o ní čerpá a co si z toho mohou vzít místní řemeslníci.";
@@ -115,26 +115,26 @@ export default function Article() {
           <p className="mb-3 text-[15px] font-semibold text-ink">Shrnutí</p>
           <ul className="flex flex-col gap-2 text-[14.5px] leading-relaxed text-ink-2">
             <li>
-              — V říjnu 2026 jsem pro firmu Přijedeme Umyjeme otestovala, jak ji
+              – V říjnu 2026 jsem pro firmu Přijedeme Umyjeme otestovala, jak ji
               doporučují ChatGPT, Google Režim AI a Perplexity. Celkem 111
               odpovědí.
             </li>
             <li>
-              — Když zákazník hledal konkrétní službu, AI firmu doporučila ve
+              – Když zákazník hledal konkrétní službu, AI firmu doporučila ve
               46 % odpovědí. Když chtěl ověřenou a spolehlivou firmu, jen v
               9 %.
             </li>
             <li>
-              — Nejčastějším zdrojem byl katalog Firmy.cz (62 % odpovědí). Firma
+              – Nejčastějším zdrojem byl katalog Firmy.cz (62 % odpovědí). Firma
               v něm ale měla automaticky založený profil se špatným oborem,
               takže mezi firmami na čištění fasád chyběla.
             </li>
             <li>
-              — Všechna doporučení stála na webu firmy. Vlastní profily firmě
+              – Všechna doporučení stála na webu firmy. Vlastní profily firmě
               nepomohly ani jednou.
             </li>
             <li>
-              — Firma teď profily převzala a sjednocuje údaje. Za pár měsíců
+              – Firma teď profily převzala a sjednocuje údaje. Za pár měsíců
               test zopakuji a výsledky porovnám.
             </li>
           </ul>
@@ -161,20 +161,20 @@ export default function Article() {
         <div className="mb-6 max-w-[70ch] border-l-2 border-gold pl-5">
           <ul className="flex flex-col gap-2 text-[15px] leading-relaxed text-ink-2">
             <li>
-              — 15 dotazů, které by mohl položit skutečný zákazník: od „kdo
+              – 15 dotazů, které by mohl položit skutečný zákazník: od „kdo
               vyčistí fasádu v Mladé Boleslavi“ po „je tahle firma spolehlivá?“
             </li>
-            <li>— Tři nástroje: ChatGPT, Google Režim AI a Perplexity</li>
+            <li>– Tři nástroje: ChatGPT, Google Režim AI a Perplexity</li>
             <li>
-              — Bez přihlášení, v anonymním okně, s polohou Mladá Boleslav,
+              – Bez přihlášení, v anonymním okně, s polohou Mladá Boleslav,
               každý pokus jako nová konverzace
             </li>
             <li>
-              — Každý dotaz dvakrát, a když se výsledky lišily, potřetí. Celkem
+              – Každý dotaz dvakrát, a když se výsledky lišily, potřetí. Celkem
               111 odpovědí.
             </li>
             <li>
-              — U každé odpovědi jsem zapsala, jestli AI firmu{" "}
+              – U každé odpovědi jsem zapsala, jestli AI firmu{" "}
               <strong className={strongClass}>doporučila</strong> (vybrala ji
               nebo se za ni zaručila),{" "}
               <strong className={strongClass}>zmínila</strong> (uvedla ji, ale
@@ -506,7 +506,7 @@ export default function Article() {
             </p>
           </blockquote>
           <figcaption className="mt-4 font-mono text-[12px] text-muted">
-            — Lukáš Kaudl, Přijedeme Umyjeme s.r.o.
+            – Lukáš Kaudl, Přijedeme Umyjeme s.r.o.
           </figcaption>
         </figure>
       </Section>

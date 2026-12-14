@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const SITE_NAME = "Eva Sezemská — AI Search Strategist";
+const SITE_NAME = "Eva Sezemská | AI Search Strategist";
 // Jednotný obrázek pro sdílení na všech stránkách, 1200 × 630
 const IMAGE = {
   url: "/images/og-searchstrategy.jpg",

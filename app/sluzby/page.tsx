@@ -7,9 +7,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Služby — Eva Sezemská",
+  title: "Služby | Eva Sezemská",
   description:
-    "Úvodní konzultace, audit, strategie, implementace a budování důvěryhodnosti — kroky k tomu, aby vás vyhledávače a AI dohledaly, pochopily a doporučily.",
+    "Úvodní konzultace, audit, strategie, implementace a budování důvěryhodnosti: kroky k tomu, aby vás vyhledávače a AI dohledaly, pochopily a doporučily.",
   path: "/sluzby",
 });
 

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Budování důvěryhodnosti — Eva Sezemská",
+  title: "Budování důvěryhodnosti | Eva Sezemská",
   description:
     "Recenze, katalogy, místní média a zmínky na jiných webech, aby AI věděla, že vám lidé věří. Měsíční spolupráce s pravidelným měřením doporučení.",
   path: "/sluzby/digital-authority",
