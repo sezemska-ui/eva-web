@@ -18,7 +18,11 @@ export function NoteFindings({ href, className = "" }: { href: string; className
         {note.findings.map((f, i) => (
           <li key={f} className="flex gap-3 text-[15px] leading-[1.55] text-ink">
             <span className="flex-none pt-[2px] font-mono text-[12px] text-muted">{String(i + 1).padStart(2, "0")}</span>
-            <span>{f}</span>
+            <span>
+              {f}
+              {/* Stejná zlatá čárka jako v logu, v článku bez dopisování */}
+              {i === note.findings.length - 1 && <span aria-hidden="true" className="es-cursor" />}
+            </span>
           </li>
         ))}
       </ol>

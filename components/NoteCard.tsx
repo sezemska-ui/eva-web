@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TypedFindings from "./TypedFindings";
 import { NOTE_KIND, formatNoteDate, noteCode, noteNumber, type FieldNote } from "@/lib/fieldNotes";
 
 // Karta zápisu jako protokol z měření: evidenční číslo na tmavém štítku vlevo,
@@ -32,16 +33,7 @@ export default function NoteCard({ note }: { note: FieldNote }) {
             <span aria-hidden="true" className="h-px w-6 bg-ink" />
             výsledek
           </span>
-          <span className="flex flex-col gap-2.5">
-            {note.findings.map((f) => (
-              <span key={f} className="flex gap-3 text-[16px] leading-[1.55] text-ink-2">
-                <span aria-hidden="true" className="text-muted">
-                  –
-                </span>
-                <span>{f}</span>
-              </span>
-            ))}
-          </span>
+          <TypedFindings items={note.findings} />
         </span>
         <span className="mt-auto pt-2 text-[15px] font-semibold text-ink underline decoration-rule underline-offset-[6px] group-hover:decoration-ink">
           Číst celý zápis
