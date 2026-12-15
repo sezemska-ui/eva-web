@@ -4,6 +4,7 @@ import { BTN_PRIMARY, LABEL, LEAD, WRAP } from "@/components/Ui";
 
 export const metadata: Metadata = {
   title: "Stránka nenalezena | Eva Sezemská",
+  robots: { index: false, follow: true },
 };
 
 const NEXT = [
