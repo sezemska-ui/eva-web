@@ -62,11 +62,20 @@ function SeriesNav({ href }: { href: string }) {
 
 export default function NoteArticle({ href, children }: { href: string; children: React.ReactNode }) {
   const note = getNote(href);
-  const facts: [string, string][] = [
+  const facts: [string, React.ReactNode][] = [
     ["typ", `${NOTE_KIND[note.group]}${note.part ? ` · ${note.part.toLowerCase()}` : ""}`],
     ...(note.field ? ([["obor a místo", note.field]] as [string, string][]) : []),
     ...(note.method ? ([["metoda", note.method]] as [string, string][]) : []),
+    [
+      "autorka",
+      <Link key="a" href="/o-mne" className="underline decoration-rule underline-offset-[4px] hover:decoration-ink">
+        Eva Sezemská
+      </Link>,
+    ],
     ["vydáno", formatNoteDate(note.datePublished)],
+    ...(note.dateModified !== note.datePublished
+      ? ([["aktualizováno", formatNoteDate(note.dateModified)]] as [string, string][])
+      : []),
   ];
   return (
     <div data-full-bleed>
@@ -77,7 +86,7 @@ export default function NoteArticle({ href, children }: { href: string; children
         <aside className="relative mb-10 lg:mb-0">
           {/* Svislé měřítko uprostřed mezery mezi hlavičkou a textem */}
           <span aria-hidden="true" className="ruler-spine hidden lg:block" />
-          <div className="flex flex-col gap-6 lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto lg:pb-8">
+          <div className="flex flex-col gap-6 lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto lg:pb-8 lg:[scrollbar-color:var(--color-rule)_transparent] lg:[scrollbar-width:thin]">
             <div className="flex items-end gap-4">
               <span className="font-serif text-[56px] leading-[0.9] text-ink">{noteNumber(href)}</span>
               <span className="pb-1 font-mono text-[13px] tracking-[0.04em] text-muted">protokol {noteCode(href)}</span>

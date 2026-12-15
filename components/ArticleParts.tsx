@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CONSULTATION_HREF, ConsultationButton, LABEL, TEXT_LINK } from "./Ui";
-import { formatNoteDate, getNote, type FieldNote } from "@/lib/fieldNotes";
+import { caseStudy, formatNoteDate, noteCode, type FieldNote } from "@/lib/fieldNotes";
 
 // „Publikováno 14. 10. 2026“, případně „· Aktualizováno …“, data bere z lib/fieldNotes.ts
 export function NoteDates({ note }: { note: FieldNote }) {
@@ -13,32 +13,36 @@ export function NoteDates({ note }: { note: FieldNote }) {
   );
 }
 
-export function ArticleMeta({ category, href }: { category: string; href: string }) {
+
+// Box v textu zápisu (shrnutí, rychlý přehled): stejná podoba jako blok „výsledek“ v hlavičce protokolu
+export function NoteBox({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className={`mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 ${LABEL}`}>
-      <span className="text-ink">{category}</span>
-      {/* Tečka jen na širší obrazovce, na mobilu by po zalomení zůstala sama */}
-      <span className="sm:before:mr-3 sm:before:content-['·']">
-        <NoteDates note={getNote(href)} />
-      </span>
+    <div className="my-6 border border-rule bg-paper-2 p-5 sm:p-6">
+      <p className="mb-4 flex items-center gap-3 font-mono text-[13px] tracking-[0.04em] text-muted">
+        <span aria-hidden="true" className="h-px w-6 bg-ink" />
+        {label}
+      </p>
+      {children}
     </div>
   );
 }
 
-// Box o autorce pod každým článkem
+// Box o autorce pod každým článkem, vizitka jako na Kontaktu
 export function AuthorBox() {
   const linkClass = `py-2 text-base ${TEXT_LINK}`;
   return (
-    <div className="mt-14 flex gap-5 border-y border-rule py-7 first:mt-0">
+    <div className="mt-14 flex flex-col gap-5 border-y border-rule py-8 first:mt-0 sm:flex-row sm:items-start sm:gap-7">
       <Image
-        src="/images/eva-portrait.jpg"
+        src="/images/eva-sezemska-portret.webp"
         alt="Eva Sezemská, AI Search Strategist z Mladé Boleslavi"
-        width={56}
-        height={56}
-        className="h-14 w-14 flex-none object-cover"
+        width={660}
+        height={825}
+        sizes="96px"
+        className="size-20 flex-none object-cover object-top md:size-24"
       />
       <div>
-        <p className="mb-2 max-w-[56ch] text-[17px] leading-[1.65] text-ink-2">
+        <p className={`mb-2 ${LABEL}`}>autorka</p>
+        <p className="mb-3 max-w-[56ch] text-[17px] leading-[1.65] text-ink-2">
           Eva Sezemská, AI Search Strategist z Mladé Boleslavi. Pomáhám firmám,
           aby je vyhledávače a AI správně pochopily a doporučily.
         </p>
@@ -55,13 +59,20 @@ export function AuthorBox() {
   );
 }
 
-export function WhatThisMeans({ points }: { points: string[] }) {
+// Body „co si odnést“ na konci zápisu; heading=false, když nad nimi už podnadpis je
+export function WhatThisMeans({ points, heading = true }: { points: string[]; heading?: boolean }) {
   return (
-    <div className="mt-14 bg-paper-2 px-6 py-10 sm:px-10">
-      <h2 className="mb-6 font-serif text-[28px] leading-[1.25] text-ink">Co to znamená pro váš byznys</h2>
+    <div className={heading ? "mt-14" : "mt-8"}>
+      {heading && (
+        <h2 className="mb-6 font-serif text-[clamp(26px,2.4vw,32px)] leading-[1.2] text-ink">Co to znamená pro váš byznys</h2>
+      )}
+      <p className="mb-3 flex items-center gap-3 font-mono text-[13px] tracking-[0.04em] text-muted">
+        <span aria-hidden="true" className="h-px w-6 bg-ink" />
+        co si odnést
+      </p>
       <ol className="mb-8 flex flex-col border-t border-rule">
         {points.map((p, i) => (
-          <li key={i} className="flex gap-5 border-b border-rule py-3.5 text-[17px] leading-[1.65] text-ink-2">
+          <li key={i} className="flex gap-5 border-b border-rule py-4 text-[17px] leading-[1.65] text-ink-2">
             <span className="w-6 flex-none pt-[3px] font-mono text-[13px] text-muted">{String(i + 1).padStart(2, "0")}</span>
             <span>{p}</span>
           </li>
@@ -72,22 +83,32 @@ export function WhatThisMeans({ points }: { points: string[] }) {
   );
 }
 
+// Další zápisy pod článkem: s číslem protokolu, bez dílů, které už nabízí navigace předchozí / další
 export function RelatedNotes({
+  current,
   notes,
 }: {
+  current: string;
   notes: { title: string; href: string }[];
 }) {
+  const i = caseStudy.findIndex((n) => n.href === current);
+  const neighbours = i < 0 ? [] : [caseStudy[i - 1]?.href, caseStudy[i + 1]?.href];
+  const list = notes.filter((n) => n.href !== current && !neighbours.includes(n.href));
+  if (!list.length) return null;
   return (
     <div className="mt-14">
-      <div className={`mb-4 ${LABEL}`}>Další zápisy z praxe</div>
+      <div className={`mb-4 ${LABEL}`}>další zápisy z praxe</div>
       <div className="flex flex-col border-t border-rule">
-        {notes.map((note) => (
+        {list.map((note) => (
           <Link
             key={note.href}
             href={note.href}
-            className="border-b border-rule py-4 font-serif text-[21px] leading-[1.35] text-ink decoration-rule underline-offset-[5px] hover:underline"
+            className="group grid grid-cols-[64px_1fr] items-baseline gap-4 border-b border-rule py-4"
           >
-            {note.title}
+            <span className="font-mono text-[13px] tracking-[0.04em] text-muted">{noteCode(note.href)}</span>
+            <span className="font-serif text-[21px] leading-[1.35] text-ink decoration-rule underline-offset-[5px] group-hover:underline">
+              {note.title}
+            </span>
           </Link>
         ))}
       </div>

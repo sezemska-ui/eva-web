@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { H1, H2, P, Section, CtaBox } from "@/components/Ui";
-import { ArticleMeta, AuthorBox } from "@/components/ArticleParts";
+import { AuthorBox } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
 import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
@@ -148,7 +148,6 @@ export default function Article() {
             { label: "Český ráj: páry a rodiny" },
           ]}
         />
-        <ArticleMeta category="Výzkum · AI a ubytování" href={URL_PATH} />
         <H1>{HEADLINE}</H1>
         <p className="mb-6 font-mono text-[12px] tracking-[0.04em] text-muted">
           Test: 1.–19. 11. 2026 · 3 nástroje · 30 odpovědí v hlavním testu · 1. část ze 2

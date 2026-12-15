@@ -20,7 +20,7 @@ export default function NoteToc() {
   const [active, setActive] = useState("");
 
   useEffect(() => {
-    const hs = [...document.querySelectorAll<HTMLHeadingElement>(".note-body h2")];
+    const hs = [...document.querySelectorAll<HTMLHeadingElement>(".note-body h2:not([data-no-count])")];
     const list = hs.map((h, i) => {
       if (!h.id) h.id = slug(h.textContent || "") || `cast-${i + 1}`;
       return { id: h.id, text: (h.textContent || "").trim(), n: String(i + 1).padStart(2, "0") };

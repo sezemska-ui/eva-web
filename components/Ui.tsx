@@ -122,7 +122,7 @@ export function CtaBox({
 }) {
   return (
     <div className="bg-navy px-6 py-12 text-on-navy sm:px-12 sm:py-14">
-      <h2 className="mb-4 font-serif text-[32px] font-light leading-[1.12] tracking-[-0.01em] text-on-navy md:text-[42px]">
+      <h2 data-no-count className="mb-4 font-serif text-[32px] font-light leading-[1.12] tracking-[-0.01em] text-on-navy md:text-[42px]">
         {title}
       </h2>
       {children ? (

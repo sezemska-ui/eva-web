@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { H1, H2, P, Section } from "@/components/Ui";
-import { ArticleMeta, AuthorBox } from "@/components/ArticleParts";
+import { AuthorBox } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
 import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
@@ -38,16 +38,7 @@ export default function Article() {
       />
       <Section>
         <Breadcrumbs items={[{ label: "Domů", href: "/" }, { label: "Z praxe", href: "/field-notes" }, { label: "AI viditelnost v čase" }]} />
-        <ArticleMeta category="Případová studie · část 5/5" href="/field-notes/jak-budovat-ai-viditelnost-v-case" />
         <H1>Jak budovat AI viditelnost v čase</H1>
-        <P>
-          <strong className={strongClass}>Autorka:</strong> Eva Sezemská, AI Search
-          Strategist (
-          <Link href="/o-mne" className={linkClass}>
-            o autorce
-          </Link>
-          )
-        </P>
         <P>
           <em>
             Toto je poslední díl pětidílné případové studie o AI viditelnosti
@@ -493,36 +484,6 @@ export default function Article() {
         <AuthorBox />
       </Section>
 
-      <Section>
-        <H2>Další díly série</H2>
-        <ul className="flex flex-col gap-3">
-          <li className={listItemClass}>
-            <Link href="/field-notes/proc-ai-zamenila-identitu" className={linkClass}>
-              Jak AI zaměnila identitu mé klientky
-            </Link>{" "}
-            – část 1/5
-          </li>
-          <li className={listItemClass}>
-            <Link href="/field-notes/co-jsme-museli-nasadit" className={linkClass}>
-              Co jsme museli nasadit, aby AI web přečetla
-            </Link>{" "}
-            – část 2/5
-          </li>
-          <li className={listItemClass}>
-            <Link href="/field-notes/implementace-a-overeni" className={linkClass}>
-              Strategie nestačí – jak jsme ji dostali na živý web
-            </Link>{" "}
-            – část 3/5
-          </li>
-          <li className={listItemClass}>
-            <Link href="/field-notes/vysledky-po-31-dnech" className={linkClass}>
-              Od záměny identity k 23 z 30 doporučení: případová studie AI
-              viditelnosti po 31 dnech
-            </Link>{" "}
-            – část 4/5
-          </li>
-        </ul>
-      </Section>
     </NoteArticle>
   );
 }
