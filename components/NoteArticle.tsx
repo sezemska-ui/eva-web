@@ -86,7 +86,7 @@ export default function NoteArticle({ href, children }: { href: string; children
         <aside className="relative mb-10 lg:mb-0">
           {/* Svislé měřítko uprostřed mezery mezi hlavičkou a textem */}
           <span aria-hidden="true" className="ruler-spine hidden lg:block" />
-          <div className="flex flex-col gap-6 lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto lg:pb-8 lg:[scrollbar-color:var(--color-rule)_transparent] lg:[scrollbar-width:thin]">
+          <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pb-8 lg:[scrollbar-color:var(--color-rule)_transparent] lg:[scrollbar-width:thin]">
             <div className="flex items-end gap-4">
               <span className="font-serif text-[56px] leading-[0.9] text-ink">{noteNumber(href)}</span>
               <span className="pb-1 font-mono text-[13px] tracking-[0.04em] text-muted">protokol {noteCode(href)}</span>

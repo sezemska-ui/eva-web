@@ -158,7 +158,7 @@ main:has(> [data-full-bleed]) {
 }
 .note-body h2:not([data-no-count]) {
   counter-increment: note-h2;
-  scroll-margin-top: 2rem;
+  scroll-margin-top: 7rem;
 }
 .note-body h2:not([data-no-count])::before {
   content: counter(note-h2, decimal-leading-zero);
