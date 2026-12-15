@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { H1, H2, P, Section } from "@/components/Ui";
-import { ArticleMeta, WhatThisMeans, AuthorBox, RelatedNotes } from "@/components/ArticleParts";
+import { NoteBox, WhatThisMeans, AuthorBox, RelatedNotes } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
 import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
@@ -23,7 +23,6 @@ export default function Article() {
       />
       <Section>
         <Breadcrumbs items={[{ label: "Domů", href: "/" }, { label: "Z praxe", href: "/field-notes" }, { label: "Výsledky po 31 dnech" }]} />
-        <ArticleMeta category="Případová studie · část 4/5" href="/field-notes/vysledky-po-31-dnech" />
         <H1>Od záměny identity k 23 z 30 doporučení: případová studie AI viditelnosti po 31 dnech</H1>
         <P>
           Michaela Čížková je profesionální fotografka od roku 2022, žije v
@@ -36,10 +35,7 @@ export default function Article() {
       <NoteFindings href="/field-notes/vysledky-po-31-dnech" className="mb-14 lg:hidden" />
 
       <Section>
-        <div className="border border-rule bg-paper-2 p-6 sm:p-8">
-          <h2 className="mb-4 font-serif text-xl text-ink">
-            Rychlý přehled případové studie
-          </h2>
+        <NoteBox label="rychlý přehled případové studie">
           <div className="flex flex-col gap-4 text-[15px] text-ink-2">
             <p>
               <span className="font-semibold text-ink">Klient:</span>{" "}
@@ -70,11 +66,11 @@ export default function Article() {
               čekají na sjednocení.
             </p>
           </div>
-        </div>
+        </NoteBox>
       </Section>
 
       <Section>
-        <H2>Příběh na začátku: Když skvělá práce vyhledávačům nestačí</H2>
+        <H2>Když skvělá práce vyhledávačům nestačí</H2>
         <P>
           Michaela Čížková je profesionální fotografka od roku 2022. Žije v
           Mladějově v Čechách a její parketou je přirozená rodinná,
@@ -101,7 +97,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>Audit v květnu 2026: Proč AI klientku nedoporučovala?</H2>
+        <H2>Proč AI klientku v květnu nedoporučovala</H2>
         <P>
           Před zahájením jakýchkoliv prací jsme v květnu 2026 provedli audit
           AI viditelnosti. Otestovali jsme 10 reálných zákaznických dotazů
@@ -181,7 +177,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>Strategický plán: Jak jsme postavili novou digitální identitu?</H2>
+        <H2>Jak jsme postavili novou digitální identitu</H2>
         <P>
           Abychom Michaelu v očích AI vyhledávačů ukotvili jako důvěryhodnou
           volbu pro Český ráj, postupovali jsme takto:
@@ -267,7 +263,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>Výsledky po 31 dnech: Z 20 % na 76,7 %</H2>
+        <H2>Co se změnilo za 31 dní: z 20 % na 76,7 %</H2>
         <P>
           Web byl v nové verzi spuštěn 18. srpna 2026. Přesně po 31 dnech
           provozu (18. září 2026) jsem provedla kontrolní test na identické
@@ -321,7 +317,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>Konkrétní příklady z AI vyhledávačů</H2>
+        <H2>Co o klientce AI říká teď</H2>
         <P>
           Konec záměny identity. U branded dotazu „Michaela Čížková
           fotografka – je dobrá? Co fotí?“ ji teď všechny tři systémy
@@ -337,7 +333,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>Souvislost s klasickým SEO: Prvních 28 dní v Google Search Console</H2>
+        <H2>Pomohlo to i v Googlu? Prvních 28 dní v Search Console</H2>
         <P>
           Optimalizace pro AI viditelnost nefunguje izolovaně, souvisí i s
           klasickým vyhledáváním Google. Data z prvních 28 dní ukázala: CTR
@@ -358,10 +354,8 @@ export default function Article() {
           Zajímá vás audit AI viditelnosti pro váš web? Napište mi na
           LinkedIn nebo přes web a podíváme se, jak na tom vaše značka je.
         </P>
-      </Section>
-
-      <Section>
         <WhatThisMeans
+          heading={false}
           points={[
             "Web zůstává klíčovým zdrojem pravdy. Sociální sítě jsou skvělé pro budování komunity, ale AI systémy potřebují strukturovaná fakta přímo na vašem webu.",
             "Strukturovaná data pomáhají, ale nejsou zázrak. Schema markup dává AI systémům jasnější kontext, nejde ale o jedinou ani zaručenou cestu k viditelnosti.",
@@ -374,6 +368,7 @@ export default function Article() {
       <Section>
         <AuthorBox />
         <RelatedNotes
+          current="/field-notes/vysledky-po-31-dnech"
           notes={[
             { title: "Jak AI zaměnila identitu mé klientky", href: "/field-notes/proc-ai-zamenila-identitu" },
             { title: "Co jsme museli nasadit, aby AI web přečetla", href: "/field-notes/co-jsme-museli-nasadit" },

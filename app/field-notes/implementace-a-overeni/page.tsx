@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { H1, H2, P, Section } from "@/components/Ui";
-import { ArticleMeta, WhatThisMeans, AuthorBox, RelatedNotes } from "@/components/ArticleParts";
+import { WhatThisMeans, AuthorBox, RelatedNotes } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
 import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
@@ -23,7 +23,6 @@ export default function Article() {
       />
       <Section>
         <Breadcrumbs items={[{ label: "Domů", href: "/" }, { label: "Z praxe", href: "/field-notes" }, { label: "Od strategie k nasazení" }]} />
-        <ArticleMeta category="Případová studie · část 3/5" href="/field-notes/implementace-a-overeni" />
         <H1>
           Strategie nestačí. Jak jsme ji dostali na živý web a co ukazuje
           ověření po nasazení.
@@ -38,7 +37,7 @@ export default function Article() {
       <NoteFindings href="/field-notes/implementace-a-overeni" className="mb-14 lg:hidden" />
 
       <Section>
-        <H2>Jak probíhala spolupráce s webmasterem?</H2>
+        <H2>Jak dostat strategii na web, když ho dělá někdo jiný</H2>
         <P>
           Implementace probíhala v úzké spolupráci s webmasterem Michalem
           Jirákem, který web technicky realizoval na Next.js a Sanity CMS.
@@ -55,7 +54,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>Co jsme pro AI viditelnost postupně implementovali?</H2>
+        <H2>Co jsme na webu změnili, aby ho AI přečetla</H2>
         <P>
           Postup měl jasné pořadí: nejdřív technický základ, pak strukturovaná
           data a obsah, až nakonec doplňkové kroky pro dlouhodobou autoritu.
@@ -99,7 +98,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>Jak jsme ověřovali, že všechno skutečně funguje?</H2>
+        <H2>Jak poznat, že úpravy opravdu fungují</H2>
         <P>
           Web byl spuštěn 18. 8. 2026, pod tlakem končícího starého hostingu.
           Vyhodnocení jsem proto stavěla na vlastním testování. Před
@@ -159,6 +158,7 @@ export default function Article() {
       <Section>
         <AuthorBox />
         <RelatedNotes
+          current="/field-notes/implementace-a-overeni"
           notes={[
             { title: "Jak AI zaměnila identitu mé klientky", href: "/field-notes/proc-ai-zamenila-identitu" },
             { title: "Co jsme museli nasadit, aby AI web přečetla", href: "/field-notes/co-jsme-museli-nasadit" },

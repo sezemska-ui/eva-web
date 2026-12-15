@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { H1, H2, P, Section } from "@/components/Ui";
-import { ArticleMeta, WhatThisMeans, AuthorBox, RelatedNotes } from "@/components/ArticleParts";
+import { WhatThisMeans, AuthorBox, RelatedNotes } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
 import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
@@ -23,7 +23,6 @@ export default function Article() {
       />
       <Section>
         <Breadcrumbs items={[{ label: "Domů", href: "/" }, { label: "Z praxe", href: "/field-notes" }, { label: "Co jsme museli nasadit" }]} />
-        <ArticleMeta category="Případová studie · část 2/5" href="/field-notes/co-jsme-museli-nasadit" />
         <H1>Nový web nestačí. Co jsme museli nasadit, aby ho AI vůbec „přečetla“</H1>
         <P>
           Nový, rychlý, hezký web na Next.js. A přesto by bez dalšího kroku
@@ -36,7 +35,7 @@ export default function Article() {
       <NoteFindings href="/field-notes/co-jsme-museli-nasadit" className="mb-14 lg:hidden" />
 
       <Section>
-        <H2>Technologie webu má význam</H2>
+        <H2>Proč záleží na tom, jak je web postavený</H2>
         <P>
           Server-side rendering (SSR) zajišťuje, že AI crawler vidí obsah
           stránky stejně jako běžný návštěvník, na rozdíl od client-side
@@ -45,7 +44,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>Schema markup jako „občanský průkaz“ firmy</H2>
+        <H2>Jak AI říct, kdo jste: schema markup jako „občanský průkaz“</H2>
         <P>
           Strukturovaná data jasně, bez marketingové omáčky říkají AI, kdo
           jste, co nabízíte a kde vás najít. Nasazeny byly typy Person,
@@ -55,7 +54,7 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>Detaily, které se často přehlížejí</H2>
+        <H2>Drobnosti, podle kterých vás AI pozná</H2>
         <P>
           Title tagy a meta description musí obsahovat konkrétní, přirozeně
           formulovaná klíčová slova a lokalitu, ne obecné marketingové
@@ -87,6 +86,7 @@ export default function Article() {
       <Section>
         <AuthorBox />
         <RelatedNotes
+          current="/field-notes/co-jsme-museli-nasadit"
           notes={[
             { title: "Jak AI zaměnila identitu mé klientky", href: "/field-notes/proc-ai-zamenila-identitu" },
             { title: "Strategie nestačí: jak jsme ji dostali na živý web", href: "/field-notes/implementace-a-overeni" },

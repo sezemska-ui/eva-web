@@ -1,7 +1,6 @@
-import Link from "next/link";
 import Image from "next/image";
 import { H1, H2, P, Section, CtaBox } from "@/components/Ui";
-import { ArticleMeta, AuthorBox } from "@/components/ArticleParts";
+import { NoteBox, AuthorBox } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
 import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
@@ -24,8 +23,6 @@ export const metadata: Metadata = pageMetadata({
   },
 });
 
-const linkClass =
-  "text-ink underline decoration-rule underline-offset-4 hover:decoration-ink";
 const strongClass = "font-semibold text-ink";
 const listClass = "mb-4 flex max-w-[65ch] list-disc flex-col gap-2 pl-5 marker:text-muted";
 const listItemClass = "text-[15px] leading-relaxed text-ink-2";
@@ -100,19 +97,9 @@ export default function Article() {
             { label: "AI a čištění fasád" },
           ]}
         />
-        <ArticleMeta category="Audit AI viditelnosti · Případová studie" href={URL_PATH} />
         <H1>{HEADLINE}</H1>
-        <P>
-          <strong className={strongClass}>Autorka:</strong> Eva Sezemská, AI Search
-          Strategist (
-          <Link href="/o-mne" className={linkClass}>
-            o autorce
-          </Link>
-          )
-        </P>
 
-        <div className="my-6 border border-rule bg-paper-2 p-5 sm:p-6">
-          <p className="mb-3 text-[15px] font-semibold text-ink">Shrnutí</p>
+        <NoteBox label="shrnutí">
           <ul className="flex flex-col gap-2 text-[14.5px] leading-relaxed text-ink-2">
             <li>
               – V říjnu 2026 jsem pro firmu Přijedeme Umyjeme otestovala, jak ji
@@ -138,7 +125,7 @@ export default function Article() {
               test zopakuji a výsledky porovnám.
             </li>
           </ul>
-        </div>
+        </NoteBox>
       </Section>
       <NoteFindings href="/field-notes/jak-ai-doporucuje-firmu-na-cisteni-fasad" className="mb-14 lg:hidden" />
 

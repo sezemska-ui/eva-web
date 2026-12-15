@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { H1, H2, P, Section, CtaBox } from "@/components/Ui";
-import { ArticleMeta, AuthorBox } from "@/components/ArticleParts";
+import { NoteBox, AuthorBox } from "@/components/ArticleParts";
 import { ArticleJsonLd, Breadcrumbs, FAQJsonLd } from "@/components/Seo";
 import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
@@ -56,19 +56,9 @@ export default function Article() {
       <FAQJsonLd items={faq} />
       <Section>
         <Breadcrumbs items={[{ label: "Domů", href: "/" }, { label: "Z praxe", href: "/field-notes" }, { label: "Jak funguje AI vyhledávání" }]} />
-        <ArticleMeta category="Průvodce" href="/field-notes/jak-funguje-ai-vyhledavani" />
         <H1>{HEADLINE}</H1>
-        <P>
-          <strong className={strongClass}>Autorka:</strong> Eva Sezemská, AI Search
-          Strategist (
-          <Link href="/o-mne" className={linkClass}>
-            o autorce
-          </Link>
-          )
-        </P>
 
-        <div className="my-6 border border-rule bg-paper-2 p-5 sm:p-6">
-          <p className="mb-3 text-[15px] font-semibold text-ink">Ve zkratce</p>
+        <NoteBox label="ve zkratce">
           <ul className="flex flex-col gap-2 text-[14px] text-ink-2">
             <li>
               Klasický Google vám ukáže seznam odkazů a vybíráte vy. AI
@@ -94,7 +84,7 @@ export default function Article() {
               a věřila vám.
             </li>
           </ul>
-        </div>
+        </NoteBox>
 
         <P>
           AI vyhledávání a klasické vyhledávání stojí na stejném základu: obojí

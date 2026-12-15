@@ -156,11 +156,11 @@ main:has(> [data-full-bleed]) {
 .note-body {
   counter-reset: note-h2;
 }
-.note-body h2 {
+.note-body h2:not([data-no-count]) {
   counter-increment: note-h2;
   scroll-margin-top: 2rem;
 }
-.note-body h2::before {
+.note-body h2:not([data-no-count])::before {
   content: counter(note-h2, decimal-leading-zero);
   display: block;
   margin-bottom: 0.6rem;
