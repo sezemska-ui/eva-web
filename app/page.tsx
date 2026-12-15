@@ -56,6 +56,24 @@ const queries = [
   { q: "Je tahle firma spolehlivá?", obor: "čištění fasád" },
 ];
 
+// Ukázka aplikace s výsledky auditu (stejné video jako na stránce auditu)
+const AUDIT_VIDEO = {
+  src: "/videos/ukazka-auditu-ai-viditelnosti.mp4",
+  poster: "/images/ukazka-auditu-ai-viditelnosti.webp",
+};
+
+// Co klient v aplikaci z auditu najde
+const AUDIT_GETS: [string, string][] = [
+  ["Kde jste silní", "Na které dotazy vás ChatGPT, Google a Perplexity už doporučují a z čeho o vás vědí."],
+  ["Kde vás konkurence předbíhá", "Které firmy AI jmenuje místo vás a čím ji přesvědčily, že jsou lepší volba."],
+  ["Jestli vám AI důvěřuje", "Jestli o vás AI ví správné údaje, nebo si vás plete s někým jiným a domýšlí si."],
+  [
+    "Konkrétní úpravy podle priority",
+    "Například přidat na web sekci O nás nebo sjednotit názvy služeb na Firmy.cz a v Profilu firmy na Googlu. Hotové kroky si v aplikaci odškrtáváte.",
+  ],
+  ["Vlastní seznam pro webaře", "Technické úpravy sepsané zvlášť, aby jim webař rozuměl. Stačí mu ho přeposlat."],
+];
+
 export default function Home() {
   return (
     <div data-full-bleed>
@@ -186,10 +204,62 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 04 SLUŽBY */}
+      {/* 04 CO DOSTANETE Z AUDITU: ukázka aplikace před cenou, světlá po navy testu */}
+      <section className="bg-paper-2">
+        <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
+          <div className="flex max-w-[760px] flex-col gap-6">
+            <SectionLabel>04 – co dostanete z auditu</SectionLabel>
+            <h2 className={H2}>Ne jen PDF. Vlastní aplikace, ve které je všechno černé na bílém.</h2>
+            <p className={BODY}>
+              Z&nbsp;auditu budete přesně vědět, co udělat, aby vás AI pochopila
+              a&nbsp;mohla doporučit. Žádné obecné rady: u&nbsp;každého zjištění
+              uvidíte, z&nbsp;čeho vychází a&nbsp;co s&nbsp;ním máte udělat.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 items-start gap-x-[clamp(40px,5vw,72px)] gap-y-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+            <figure className="flex flex-col gap-4">
+              <video
+                controls
+                muted
+                playsInline
+                preload="none"
+                poster={AUDIT_VIDEO.poster}
+                aria-label="Video: ukázka webové aplikace s výsledky auditu AI viditelnosti"
+                className="aspect-video w-full border border-rule bg-navy"
+              >
+                <source src={AUDIT_VIDEO.src} type="video/mp4" />
+              </video>
+              <figcaption className={LABEL}>
+                Ukázková verze, 58&nbsp;s bez zvuku. Firma i&nbsp;data jsou vymyšlené, struktura je stejná jako u&nbsp;skutečného auditu.
+              </figcaption>
+            </figure>
+            <ol className="border-t border-rule">
+              {AUDIT_GETS.map(([title, text], i) => (
+                <li key={title} className="grid grid-cols-[36px_minmax(0,1fr)] gap-x-3 border-b border-rule py-5">
+                  <span className={`pt-1 ${LABEL}`}>{String(i + 1).padStart(2, "0")}</span>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="font-serif text-[21px] font-normal leading-[1.3] text-ink">{title}</h3>
+                    <p className="text-[16px] leading-[1.6] text-ink-2">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="flex flex-col gap-5 border-t border-rule pt-10 sm:flex-row sm:items-center sm:gap-x-8">
+            <p className="max-w-[34em] font-serif text-[22px] leading-[1.4] text-ink md:text-[24px]">
+              Po auditu nehádáte. Víte, co udělat jako první, co předat webaři a&nbsp;co si ohlídat sami.
+            </p>
+            <Link href="/sluzby/ai-search-visibility-audit" className={`sm:ml-auto ${PAIR_BTN} ${BTN_SECONDARY}`}>
+              Co všechno audit obsahuje
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 05 SLUŽBY */}
       <section className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
         <div className="flex max-w-[760px] flex-col gap-6">
-          <SectionLabel>04 – SEO pro AI vyhledávání: jak vám mohu pomoci</SectionLabel>
+          <SectionLabel>05 – SEO pro AI vyhledávání: jak vám mohu pomoci</SectionLabel>
           <h2 className={H2}>Každá spolupráce začíná rozhovorem.</h2>
           <p className={BODY}>Další kroky volíte podle toho, co vám dává smysl.</p>
         </div>
@@ -207,11 +277,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 05 Z PRAXE: navy, aby se střídala světlá a tmavá */}
+      {/* 06 Z PRAXE: navy, aby se střídala světlá a tmavá */}
       <section className="bg-navy text-on-navy">
         <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
           <div className="flex max-w-[760px] flex-col gap-6">
-            <SectionLabel tone="navy">05 – z praxe</SectionLabel>
+            <SectionLabel tone="navy">06 – z praxe</SectionLabel>
             <h2 className={H2_ON_NAVY}>Co jsem zjistila u&nbsp;firem jako je ta vaše</h2>
             <p className={BODY_ON_NAVY}>Skutečné testy a&nbsp;výsledky z&nbsp;ubytování, řemesel a&nbsp;služeb.</p>
           </div>
@@ -224,7 +294,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 06 O AUTORCE */}
+      {/* 07 O AUTORCE */}
       <section className={`${WRAP} ${SECTION_Y} ${TWO_COLS} items-center`}>
         <Image
           src="/images/zapisnik.jpg"
@@ -235,7 +305,7 @@ export default function Home() {
           className="block aspect-[3/2] w-full object-cover"
         />
         <div className="flex flex-col gap-6">
-          <SectionLabel>06 – o autorce</SectionLabel>
+          <SectionLabel>07 – o autorce</SectionLabel>
           <h2 className={H2}>S&nbsp;kým budete mluvit</h2>
           <p className={BODY}>
             Jsem Eva Sezemská, AI Search Strategist z&nbsp;Mladé Boleslavi.
@@ -250,8 +320,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 07 ZÁVĚREČNÁ VÝZVA */}
-      <FinalCta number="07" title="Otázka není, jestli jste online.">
+      {/* 08 ZÁVĚREČNÁ VÝZVA */}
+      <FinalCta number="08" title="Otázka není, jestli jste online.">
         Otázka je, jestli jste tou odpovědí, kterou AI dá vašemu zákazníkovi.
       </FinalCta>
     </div>
