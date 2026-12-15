@@ -259,17 +259,23 @@ export default function ContactWizard() {
               <label htmlFor="cw-web" className={labelClass}>
                 Web firmy
               </label>
+              <p id="cw-web-hint" className="mb-2 text-[14px] leading-[1.5] text-muted">
+                Pokud web máte. Jinak napište „nemám“.
+              </p>
               <input
                 id="cw-web"
-                type="url"
+                type="text"
+                inputMode="url"
                 required
                 autoComplete="url"
+                aria-describedby="cw-web-hint"
                 placeholder="např. vasefirma.cz"
                 value={web}
                 onChange={(e) => setWeb(e.target.value)}
-                // Doplní https://, aby prošla kontrola adresy i bez něj
+                // Adrese doplní https://; „nemám“ nebo jiný text bez tečky nechá, jak je
                 onBlur={() => {
-                  if (web && !/^https?:\/\//i.test(web)) setWeb(`https://${web.trim()}`);
+                  const v = web.trim();
+                  if (v && /^[^\s]+\.[^\s]+$/.test(v) && !/^https?:\/\//i.test(v)) setWeb(`https://${v}`);
                 }}
                 className={inputClass}
               />
