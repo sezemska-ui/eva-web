@@ -1,5 +1,10 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { BTN_PRIMARY, LABEL, LEAD, WRAP } from "@/components/Ui";
+
+export const metadata: Metadata = {
+  title: "Stránka nenalezena | Eva Sezemská",
+};
 
 const NEXT = [
   { label: "Služby", href: "/sluzby" },
