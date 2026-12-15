@@ -5,12 +5,17 @@ import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
 import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
+import { getNote } from "@/lib/fieldNotes";
 
 export const metadata: Metadata = pageMetadata({
   title: "Co jsme museli nasadit, aby AI web přečetla | Eva Sezemská",
   description:
     "Druhá část případové studie: jaká technická a strategická rozhodnutí dělají web čitelný pro AI systémy.",
   path: "/field-notes/co-jsme-museli-nasadit",
+  article: {
+    publishedTime: getNote("/field-notes/co-jsme-museli-nasadit").datePublished,
+    modifiedTime: getNote("/field-notes/co-jsme-museli-nasadit").dateModified,
+  },
 });
 
 export default function Article() {

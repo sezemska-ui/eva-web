@@ -5,12 +5,17 @@ import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
 import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
+import { getNote } from "@/lib/fieldNotes";
 
 export const metadata: Metadata = pageMetadata({
   title: "Jak AI zaměnila identitu mé klientky | Eva Sezemská",
   description:
     "Případová studie z auditu AI viditelnosti: proč AI systémy klientku nedoporučily a jednou dokonce zaměnily za jinou osobu.",
   path: "/field-notes/proc-ai-zamenila-identitu",
+  article: {
+    publishedTime: getNote("/field-notes/proc-ai-zamenila-identitu").datePublished,
+    modifiedTime: getNote("/field-notes/proc-ai-zamenila-identitu").dateModified,
+  },
 });
 
 export default function Article() {

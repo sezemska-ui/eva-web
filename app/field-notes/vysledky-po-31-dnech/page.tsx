@@ -5,12 +5,17 @@ import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
 import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
+import { getNote } from "@/lib/fieldNotes";
 
 export const metadata: Metadata = pageMetadata({
   title: "Od záměny identity k 23 z 30 doporučení | Eva Sezemská",
   description:
     "Případová studie: jak se AI viditelnost fotografky Michaely Čížkové zvýšila z 20 % na 76,7 % za 31 dní po nasazení strukturovaných dat a NAP konzistence.",
   path: "/field-notes/vysledky-po-31-dnech",
+  article: {
+    publishedTime: getNote("/field-notes/vysledky-po-31-dnech").datePublished,
+    modifiedTime: getNote("/field-notes/vysledky-po-31-dnech").dateModified,
+  },
 });
 
 export default function Article() {
