@@ -1,5 +1,6 @@
-import { Eyebrow, H1, H2, P, Section } from "@/components/Ui";
-import { Breadcrumbs, FAQJsonLd } from "@/components/Seo";
+import { BODY_ON_NAVY, H2_CLASS, H2_ON_NAVY, LABEL, LEAD, P, SECTION_Y, SectionLabel, TWO_COLS, WRAP } from "@/components/Ui";
+import { FAQJsonLd } from "@/components/Seo";
+import { ServiceHero } from "@/components/ServicePage";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -436,82 +437,118 @@ const glossary = [
   },
 ];
 
+const nn = (i: number) => String(i + 1).padStart(2, "0");
+const topics = categories.filter((c) => c.id !== "slovnicek");
+const countIn = (id: string) => questions.filter((q) => q.cat === id).length;
+
+// Otázka jako rozbalovací řádek: číslo, otázka, plus, který se otočí na křížek
+function Question({ n, item }: { n: string; item: (typeof questions)[number] }) {
+  return (
+    <details className="group border-b border-rule">
+      <summary className="grid min-h-11 cursor-pointer list-none grid-cols-[36px_minmax(0,1fr)_24px] items-baseline gap-x-3 py-6 md:grid-cols-[48px_minmax(0,1fr)_24px] [&::-webkit-details-marker]:hidden">
+        <span className={LABEL}>{n}</span>
+        <span className="font-serif text-[20px] leading-[1.35] text-ink transition-colors duration-200 group-hover:text-ink-2 md:text-[23px]">
+          {item.q}
+        </span>
+        <span aria-hidden="true" className="relative top-[3px] size-4 self-start justify-self-end transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none">
+          <span className="absolute left-0 top-1/2 h-px w-4 bg-ink" />
+          <span className="absolute left-1/2 top-0 h-4 w-px bg-ink" />
+        </span>
+      </summary>
+      <div className="pb-8 md:pl-[60px] md:pr-9">
+        <p className="mb-5 max-w-[34em] font-serif text-[20px] leading-[1.45] text-ink md:text-[22px]">{item.lead}</p>
+        {item.a}
+      </div>
+    </details>
+  );
+}
+
 export default function FAQ() {
   return (
-    <>
+    <div data-full-bleed>
       <FAQJsonLd
         items={[
           ...questionsPlain.map((item, i) => ({ q: item.q, a: `${questions[i].lead} ${item.a}` })),
           ...glossary.map((g) => ({ q: `Co znamená ${g.term}?`, a: g.def })),
         ]}
       />
-      <Section>
-        <Breadcrumbs items={[{ label: "Domů", href: "/" }, { label: "FAQ" }]} />
-        <Eyebrow>FAQ</Eyebrow>
-        <H1>Máte otázku? Začněme tady.</H1>
-        <P>
+      <ServiceHero
+        crumbs={[{ label: "Domů", href: "/" }, { label: "FAQ" }]}
+        eyebrow="FAQ"
+        title="Máte otázku? Začněme tady."
+        facts={[
+          ["otázky", String(questions.length)],
+          ["témata", topics.map((c) => c.label.toLowerCase()).join(", ")],
+          ["slovníček", `${glossary.length} pojmů`],
+        ]}
+      >
+        <p className={LEAD}>
           Od toho, jak AI vidí vaši firmu, po to, co pro svou viditelnost
           můžete udělat.
-        </P>
+        </p>
+      </ServiceHero>
 
-        <nav aria-label="Kategorie otázek" className="mt-4 flex flex-wrap gap-x-6 font-mono text-[13px] tracking-[0.04em] text-muted">
-          {categories.map((c) => (
-            <a
-              key={c.id}
-              href={`#${c.id}`}
-              className="py-3 underline-offset-4 transition-colors duration-200 hover:text-ink hover:underline"
-            >
-              {c.label}
-            </a>
-          ))}
-        </nav>
-      </Section>
+      <section className="bg-paper-2">
+        <div className={`${WRAP} ${SECTION_Y} grid grid-cols-1 gap-x-[clamp(40px,5vw,72px)] gap-y-10 lg:grid-cols-[240px_minmax(0,1fr)]`}>
+          {/* Rozcestník témat, na velké obrazovce drží vedle otázek */}
+          <nav aria-label="Témata otázek" className="lg:sticky lg:top-28 lg:self-start">
+            <p className={`mb-3 ${LABEL}`}>témata</p>
+            <ol className="flex flex-col border-t border-rule">
+              {categories.map((c, i) => (
+                <li key={c.id}>
+                  <a
+                    href={`#${c.id}`}
+                    className="grid min-h-11 grid-cols-[32px_1fr_auto] items-baseline gap-2 border-b border-rule py-3 text-[16px] text-ink transition-colors duration-200 hover:text-ink-2"
+                  >
+                    <span className={LABEL}>{nn(i)}</span>
+                    <span>{c.label}</span>
+                    <span className={LABEL}>{c.id === "slovnicek" ? glossary.length : countIn(c.id)}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
 
-      {categories
-        .filter((c) => c.id !== "slovnicek")
-        .map((c) => (
-          <Section key={c.id}>
-            <div id={c.id} className="scroll-mt-28">
-              <H2>{c.title}</H2>
-              <div className="flex flex-col border-t border-rule">
-                {questions
-                  .filter((item) => item.cat === c.id)
-                  .map((item) => (
-                    <details key={item.q} className="group border-b border-rule">
-                      <summary className="flex min-h-11 items-center justify-between gap-4 py-5">
-                        <span className="font-serif text-[20px] leading-[1.35] text-ink md:text-[22px]">{item.q}</span>
-                        <span
-                          aria-hidden="true"
-                          className="shrink-0 font-mono text-[20px] text-muted transition-transform duration-200 group-open:rotate-45"
-                        >
-                          +
-                        </span>
-                      </summary>
-                      <div className="pb-4 pr-8">
-                        <p className="mb-5 max-w-[62ch] text-[18px] font-semibold leading-[1.6] text-ink">{item.lead}</p>
-                        {item.a}
-                      </div>
-                    </details>
-                  ))}
-              </div>
-            </div>
-          </Section>
-        ))}
+          <div className="flex min-w-0 flex-col gap-[clamp(64px,7vw,96px)]">
+            {topics.map((c, ci) => {
+              const offset = questions.findIndex((q) => q.cat === c.id);
+              return (
+                <div key={c.id} id={c.id} className="flex scroll-mt-28 flex-col gap-6">
+                  <SectionLabel>
+                    {nn(ci)} – {c.label.toLowerCase()}
+                  </SectionLabel>
+                  <h2 className={H2_CLASS}>{c.title}</h2>
+                  <div className="border-t border-rule">
+                    {questions
+                      .filter((item) => item.cat === c.id)
+                      .map((item, qi) => (
+                        <Question key={item.q} n={nn(offset + qi)} item={item} />
+                      ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-      <Section>
-        <div id="slovnicek" className="scroll-mt-28">
-          <H2>Slovníček</H2>
-          <P>Odborné pojmy, které na webu používám, vysvětlené jednou větou.</P>
-          <dl className="mt-6 border-t border-rule">
+      <section id="slovnicek" className="scroll-mt-28 bg-navy text-on-navy">
+        <div className={`${WRAP} ${SECTION_Y} ${TWO_COLS} items-start`}>
+          <div className="flex max-w-[760px] flex-col gap-6 md:sticky md:top-28">
+            <SectionLabel tone="navy">{nn(topics.length)} – slovníček</SectionLabel>
+            <h2 className={H2_ON_NAVY}>Slovníček</h2>
+            <p className={BODY_ON_NAVY}>Odborné pojmy, které na webu používám, vysvětlené jednou větou.</p>
+          </div>
+          <dl className="border-t border-rule-navy">
             {glossary.map((g) => (
-              <div key={g.term} className="flex flex-col gap-1 border-b border-rule py-5 sm:flex-row sm:gap-8">
-                <dt className="flex-none font-serif text-[20px] leading-[1.35] text-ink sm:w-56">{g.term}</dt>
-                <dd className="max-w-[56ch] text-[17px] leading-[1.65] text-ink-2">{g.def}</dd>
+              <div key={g.term} className="flex flex-col gap-2 border-b border-rule-navy py-6">
+                <dt className="font-serif text-[21px] leading-[1.3] text-on-navy">{g.term}</dt>
+                <dd className="max-w-[48ch] text-[16px] leading-[1.65] text-on-navy-2">{g.def}</dd>
               </div>
             ))}
           </dl>
         </div>
-      </Section>
-    </>
+      </section>
+    </div>
   );
 }

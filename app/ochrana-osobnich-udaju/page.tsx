@@ -1,5 +1,5 @@
-import { H1, H2, P, Section } from "@/components/Ui";
-import { Breadcrumbs } from "@/components/Seo";
+import { H2_CLASS, LABEL, LEAD, P, SECTION_Y, WRAP } from "@/components/Ui";
+import { ServiceHero } from "@/components/ServicePage";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -10,30 +10,62 @@ export const metadata: Metadata = pageMetadata({
   path: "/ochrana-osobnich-udaju",
 });
 
+const SECTIONS = ["Kdo je správcem údajů", "Jaké údaje shromažďuji a proč", "Právní základ zpracování", "Komu údaje předávám", "Jak dlouho údaje uchovávám", "Cookies", "Vaše práva"];
+
+// Kotva z nadpisu: bez diakritiky, malá písmena, pomlčky
+const anchor = (t: string) =>
+  t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 export default function PrivacyPolicy() {
   return (
-    <>
-      <Section>
-        <Breadcrumbs items={[{ label: "Domů", href: "/" }, { label: "Ochrana osobních údajů" }]} />
-        <H1>Ochrana osobních údajů</H1>
-        <P>
+    <div data-full-bleed>
+      <ServiceHero
+        crumbs={[{ label: "Domů", href: "/" }, { label: "Ochrana osobních údajů" }]}
+        eyebrow="zásady ochrany osobních údajů"
+        title="Ochrana osobních údajů"
+        facts={[
+          ["správce", "Eva Sezemská, IČO 29800544"],
+          ["kontakt", <a key="m" href="mailto:sezemska@searchstrategy.cz" className="underline decoration-rule underline-offset-[4px] hover:decoration-ink">sezemska@searchstrategy.cz</a>],
+          ["platí od", "18. 11. 2026"],
+        ]}
+      >
+        <p className={LEAD}>
           Tyto zásady popisují, jaké osobní údaje na searchstrategy.cz
           shromažďuji, proč, jak dlouho je uchovávám a jaká máte práva. Platí
           od 18. 11. 2026.
-        </P>
-      </Section>
+        </p>
+      </ServiceHero>
 
-      <Section>
-        <H2>Kdo je správcem údajů</H2>
+      <section className="bg-paper-2">
+        <div className={`${WRAP} ${SECTION_Y} grid grid-cols-1 gap-x-[clamp(40px,5vw,72px)] gap-y-10 lg:grid-cols-[240px_minmax(0,1fr)]`}>
+          <nav aria-label="Obsah zásad" className="lg:sticky lg:top-28 lg:self-start">
+            <p className={`mb-3 ${LABEL}`}>obsah</p>
+            <ol className="flex flex-col border-t border-rule">
+              {SECTIONS.map((t, i) => (
+                <li key={t}>
+                  <a href={`#${anchor(t)}`} className="grid min-h-11 grid-cols-[32px_1fr] items-baseline gap-2 border-b border-rule py-3 text-[16px] text-ink transition-colors duration-200 hover:text-ink-2">
+                    <span className={LABEL}>{String(i + 1).padStart(2, "0")}</span>
+                    <span>{t}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <div className="flex min-w-0 max-w-[760px] flex-col gap-[clamp(48px,5vw,72px)]">
+
+            <div id={anchor("Kdo je správcem údajů")} className="scroll-mt-28 border-t border-rule pt-6">
+              <p className={`mb-3 ${LABEL}`}>01</p>
+              <h2 className={`mb-5 ${H2_CLASS}`}>Kdo je správcem údajů</h2>
         <P>
           Správcem osobních údajů je Eva Sezemská, IČO 29800544. V otázkách
           ochrany osobních údajů mě můžete kontaktovat na e-mailu
           sezemska@searchstrategy.cz.
         </P>
-      </Section>
+            </div>
 
-      <Section>
-        <H2>Jaké údaje shromažďuji a proč</H2>
+            <div id={anchor("Jaké údaje shromažďuji a proč")} className="scroll-mt-28 border-t border-rule pt-6">
+              <p className={`mb-3 ${LABEL}`}>02</p>
+              <h2 className={`mb-5 ${H2_CLASS}`}>Jaké údaje shromažďuji a proč</h2>
         <P>
           <span className="font-semibold text-ink">
             Konzultační formulář.
@@ -67,10 +99,11 @@ export default function PrivacyPolicy() {
           formulářových polí se nezaznamenává. Záznamy mi pomáhají najít
           místa, kde se návštěvníci na webu ztrácejí.
         </P>
-      </Section>
+            </div>
 
-      <Section>
-        <H2>Právní základ zpracování</H2>
+            <div id={anchor("Právní základ zpracování")} className="scroll-mt-28 border-t border-rule pt-6">
+              <p className={`mb-3 ${LABEL}`}>03</p>
+              <h2 className={`mb-5 ${H2_CLASS}`}>Právní základ zpracování</h2>
         <P>
           Údaje z konzultačního formuláře a vstupního dotazníku zpracovávám
           na základě vašeho souhlasu a za účelem jednání o uzavření smlouvy
@@ -79,10 +112,11 @@ export default function PrivacyPolicy() {
           vašeho souhlasu s cookies (čl. 6 odst. 1 písm. a) GDPR). Bez
           souhlasu se tyto nástroje nenačtou.
         </P>
-      </Section>
+            </div>
 
-      <Section>
-        <H2>Komu údaje předávám</H2>
+            <div id={anchor("Komu údaje předávám")} className="scroll-mt-28 border-t border-rule pt-6">
+              <p className={`mb-3 ${LABEL}`}>04</p>
+              <h2 className={`mb-5 ${H2_CLASS}`}>Komu údaje předávám</h2>
         <P>
           Údaje ze vstupního dotazníku ukládám kromě Google Sheets i do
           Notionu, kde si spravuji přehled klientů. Notion tak vystupuje
@@ -95,10 +129,11 @@ export default function PrivacyPolicy() {
           standardních smluvních doložek. Údaje nikomu jinému neprodávám ani
           nepředávám k marketingovým účelům.
         </P>
-      </Section>
+            </div>
 
-      <Section>
-        <H2>Jak dlouho údaje uchovávám</H2>
+            <div id={anchor("Jak dlouho údaje uchovávám")} className="scroll-mt-28 border-t border-rule pt-6">
+              <p className={`mb-3 ${LABEL}`}>05</p>
+              <h2 className={`mb-5 ${H2_CLASS}`}>Jak dlouho údaje uchovávám</h2>
         <P>
           Údaje z formulářů uchovávám po dobu, kdy spolu jednáme o možné
           spolupráci, a pokud spolupráce vznikne, po celou dobu jejího
@@ -110,10 +145,11 @@ export default function PrivacyPolicy() {
           Záznamy návštěv v Microsoft Clarity se mažou po 30 dnech,
           souhrnná data (teplotní mapy, statistiky) po 13 měsících.
         </P>
-      </Section>
+            </div>
 
-      <Section>
-        <H2>Cookies</H2>
+            <div id={anchor("Cookies")} className="scroll-mt-28 border-t border-rule pt-6">
+              <p className={`mb-3 ${LABEL}`}>06</p>
+              <h2 className={`mb-5 ${H2_CLASS}`}>Cookies</h2>
         <P>
           Analytické cookies se ukládají jen po kliknutí na „Přijmout“ v liště
           na webu:
@@ -137,10 +173,11 @@ export default function PrivacyPolicy() {
           smazáním dat webu searchstrategy.cz v nastavení prohlížeče; lišta se
           pak zobrazí znovu.
         </P>
-      </Section>
+            </div>
 
-      <Section>
-        <H2>Vaše práva</H2>
+            <div id={anchor("Vaše práva")} className="scroll-mt-28 border-t border-rule pt-6">
+              <p className={`mb-3 ${LABEL}`}>07</p>
+              <h2 className={`mb-5 ${H2_CLASS}`}>Vaše práva</h2>
         <P>
           Máte právo na přístup ke svým osobním údajům, jejich opravu nebo
           výmaz, omezení zpracování, přenositelnost údajů a právo vznést
@@ -153,7 +190,10 @@ export default function PrivacyPolicy() {
           Pro uplatnění kteréhokoli z těchto práv mě kontaktujte na
           sezemska@searchstrategy.cz.
         </P>
-      </Section>
-    </>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
