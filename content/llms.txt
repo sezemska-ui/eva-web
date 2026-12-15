@@ -1,4 +1,4 @@
-# Eva Sezemská — AI Search Strategist
+# Eva Sezemská, AI Search Strategist
 
 > Eva Sezemská pomáhá firmám zjistit, jak je dnes vidí vyhledávače a AI systémy (ChatGPT, Perplexity, Přehled od AI v Googlu), proč je v rozhodujících momentech někdy nahradí konkurence, a co změnit, aby byly lépe dohledatelné, pochopitelné a doporučitelné.
 
@@ -9,17 +9,23 @@ Sídlo: Mladá Boleslav, Česká republika.
 ## Služby
 
 - [Úvodní konzultace](https://www.searchstrategy.cz/sluzby/strategicka-konzultace): 4 500 Kč, 60 minut. První krok každé spolupráce; pokud klient pokračuje auditem, cena konzultace se z něj odečte.
-- [Audit AI viditelnosti](https://www.searchstrategy.cz/sluzby/ai-search-visibility-audit): 20 000–40 000 Kč. Zjistí, jestli firmu AI doporučuje, odkud o ní čerpá a proč dává přednost konkurenci; výstupem je akční plán, co změnit a v jakém pořadí. Hotovo obvykle do 15 pracovních dnů.
+- [Audit AI viditelnosti](https://www.searchstrategy.cz/sluzby/ai-search-visibility-audit): 20 000–40 000 Kč. Zjistí, jestli firmu AI doporučuje, odkud o ní čerpá a proč dává přednost konkurenci. Výstupem je zpráva v PDF s akčním plánem, webová aplikace s výsledky (kde je firma silná, kde ji předbíhá konkurence, jestli jí AI důvěřuje a konkrétní úpravy podle priority, např. doplnit na web sekci O nás nebo sjednotit názvy služeb na Firmy.cz a v Profilu firmy na Googlu), vlastní seznam úkolů pro webaře a 60minutové projití výsledků. Hotovo obvykle do 15 pracovních dnů.
 - [Strategie AI viditelnosti](https://www.searchstrategy.cz/sluzby/ai-search-strategie): 15 000–50 000 Kč. Zjištění z auditu převedená na hotové texty, strukturu webu a podklady, které webmaster jen vloží na web.
 - [Implementace](https://www.searchstrategy.cz/sluzby/implementace-strategie): cena podle rozsahu, vždy předem. Komunikace s webmasterem, kontrola nasazení a ověření, jak se změny projevují v odpovědích AI.
 - [Budování důvěryhodnosti](https://www.searchstrategy.cz/sluzby/digital-authority): měsíční spolupráce, cena individuálně, obvykle na minimálně 3 měsíce. Péče o recenze, profily, zmínky mimo web a pravidelné měření doporučení.
 
 ## Další stránky
 
-- [Pro koho](https://www.searchstrategy.cz/pro-koho): Pro koho Eva Sezemská pracuje — ubytování a hotely, řemesla a místní služby, živnostníci a osobní značky — a pro koho ne.
+- [Pro koho](https://www.searchstrategy.cz/pro-koho): Pro koho Eva Sezemská pracuje (ubytování a hotely, řemesla a místní služby, živnostníci a osobní značky) a pro koho ne.
 - [O mně](https://www.searchstrategy.cz/o-mne): Profil Evy Sezemské a jejího přístupu.
+- [FAQ](https://www.searchstrategy.cz/faq): Časté otázky o AI viditelnosti, cenách a průběhu spolupráce, vysvětlení GEO a AEO a slovníček pojmů.
 - [Z praxe](https://www.searchstrategy.cz/field-notes): Pozorování a případové studie z reálné práce s klienty.
 - [Jak funguje AI vyhledávání](https://www.searchstrategy.cz/field-notes/jak-funguje-ai-vyhledavani): Průvodce rozdílem mezi AI vyhledáváním a klasickým Googlem a tím, co znamená pro firmy.
 - [Kam vás AI pošle na víkend v Českém ráji? 1. část: páry a rodiny](https://www.searchstrategy.cz/field-notes/ai-ubytovani-cesky-raj-pary-a-rodiny): Vlastní výzkum, 30 odpovědí ChatGPT, Přehledu od AI v Googlu a Perplexity: koho AI doporučuje k ubytování, odkud čerpá a kde chybuje.
 - [Případová studie: Jak AI vyhledávače doporučují firmu na čištění fasád](https://www.searchstrategy.cz/field-notes/jak-ai-doporucuje-firmu-na-cisteni-fasad): Audit AI viditelnosti firmy Přijedeme Umyjeme, 111 odpovědí ChatGPT, Google Režimu AI a Perplexity: kdy AI firmu doporučí, odkud čerpá a co pomůže místním řemeslníkům.
+- [Případová studie fotografky z Českého ráje, díl 1/5: Jak AI zaměnila identitu mé klientky](https://www.searchstrategy.cz/field-notes/proc-ai-zamenila-identitu): Proč AI fotografku nedoporučovala a jednou ji dokonce zaměnila za jinou osobu.
+- [Díl 2/5: Co jsme museli nasadit, aby AI nový web „přečetla“](https://www.searchstrategy.cz/field-notes/co-jsme-museli-nasadit): Jaká technická a strategická rozhodnutí udělala nový web čitelný pro AI.
+- [Díl 3/5: Jak jsme strategii dostali na živý web a co ukázalo ověření](https://www.searchstrategy.cz/field-notes/implementace-a-overeni): Jak se strategie dostala na živý web a co ukázalo ověření po nasazení.
+- [Díl 4/5: Od záměny identity k 23 z 30 doporučení po 31 dnech](https://www.searchstrategy.cz/field-notes/vysledky-po-31-dnech): Po 31 dnech tři AI systémy doporučily fotografku ve 23 z 30 dotazů, na začátku jen v 6.
+- [Díl 5/5: Jak budovat AI viditelnost v čase](https://www.searchstrategy.cz/field-notes/jak-budovat-ai-viditelnost-v-case): Co dělat průběžně po technickém základu: obsah, recenze a lokální důvěryhodnost.
 - [Kontakt](https://www.searchstrategy.cz/kontakt): Kontaktní údaje a vstupní dotazník.

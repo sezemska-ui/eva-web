@@ -19,14 +19,21 @@ export function ArticleJsonLd({
     headline,
     description,
     url: `${SITE_URL}${url}`,
+    mainEntityOfPage: `${SITE_URL}${url}`,
+    inLanguage: "cs-CZ",
     datePublished: note.datePublished,
     dateModified: note.dateModified,
-    image: `${SITE_URL}/images/eva-portrait.jpg`,
+    // Stejný obrázek jako og:image (lib/metadata.ts)
+    image: `${SITE_URL}/images/og-searchstrategy.jpg`,
+    // Odkaz na Person ze SiteJsonLd, aby AI článek spojila s autorkou a jejím profilem
     author: {
       "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
       name: "Eva Sezemská",
+      url: `${SITE_URL}/o-mne`,
     },
     publisher: { "@id": `${SITE_URL}/#business` },
+    isPartOf: { "@id": `${SITE_URL}/#website` },
   };
   return (
     <script

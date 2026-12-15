@@ -22,7 +22,7 @@ const services: {
     slug: "ai-search-visibility-audit",
     name: "Audit AI viditelnosti",
     description:
-      "Budete vědět, proč vás AI nedoporučuje a čím začít. Zjistím, odkud o vás AI čerpá a čím ji přesvědčila konkurence. Dostanete akční plán: co změnit a v jakém pořadí. Hotovo obvykle do 15 pracovních dnů.",
+      "Budete vědět, proč vás AI nedoporučuje a čím začít. Zjistím, odkud o vás AI čerpá a čím ji přesvědčila konkurence. Dostanete zprávu v PDF s akčním plánem, webovou aplikaci s výsledky (kde jste silní, kde vás konkurence předbíhá, jestli vám AI důvěřuje a konkrétní úpravy podle priority), vlastní seznam úkolů pro webaře a 60minutové projití výsledků. Hotovo obvykle do 15 pracovních dnů.",
     priceRange: [20000, 40000],
   },
   {
@@ -77,8 +77,8 @@ export default function SiteJsonLd() {
         name: "Eva Sezemská",
         jobTitle: "AI Search Strategist",
         description: "SEO pro AI vyhledávání: pomáhám firmám, aby je ChatGPT i Google doporučily, když se zákazník zeptá na jejich obor.",
-        url: SITE_URL,
-        image: `${SITE_URL}/images/eva-portrait.jpg`,
+        url: `${SITE_URL}/o-mne`,
+        image: `${SITE_URL}/images/eva-sezemska-portret.webp`,
         email: "sezemska@searchstrategy.cz",
         address: {
           "@type": "PostalAddress",
@@ -87,6 +87,18 @@ export default function SiteJsonLd() {
           addressLocality: "Mladá Boleslav",
           addressCountry: "CZ",
         },
+        // Obory, podle kterých AI a Google zařazují odbornici
+        knowsAbout: [
+          "SEO pro AI vyhledávání",
+          "AI viditelnost firem",
+          "Generative Engine Optimization (GEO)",
+          "Answer Engine Optimization (AEO)",
+          "ChatGPT",
+          "Přehled od AI v Googlu",
+          "Perplexity",
+          "Lokální SEO",
+          "Schema.org",
+        ],
         sameAs: ["https://www.linkedin.com/in/eva-sezemska/"],
         worksFor: { "@id": `${SITE_URL}/#business` },
       },
