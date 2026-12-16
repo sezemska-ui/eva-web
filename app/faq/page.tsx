@@ -1,4 +1,5 @@
 import { BODY_ON_NAVY, H2_CLASS, H2_ON_NAVY, LABEL, LEAD, P, SECTION_Y, SectionLabel, TWO_COLS, WRAP } from "@/components/Ui";
+import FaqItem from "@/components/FaqItem";
 import { FAQJsonLd } from "@/components/Seo";
 import { ServiceHero } from "@/components/ServicePage";
 import type { Metadata } from "next";
@@ -441,28 +442,6 @@ const nn = (i: number) => String(i + 1).padStart(2, "0");
 const topics = categories.filter((c) => c.id !== "slovnicek");
 const countIn = (id: string) => questions.filter((q) => q.cat === id).length;
 
-// Otázka jako rozbalovací řádek: číslo, otázka, plus, který se otočí na křížek
-function Question({ n, item }: { n: string; item: (typeof questions)[number] }) {
-  return (
-    <details className="group border-b border-rule">
-      <summary className="grid min-h-11 cursor-pointer list-none grid-cols-[36px_minmax(0,1fr)_24px] items-baseline gap-x-3 py-6 md:grid-cols-[48px_minmax(0,1fr)_24px] [&::-webkit-details-marker]:hidden">
-        <span className={LABEL}>{n}</span>
-        <span className="font-serif text-[20px] leading-[1.35] text-ink transition-colors duration-200 group-hover:text-ink-2 md:text-[23px]">
-          {item.q}
-        </span>
-        <span aria-hidden="true" className="relative top-[3px] size-4 self-start justify-self-end transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none">
-          <span className="absolute left-0 top-1/2 h-px w-4 bg-ink" />
-          <span className="absolute left-1/2 top-0 h-4 w-px bg-ink" />
-        </span>
-      </summary>
-      <div className="pb-8 md:pl-[60px] md:pr-9">
-        <p className="mb-5 max-w-[34em] font-serif text-[20px] leading-[1.45] text-ink md:text-[22px]">{item.lead}</p>
-        {item.a}
-      </div>
-    </details>
-  );
-}
-
 export default function FAQ() {
   return (
     <div data-full-bleed>
@@ -522,7 +501,9 @@ export default function FAQ() {
                     {questions
                       .filter((item) => item.cat === c.id)
                       .map((item, qi) => (
-                        <Question key={item.q} n={nn(offset + qi)} item={item} />
+                        <FaqItem key={item.q} n={nn(offset + qi)} q={item.q} lead={item.lead}>
+                          {item.a}
+                        </FaqItem>
                       ))}
                   </div>
                 </div>

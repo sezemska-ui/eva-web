@@ -16,8 +16,8 @@ export default function Audit() {
     <div data-full-bleed>
       <ServiceHero
         crumbs={[{ label: "Domů", href: "/" }, { label: "Služby", href: "/sluzby" }, { label: "Audit AI viditelnosti" }]}
-        eyebrow="Audit AI viditelnosti"
-        title="Nejprve zjistíme, kde skutečně stojíte."
+        eyebrow="SEO pro AI vyhledávání"
+        title="Audit AI viditelnosti: nejprve zjistíme, kde skutečně stojíte."
         facts={[
           ["cena", "20 000–40 000 Kč podle velikosti firmy a webu. Přesnou cenu řeknu po úvodní konzultaci a cenu konzultace odečtu."],
           ["termín", "Obvykle do 15 pracovních dnů od potvrzení."],
@@ -40,7 +40,7 @@ export default function Audit() {
         </Text>
       </Band>
 
-      <Band tone="paper-2" split={false} label="02 – co audit prověří" title="Co audit prověří">
+      <Band tone="paper-2" split={false} label="02 – co audit prověří" title="Co audit AI viditelnosti prověří?">
         <CatalogList
           items={[
             { n: "01", title: "Viditelnost v AI", text: "Jestli vás ChatGPT, Perplexity a Přehled od AI v Googlu doporučí u dotazů, které pokládají vaši zákazníci." },
@@ -68,8 +68,8 @@ export default function Audit() {
       <Band
         tone="paper-2"
         split={false}
-        label="04 – ukázka výstupu"
-        title="Ukázka výstupu"
+        label="04 – co dostanete"
+        title="Co z auditu dostanete: aplikace, PDF a seznam pro webaře"
         intro={
           <Text>
             Spolu se zprávou v PDF dostanete webovou aplikaci s výsledky. Ve
@@ -106,7 +106,17 @@ export default function Audit() {
         <Text>Dostanete jasnou strukturu: co nefunguje, proč na tom záleží, co změnit a co má prioritu.</Text>
       </Band>
 
-      <FinalCta number="06" title="Zjistěte, koho systémy doporučují místo vás.">
+      <Band tone="paper-2" split={false} label="06 – cena a termín" title="Kolik audit stojí a jak dlouho trvá?">
+        <CatalogList
+          items={[
+            { title: "Cena", text: "20 000–40 000 Kč podle velikosti firmy a webu. Přesnou cenu řeknu po úvodní konzultaci a cenu konzultace odečtu." },
+            { title: "Termín", text: "Obvykle do 15 pracovních dnů od potvrzení." },
+            { title: "Váš čas", text: "Nepotřebuji přístupy do webu. Váš čas zabere jen závěrečné projití, případně pár doplňujících otázek." },
+          ]}
+        />
+      </Band>
+
+      <FinalCta number="07" title="Zjistěte, koho systémy doporučují místo vás.">
         Prvním krokem je konzultace. Pokud budete pokračovat auditem, cenu
         konzultace odečtu z ceny auditu.
       </FinalCta>

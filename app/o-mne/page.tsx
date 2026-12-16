@@ -187,7 +187,7 @@ export default function OMne() {
         <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-14`}>
           <div className="flex max-w-[760px] flex-col gap-6">
             <SectionLabel>02 – co vlastně dělám</SectionLabel>
-            <h2 className={H2_CLASS}>Co vlastně dělám</h2>
+            <h2 className={H2_CLASS}>Co dělá AI Search Strategist</h2>
             <p className={BODY}>
               Zjišťuji, jestli vás vyhledávače a AI najdou, správně pochopí
               a doporučí. A když ne, hledám, co jim v tom brání a co s tím udělat.

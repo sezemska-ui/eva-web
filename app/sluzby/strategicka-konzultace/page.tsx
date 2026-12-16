@@ -18,8 +18,8 @@ export default function StrategickaKonzultace() {
     <div data-full-bleed>
       <ServiceHero
         crumbs={[{ label: "Domů", href: "/" }, { label: "Služby", href: "/sluzby" }, { label: "Úvodní konzultace" }]}
-        eyebrow="Úvodní konzultace"
-        title="60 minut na to, abychom zjistili, kde začít."
+        eyebrow="SEO pro AI vyhledávání"
+        title="Úvodní konzultace: 60 minut na to, abychom zjistili, kde začít."
         facts={[
           [
             "cena",

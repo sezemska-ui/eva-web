@@ -19,6 +19,8 @@ import {
   TWO_COLS,
   WRAP,
 } from "@/components/Ui";
+import FaqItem from "@/components/FaqItem";
+import { FAQJsonLd } from "@/components/Seo";
 import ReviewCard from "@/components/ReviewCard";
 import RecommendationTest, {
   TEST_COUNT,
@@ -67,6 +69,30 @@ const AUDIT_GETS: [string, string][] = [
     "Například přidat na web sekci O nás nebo sjednotit názvy služeb na Firmy.cz a v Profilu firmy na Googlu. Hotové kroky si v aplikaci odškrtáváte.",
   ],
   ["Vlastní seznam pro webaře", "Technické úpravy sepsané zvlášť, aby jim webař rozuměl. Stačí mu ho přeposlat."],
+];
+
+// Časté otázky: zkrácené odpovědi z /faq a ze stránky auditu. Ceny a termíny musí sedět s nimi.
+const HOME_FAQ: { q: string; lead: string; text: string }[] = [
+  {
+    q: "Jak zjistím, jestli mě AI doporučuje?",
+    lead: "Zeptejte se Googlu nebo ChatGPT tak, jak by se ptal váš zákazník, ale bez názvu vaší firmy.",
+    text: "Odpojte se od firemní wifi, zapněte anonymní režim a zakažte přístup k GPS. Dotaz klidně opakujte v novém chatu. Pokud se neobjevíte, zeptejte se: „Proč jsi mi nedoporučil/a [název firmy]?“",
+  },
+  {
+    q: "Co je GEO a AEO?",
+    lead: "GEO a AEO jsou jiné názvy pro SEO pro AI vyhledávání: práci na tom, aby vás AI jmenovala ve svých odpovědích.",
+    text: "GEO znamená Generative Engine Optimization, AEO Answer Engine Optimization. Klasické SEO řeší, na kolikáté pozici jste ve výsledcích vyhledávání. GEO a AEO řeší, jestli vás AI v odpovědi vůbec jmenuje a jestli o vás říká správné věci.",
+  },
+  {
+    q: "Kolik stojí audit AI viditelnosti?",
+    lead: "Obvykle 20 000–40 000 Kč podle velikosti firmy a webu.",
+    text: "Živnostníci a malé firmy jsou u spodní hranice, hotely s vícejazyčným webem nebo firmy s více provozovnami u horní. Přesnou cenu řeknu po úvodní konzultaci a cenu konzultace z auditu odečtu.",
+  },
+  {
+    q: "Jak dlouho audit trvá?",
+    lead: "Obvykle do 15 pracovních dnů od potvrzení.",
+    text: "Nepotřebuji přístupy do webu, vycházím z veřejně dostupných zdrojů. Váš čas zabere úvodní konzultace a hodinové projití výsledků.",
+  },
 ];
 
 export default function Home() {
@@ -204,7 +230,7 @@ export default function Home() {
         <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
           <div className="flex max-w-[760px] flex-col gap-6">
             <SectionLabel>04 – co dostanete z auditu</SectionLabel>
-            <h2 className={H2}>Ne jen PDF. Vlastní aplikace, ve které je všechno černé na bílém.</h2>
+            <h2 className={H2}>Co dostanete z&nbsp;auditu? Ne jen PDF, ale vlastní aplikaci.</h2>
             <p className={BODY}>
               Z&nbsp;auditu budete přesně vědět, co udělat, aby vás AI pochopila
               a&nbsp;mohla doporučit. Žádné obecné rady: u&nbsp;každého zjištění
@@ -259,7 +285,7 @@ export default function Home() {
       <section className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
         <div className="flex max-w-[760px] flex-col gap-6">
           <SectionLabel>05 – SEO pro AI vyhledávání: jak vám mohu pomoci</SectionLabel>
-          <h2 className={H2}>Každá spolupráce začíná rozhovorem.</h2>
+          <h2 className={H2}>Služby a&nbsp;ceny: každá spolupráce začíná rozhovorem.</h2>
           <p className={BODY}>Další kroky volíte podle toho, co vám dává smysl.</p>
         </div>
         <div>
@@ -319,8 +345,31 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 08 ZÁVĚREČNÁ VÝZVA */}
-      <FinalCta number="08" title="Otázka není, jestli jste online.">
+      {/* 08 ČASTÉ OTÁZKY */}
+      <section className="bg-paper-2">
+        <FAQJsonLd items={HOME_FAQ.map(({ q, lead, text }) => ({ q, a: `${lead} ${text}` }))} />
+        <div className={`${WRAP} ${SECTION_Y} ${TWO_COLS} items-start`}>
+          <div className="flex flex-col gap-6">
+            <SectionLabel>08 – časté otázky</SectionLabel>
+            <h2 className={H2}>Časté otázky</h2>
+            <div>
+              <Link href="/faq" className={BTN_SECONDARY}>
+                Všechny otázky
+              </Link>
+            </div>
+          </div>
+          <div className="border-t border-rule">
+            {HOME_FAQ.map(({ q, lead, text }, i) => (
+              <FaqItem key={q} n={String(i + 1).padStart(2, "0")} q={q} lead={lead}>
+                <p className="max-w-[60ch] text-[16px] leading-[1.7] text-ink-2">{text}</p>
+              </FaqItem>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 09 ZÁVĚREČNÁ VÝZVA */}
+      <FinalCta number="09" title="Otázka není, jestli jste online.">
         Otázka je, jestli jste tou odpovědí, kterou AI dá vašemu zákazníkovi.
       </FinalCta>
     </div>
