@@ -30,6 +30,7 @@ import ServicePath from "@/components/ServicePath";
 import HeroSearch from "@/components/HeroSearch";
 import NoteList from "@/components/NoteList";
 import { latestNotes } from "@/lib/fieldNotes";
+import { AUDIT_VIDEO, auditVideoSchema } from "@/lib/auditVideo";
 
 const CASE_STUDY_HREF = "/field-notes/vysledky-po-31-dnech";
 // Dvojice tlačítek, která nejsou vedle sebe: stejná šířka, na mobilu přes celý řádek
@@ -55,12 +56,6 @@ const queries = [
   { q: "Doporuč mi ověřenou firmu na čištění fasády.", obor: "čištění fasád" },
   { q: "Je tahle firma spolehlivá?", obor: "čištění fasád" },
 ];
-
-// Ukázka aplikace s výsledky auditu (stejné video jako na stránce auditu)
-const AUDIT_VIDEO = {
-  src: "/videos/ukazka-auditu-ai-viditelnosti.mp4",
-  poster: "/images/ukazka-auditu-ai-viditelnosti.webp",
-};
 
 // Co klient v aplikaci z auditu najde
 const AUDIT_GETS: [string, string][] = [
@@ -229,6 +224,10 @@ export default function Home() {
               >
                 <source src={AUDIT_VIDEO.src} type="video/mp4" />
               </video>
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(auditVideoSchema) }}
+              />
               <figcaption className={LABEL}>
                 Ukázková verze, 58&nbsp;s bez zvuku. Firma i&nbsp;data jsou vymyšlené, struktura je stejná jako u&nbsp;skutečného auditu.
               </figcaption>

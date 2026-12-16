@@ -1,6 +1,6 @@
 import { FinalCta, LEAD } from "@/components/Ui";
 import { Band, CatalogList, ServiceHero, Text } from "@/components/ServicePage";
-import { SITE_URL } from "@/components/SiteJsonLd";
+import { AUDIT_VIDEO as VIDEO, auditVideoSchema } from "@/lib/auditVideo";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -10,25 +10,6 @@ export const metadata: Metadata = pageMetadata({
     "Zjistím, jak vás dnes vidí ChatGPT, Perplexity a Přehled od AI v Googlu a proč AI někdy doporučí konkurenci místo vás.",
   path: "/sluzby/ai-search-visibility-audit",
 });
-
-const VIDEO = {
-  src: "/videos/ukazka-auditu-ai-viditelnosti.mp4",
-  poster: "/images/ukazka-auditu-ai-viditelnosti.webp",
-};
-
-const videoSchema = {
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  name: "Ukázka výstupu auditu AI viditelnosti",
-  description:
-    "Ukázková webová aplikace s výsledky auditu AI viditelnosti pro fiktivní firmu: shrnutí, zjištění s doklady, výsledky testu v ChatGPT, Googlu a Perplexity, srovnání s konkurencí a seznam kroků.",
-  thumbnailUrl: `${SITE_URL}${VIDEO.poster}`,
-  contentUrl: `${SITE_URL}${VIDEO.src}`,
-  uploadDate: "2026-11-15",
-  duration: "PT58S",
-  inLanguage: "cs",
-  publisher: { "@id": `${SITE_URL}/#business` },
-};
 
 export default function Audit() {
   return (
@@ -117,7 +98,7 @@ export default function Audit() {
         </figure>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(auditVideoSchema) }}
         />
       </Band>
 
