@@ -15,8 +15,8 @@ export default function DigitalAuthority() {
     <div data-full-bleed>
       <ServiceHero
         crumbs={[{ label: "Domů", href: "/" }, { label: "Služby", href: "/sluzby" }, { label: "Budování důvěryhodnosti" }]}
-        eyebrow="Budování důvěryhodnosti"
-        title="Vaše firma má dobrou pověst. Ví o ní i AI?"
+        eyebrow="SEO pro AI vyhledávání"
+        title="Budování důvěryhodnosti: aby o vaší dobré pověsti věděla i AI."
         facts={[
           ["cena", "Individuálně, obvykle jako měsíční spolupráce."],
           ["doba", "Minimálně 3 měsíce. AI reaguje na změny postupně, proto má smysl měřit delší dobu."],

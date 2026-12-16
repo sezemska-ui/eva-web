@@ -15,8 +15,8 @@ export default function Implementace() {
     <div data-full-bleed>
       <ServiceHero
         crumbs={[{ label: "Domů", href: "/" }, { label: "Služby", href: "/sluzby" }, { label: "Implementace" }]}
-        eyebrow="Implementace"
-        title="Strategie bez implementace nic nezmění."
+        eyebrow="SEO pro AI vyhledávání"
+        title="Implementace: bez ní strategie nic nezmění."
         facts={[["cena", "Podle rozsahu, vždy ji řeknu předem."]]}
       >
         <p className={LEAD}>

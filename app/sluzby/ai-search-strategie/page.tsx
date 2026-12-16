@@ -15,8 +15,8 @@ export default function Strategie() {
     <div data-full-bleed>
       <ServiceHero
         crumbs={[{ label: "Domů", href: "/" }, { label: "Služby", href: "/sluzby" }, { label: "Strategie AI viditelnosti" }]}
-        eyebrow="Strategie AI viditelnosti"
-        title="Plán, co změnit, v jakém pořadí a proč."
+        eyebrow="SEO pro AI vyhledávání"
+        title="Strategie AI viditelnosti: plán, co změnit, v jakém pořadí a proč."
         facts={[
           ["cena", "15 000–50 000 Kč podle rozsahu. Přesnou cenu stanovím podle výsledků auditu."],
           ["výstup", "Podklady připravené k vložení na web a plán kroků s prioritami."],

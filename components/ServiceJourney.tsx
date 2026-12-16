@@ -162,10 +162,12 @@ function StopInfo({ i, on }: { i: number; on: boolean }) {
 }
 
 // Detail kroku: text, katalogový štítek (cena, co se měří, orientační čas, pak se rozhodnete, výstup) a odkaz
-function Detail({ i }: { i: number }) {
+// heading: název jako h3 jen v mobilním seznamu, na desktopu panel pojmenuje záložka, aby nebyl nadpis na stránce dvakrát
+function Detail({ i, heading = false }: { i: number; heading?: boolean }) {
   const [wide, setWide] = useState(false);
   const s = ALL[i];
   const t = TRACK[i];
+  const Title = heading ? "h3" : "p";
   const rows: [string, React.ReactNode][] = [
     [
       "cena",
@@ -182,7 +184,7 @@ function Detail({ i }: { i: number }) {
   return (
     <div className="journey-fade grid grid-cols-1 gap-x-[clamp(48px,6vw,96px)] gap-y-8 lg:grid-cols-2">
       <div className="flex flex-col gap-5">
-        <h3 className="font-serif text-[28px] font-light leading-[1.15] text-on-navy lg:text-[32px]">{s.title}</h3>
+        <Title className="font-serif text-[28px] font-light leading-[1.15] text-on-navy lg:text-[32px]">{s.title}</Title>
         <p className="max-w-[34em] text-[16px] leading-[1.7] text-on-navy-2 lg:text-[17px]">
           {s.text}
           {s.note ? ` ${s.note}` : ""}
@@ -303,11 +305,10 @@ export default function ServiceJourney() {
                 </span>
                 <StopInfo i={i} on={on} />
               </button>
-              {on && (
-                <div id={`krok-m-${i}`} className="mb-6 ml-8 border border-rule-navy bg-navy-2 p-5">
-                  <Detail i={i} />
-                </div>
-              )}
+              {/* Všechny detaily jsou v HTML, aby je přečetli i roboti; key při zavření zastaví video */}
+              <div id={`krok-m-${i}`} hidden={!on} className="mb-6 ml-8 border border-rule-navy bg-navy-2 p-5">
+                <Detail key={on ? "open" : "closed"} i={i} heading />
+              </div>
             </li>
           );
         })}
