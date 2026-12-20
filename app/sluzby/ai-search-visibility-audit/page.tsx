@@ -1,6 +1,5 @@
 import { FinalCta, LEAD } from "@/components/Ui";
 import { Band, CatalogList, ServiceHero, Text } from "@/components/ServicePage";
-import ReviewCard from "@/components/ReviewCard";
 import { AUDIT_VIDEO as VIDEO, auditVideoSchema } from "@/lib/auditVideo";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
@@ -117,19 +116,7 @@ export default function Audit() {
         />
       </Band>
 
-      <Band split={false} label="07 – recenze" title="Jak audit hodnotí klienti">
-        <div className="max-w-[760px]">
-          <ReviewCard
-            long
-            author="Jan Vrábel"
-            meta="Audit AI viditelnosti"
-            googleLabel="Další recenze na Googlu"
-            quote="„Velké poděkování paní Sezemské za skvěle zpracovaný firemní audit! Málokdy se člověk setká s takovým nasazením a pečlivostí. Paní Sezemská šla skutečně do hloubky, prověřila úplně vše a výsledek byl obrovským přínosem. Ještě jednou moc děkuji.“"
-          />
-        </div>
-      </Band>
-
-      <FinalCta number="08" title="Zjistěte, koho systémy doporučují místo vás.">
+      <FinalCta number="07" title="Zjistěte, koho systémy doporučují místo vás.">
         Prvním krokem je konzultace. Pokud budete pokračovat auditem, cenu
         konzultace odečtu z ceny auditu.
       </FinalCta>
