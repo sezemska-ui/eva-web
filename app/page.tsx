@@ -136,7 +136,7 @@ export default function Home() {
           <SectionLabel tone="navy">01 – co říkají klienti z různých oborů</SectionLabel>
           <div className="grid grid-cols-1 items-start gap-x-[clamp(48px,6vw,96px)] gap-y-14 lg:grid-cols-2">
             {/* Portrét přes celý sloupec, karta Zápis přesahuje jen spodní okraj fotky */}
-            <div className="relative max-lg:max-w-[560px]">
+            <div className="relative max-lg:max-w-[560px] lg:sticky lg:top-28">
               <Image
                 src="/images/portret-navy-sako.jpg"
                 alt="Eva Sezemská, AI Search Strategist z Mladé Boleslavi"
@@ -168,6 +168,12 @@ export default function Home() {
                 author="Lukáš Kaudl"
                 meta="Přijedeme Umyjeme, čištění fasád – Audit AI viditelnosti"
                 studyHref="/field-notes/jak-ai-doporucuje-firmu-na-cisteni-fasad"
+              />
+              <ReviewCard
+                quote="„Paní Sezemská šla skutečně do hloubky, prověřila úplně vše a výsledek byl obrovským přínosem.“"
+                author="Jan Vrábel"
+                meta="Audit AI viditelnosti"
+                googleLabel="Další recenze na Googlu"
               />
             </div>
           </div>
