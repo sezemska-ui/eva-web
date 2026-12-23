@@ -44,7 +44,7 @@ export const fieldNotes: FieldNote[] = [
     title: "Případová studie: Jak AI vyhledávače doporučují firmu na čištění fasád",
     group: "audit",
     datePublished: "2026-11-14",
-    dateModified: "2026-11-14",
+    dateModified: "2026-12-23",
     field: "čištění fasád · Mladá Boleslav",
     method: "ChatGPT, Google Režim AI, Perplexity",
     findings: [

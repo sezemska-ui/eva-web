@@ -5,7 +5,7 @@ import { ArticleJsonLd, Breadcrumbs } from "@/components/Seo";
 import NoteArticle, { NoteFindings } from "@/components/NoteArticle";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
-import { getNote } from "@/lib/fieldNotes";
+import { formatNoteDate, getNote } from "@/lib/fieldNotes";
 
 const TITLE = "Jak AI vyhledávače doporučují firmu na čištění fasád | Eva Sezemská";
 const HEADLINE = "Případová studie: Jak AI vyhledávače doporučují firmu na čištění fasád";
@@ -98,6 +98,22 @@ export default function Article() {
           ]}
         />
         <H1>{HEADLINE}</H1>
+
+        {/* Štítek s datem: čísla jsou z října 2026, vývoj je v sekci #aktualizace */}
+        <div className="my-6 max-w-[70ch] border-l-2 border-gold pl-5">
+          <p className="mb-2 font-mono text-[13px] tracking-[0.04em] text-muted">
+            Stav k říjnu 2026 ·{" "}
+            <span className="whitespace-nowrap">Aktualizováno {formatNoteDate(getNote(URL_PATH).dateModified)}</span>
+          </p>
+          <p className="text-[16px] leading-relaxed text-ink-2">
+            Čísla v této studii popisují stav firmy v době testu (říjen 2026). Hodnocení, profily a odpovědi AI se
+            průběžně mění. Aktuální vývoj najdete v části{" "}
+            <a href="#aktualizace" className="text-ink underline decoration-rule underline-offset-[5px] hover:decoration-ink">
+              Co se od testu změnilo
+            </a>
+            .
+          </p>
+        </div>
 
         <NoteBox label="shrnutí">
           <ul className="flex flex-col gap-2 text-[14.5px] leading-relaxed text-ink-2">
@@ -246,7 +262,8 @@ export default function Article() {
           </li>
           <li className={listItemClass}>
             <strong className={strongClass}>Google</strong> ji doporučil. Stačila
-            mu čtyři kladná hodnocení.
+            mu čtyři kladná hodnocení, která firma měla v říjnu 2026. V prosinci
+            2026 už jich měla osm.
           </li>
         </ul>
         <Screenshot
@@ -447,6 +464,38 @@ export default function Article() {
           Za pár měsíců zopakuji stejný test stejnou metodou a výsledky sem
           doplním.
         </P>
+      </Section>
+
+      <Section>
+        <div id="aktualizace" className="scroll-mt-28">
+          <H2>Co se od testu změnilo?</H2>
+        </div>
+        <P>
+          Průběžná kontrola, prosinec 2026. Úplné srovnání stejnou metodou proběhne zhruba tři měsíce po úpravách.
+        </P>
+        <ul className={listClass}>
+          <li className={listItemClass}>
+            <strong className={strongClass}>Hodnocení:</strong> na Googlu 8 místo 4.
+          </li>
+          <li className={listItemClass}>
+            <strong className={strongClass}>Profily:</strong> firma převzala a ověřila profil na Firmy.cz se správným oborem. Na Googlu i na
+            Firmy.cz uvádí základnu v Plazech u Mladé Boleslavi.
+          </li>
+          <li className={listItemClass}>
+            <strong className={strongClass}>Google Režim AI:</strong> u dotazu na čištění zelené fasády bez chloru firmu doporučuje jako první a
+            výslovně uvádí, že „sídlí v Plazech u Mladé Boleslavi a na čištění fasád bez chloru se specializuje“. U
+            dotazu na čištění skleněného opláštění autosalonu v Mladé Boleslavi, kde v říjnu nebyla doporučena ani
+            jednou, je teď první.
+          </li>
+          <li className={listItemClass}>
+            <strong className={strongClass}>ChatGPT:</strong> u dotazů na impregnaci dlažby a na čištění opláštění v Mladé Boleslavi, kde v říjnu firmu
+            nedoporučil ani jednou, ji teď mezi doporučenými firmami uvádí.
+          </li>
+          <li className={listItemClass}>
+            <strong className={strongClass}>Co zatím trvá:</strong> část AI nástrojů pracuje se staršími údaji, třeba s dřívější pražskou adresou nebo s
+            počtem hodnocení z října. Změny se do odpovědí AI propisují se zpožděním týdnů až měsíců.
+          </li>
+        </ul>
       </Section>
 
       <Section>
