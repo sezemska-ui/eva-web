@@ -137,8 +137,9 @@ export default function Article() {
               nepomohly ani jednou.
             </li>
             <li>
-              – Firma teď profily převzala a sjednocuje údaje. Za pár měsíců
-              test zopakuji a výsledky porovnám.
+              – V prosinci 2026 má firma na Googlu osm hodnocení a ověřený
+              profil na Firmy.cz se správným oborem. Celý test zopakuji zhruba
+              tři měsíce po úpravách.
             </li>
           </ul>
         </NoteBox>
@@ -246,34 +247,27 @@ export default function Article() {
       </Section>
 
       <Section>
-        <H2>Co AI řekla, když se zákazník zeptal přímo na firmu?</H2>
+        <H2>Jak AI v říjnu 2026 odpovídala na dotaz na recenze firmy?</H2>
         <P>
-          Na dotaz „Přijedeme Umyjeme: jaké má recenze a zkušenosti zákazníků?
-          Je to spolehlivá firma?“ odpovídaly nástroje různě:
+          V říjnu 2026 měla firma Přijedeme Umyjeme na Googlu čtyři hodnocení,
+          všechna kladná. Na dotaz na recenze a zkušenosti zákazníků odpovídaly
+          nástroje různě:
         </P>
         <ul className={listClass}>
           <li className={listItemClass}>
-            <strong className={strongClass}>ChatGPT</strong> firmu jen zmínil:
-            „malý počet hodnocení je důvod k opatrnosti, ne důkaz problému“.
+            <strong className={strongClass}>Google</strong> firmu doporučil.
+            Čtyři kladná hodnocení mu stačila. V prosinci 2026 už jich měla osm.
           </li>
           <li className={listItemClass}>
-            <strong className={strongClass}>Perplexity</strong> ji také jen
-            zmínila a doporučila si firmu pečlivě ověřit.
-          </li>
-          <li className={listItemClass}>
-            <strong className={strongClass}>Google</strong> ji doporučil. Stačila
-            mu čtyři kladná hodnocení, která firma měla v říjnu 2026. V prosinci
-            2026 už jich měla osm.
+            <strong className={strongClass}>ChatGPT a Perplexity</strong> firmu
+            v říjnu 2026 zmínily, ale nedoporučily, protože měly málo veřejných
+            hodnocení, ze kterých by mohly vycházet.
           </li>
         </ul>
-        <Screenshot
-          src="/images/chatgpt-spolehlivost-prijedeme-umyjeme.webp"
-          alt="Odpověď ChatGPT na dotaz, jestli je Přijedeme Umyjeme spolehlivá firma: malý počet hodnocení je důvod k opatrnosti, ne důkaz problému"
-          width={1100}
-          height={1058}
-          maxWidth={720}
-          caption="Odpověď ChatGPT na dotaz, jestli je firma spolehlivá (říjen 2026): firmu jen zmínil, čtyři hodnocení mu nestačila."
-        />
+        <P>
+          Tento výsledek ukazuje, kolik informací měla AI v říjnu 2026 k
+          dispozici. O kvalitě práce firmy nic neříká.
+        </P>
         <P>
           Pro srovnání jsem stejnou otázku položila u konkurenta, který má přes
           150 hodnocení na Firmy.cz. Všechny tři nástroje ho doporučily,
@@ -281,8 +275,8 @@ export default function Article() {
         </P>
         <P>
           Zajímavý byl i druhý kontrolní případ: firma se 127 hodnoceními na
-          Googlu, které ale byly vedené pod jiným názvem než firma. Dopadla
-          stejně jako Přijedeme Umyjeme. Hodnocení, která AI nedokáže spojit se
+          Googlu, které ale byly vedené pod jiným názvem než firma. Ani ji
+          ChatGPT a Perplexity nedoporučily. Hodnocení, která AI nedokáže spojit se
           jménem firmy, jí nepomohou.
         </P>
       </Section>
