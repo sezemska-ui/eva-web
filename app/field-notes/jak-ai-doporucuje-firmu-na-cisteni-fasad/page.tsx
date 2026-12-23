@@ -482,16 +482,6 @@ export default function Article() {
             Firmy.cz uvádí základnu v Plazech u Mladé Boleslavi.
           </li>
           <li className={listItemClass}>
-            <strong className={strongClass}>Google Režim AI:</strong> u dotazu na čištění zelené fasády bez chloru firmu doporučuje jako první a
-            výslovně uvádí, že „sídlí v Plazech u Mladé Boleslavi a na čištění fasád bez chloru se specializuje“. U
-            dotazu na čištění skleněného opláštění autosalonu v Mladé Boleslavi, kde v říjnu nebyla doporučena ani
-            jednou, je teď první.
-          </li>
-          <li className={listItemClass}>
-            <strong className={strongClass}>ChatGPT:</strong> u dotazů na impregnaci dlažby a na čištění opláštění v Mladé Boleslavi, kde v říjnu firmu
-            nedoporučil ani jednou, ji teď mezi doporučenými firmami uvádí.
-          </li>
-          <li className={listItemClass}>
             <strong className={strongClass}>Co zatím trvá:</strong> část AI nástrojů pracuje se staršími údaji, třeba s dřívější pražskou adresou nebo s
             počtem hodnocení z října. Změny se do odpovědí AI propisují se zpožděním týdnů až měsíců.
           </li>
