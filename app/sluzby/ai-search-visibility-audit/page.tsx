@@ -21,7 +21,6 @@ const WEB_CHECKS: { title: string; text?: string; access: string }[] = [
   { title: "Rychlost na mobilu", access: NO_ACCESS },
   { title: "Sitemap, kanonické adresy a přesměrování", access: NO_ACCESS },
   { title: "Nadpisy, titulky a popisy stránek", access: NO_ACCESS },
-  { title: "Popis pro AI (llms.txt)", access: NO_ACCESS },
   { title: "Indexace", text: "které stránky Google zná, které vyřadil a proč", access: "s přístupem do Search Console" },
   { title: "Návštěvnost", text: "odkud lidé chodí, včetně návštěv z AI nástrojů", access: "s přístupem do analytiky" },
 ];
