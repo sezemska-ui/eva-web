@@ -23,6 +23,21 @@ export type FieldNote = {
 
 export const fieldNotes: FieldNote[] = [
   {
+    href: "/field-notes/cte-chatgpt-opravdu-vas-web",
+    summary: "ChatGPT tvrdil, že web otevřel, záznamy serveru ukázaly něco jiného. Proč AI uvádí staré ceny a názvy služeb.",
+    title: "Čte ChatGPT opravdu váš web, nebo jen jeho starou verzi?",
+    group: "research",
+    datePublished: "2026-12-17",
+    dateModified: "2026-12-17",
+    field: "vlastní web · Mladá Boleslav",
+    method: "ChatGPT, záznamy serveru",
+    findings: [
+      "ChatGPT web živě navštívil, a přesto uvedl názvy služeb, které na něm víc než měsíc nebyly.",
+      "Jindy napsal, že stránku otevřel, ale server žádnou novou návštěvu nezaznamenal.",
+      "Po změně cen nebo služeb upravte i profily mimo web a odpovědi AI znovu ověřte.",
+    ],
+  },
+  {
     href: "/field-notes/ai-ubytovani-cesky-raj-pary-a-rodiny",
     summary: "Test 30 odpovědí tří AI nástrojů: párům doporučují hlavně hotely, rodinám penziony, a občas se spletou.",
     title: "Páry dostanou hotel, rodiny penzion: 30 odpovědí AI z Českého ráje",
