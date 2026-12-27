@@ -313,8 +313,9 @@ const questions = [
     q: "Kolik mi spolupráce zabere času?",
     a: (
       <P>
-        U auditu téměř žádný. Nepotřebuji přístupy do webu, vycházím z
-        veřejně dostupných zdrojů. Váš čas zabere úvodní
+        U auditu téměř žádný. Přístupy do webu nepotřebuji, vycházím z
+        veřejně dostupných zdrojů. Pokud mi zpřístupníte Search Console a
+        analytiku, prověřím i indexaci a návštěvnost. Váš čas zabere úvodní
         konzultace a hodinové projití výsledků.
       </P>
     ),
@@ -389,7 +390,7 @@ const questionsPlain = [
   },
   {
     q: questions[13].q,
-    a: "U auditu téměř žádný. Nepotřebuji přístupy do webu, vycházím z veřejně dostupných zdrojů. Váš čas zabere úvodní konzultace a hodinové projití výsledků.",
+    a: "U auditu téměř žádný. Přístupy do webu nepotřebuji, vycházím z veřejně dostupných zdrojů. Pokud mi zpřístupníte Search Console a analytiku, prověřím i indexaci a návštěvnost. Váš čas zabere úvodní konzultace a hodinové projití výsledků.",
   },
   {
     q: questions[14].q,
