@@ -42,7 +42,7 @@ const faq = [
   },
   {
     q: "Za jak dlouho se změna na webu projeví v odpovědích AI?",
-    a: "Pevná lhůta neexistuje. U mě se v jedné odpovědi objevily názvy služeb, které na webu nebyly už víc než měsíc.",
+    a: "Pevná lhůta neexistuje. Ve studii KAUST se odpovědi OpenAI začaly aktualizovat zhruba po 30 minutách, u jiných AI zůstaly zastaralé den i déle. U mě se v jedné odpovědi objevily názvy služeb, které na webu nebyly už víc než měsíc.",
   },
 ];
 
@@ -108,8 +108,8 @@ export default function Article() {
               na něm už víc než měsíc nebyly.
             </li>
             <li>
-              Jindy uvedl správnou cenu a napsal, že stránku otevřel. Server ale
-              žádnou novou návštěvu ChatGPT nezaznamenal.
+              Jindy uvedl správnou cenu a tvrdil, že stránku otevřel. Server
+              žádnou novou návštěvu nezaznamenal.
             </li>
             <li>
               Jestli u vás AI opravdu byla, ukážou jen záznamy serveru.
@@ -119,7 +119,11 @@ export default function Article() {
 
         <P>
           ChatGPT mi opakovaně tvrdil, že se na můj web nedostane. Pro někoho,
-          kdo se živí viditelností v AI, to není příjemná zpráva. Zkontrolovala
+          kdo se živí{" "}
+          <Link href="/sluzby/ai-search-visibility-audit" className={linkClass}>
+            viditelností v AI
+          </Link>
+          , to není příjemná zpráva. Zkontrolovala
           jsem proto web, doménu i firewall a podívala se do záznamů serveru,
           kdo na web opravdu chodí.
         </P>
@@ -210,7 +214,7 @@ export default function Article() {
           zeptáte, může dojít do skladu pro aktuální vydání. Nebo sáhne po
           kopii, kterou má po ruce. Odpoví vám v obou případech stejně jistě.
         </P>
-        <ul className="flex flex-col gap-3">
+        <ul className="mb-5 flex flex-col gap-3">
           <li className={listItemClass}>
             <strong className={strongClass}>Uložená kopie</strong> je rychlá, ale
             může být stará. Firmu v ní AI vidí takovou, jaká byla dřív.
@@ -221,6 +225,20 @@ export default function Article() {
             něco staršího.
           </li>
         </ul>
+        <P>
+          Nejsem jediná, kdo to pozoroval. Výzkumníci z univerzity KAUST v
+          listopadu zveřejnili měření, podle kterého bylo u OpenAI, firmy za
+          ChatGPT, i po načtení aktualizované stránky{" "}
+          <a
+            href="https://arxiv.org/html/2611.30546v1"
+            target="_blank"
+            rel="noopener"
+            className={linkClass}
+          >
+            zhruba 60 % navazujících odpovědí zastaralých
+          </a>
+          . Testovali přes rozhraní pro vývojáře, ne přímo v aplikaci ChatGPT.
+        </P>
         <P>
           Navíc se zákazník většinou nezeptá s adresou vašeho webu v ruce. Zeptá
           se „kolik stojí“ nebo „koho doporučíš“. Pak záleží na tom, co o vás má
@@ -254,7 +272,10 @@ export default function Article() {
           </li>
         </ol>
 
-        <h3 className={h3Class}>Co test neukazuje</h3>
+      </Section>
+
+      <Section>
+        <H2>Co test neukazuje</H2>
         <P>
           Byl to jeden web, jeden večer a jeden AI nástroj. Nedá se z něj říct,
           jak často ChatGPT sahá po uložené kopii, ani jak se chovají Perplexity
@@ -263,10 +284,24 @@ export default function Article() {
       </Section>
 
       <Section>
+        <H2>Co to znamená pro vaši firmu</H2>
         <WhatThisMeans
+          heading={false}
           points={[
-            "Po změně cen nebo názvů služeb počítejte s tím, že AI může ještě týdny uvádět ty staré.",
-            "Údaje neměňte jen na webu. Upravte zároveň Firmy.cz, Profil firmy na Googlu a další profily, aby si AI neměla odkud brát starou verzi.",
+            <>
+              Po změně cen nebo názvů služeb počítejte s tím, že{" "}
+              <Link href="/field-notes/jak-budovat-ai-viditelnost-v-case" className={linkClass}>
+                AI může ještě týdny uvádět ty staré
+              </Link>
+              .
+            </>,
+            <>
+              Údaje neměňte jen na webu. Upravte zároveň{" "}
+              <Link href="/field-notes/jak-ai-doporucuje-firmu-na-cisteni-fasad" className={linkClass}>
+                Firmy.cz, profil na Googlu a další profily
+              </Link>
+              , aby si AI neměla odkud brát starou verzi.
+            </>,
             "O nové načtení stránek požádejte v Google Search Console a Bing Webmaster Tools. Okamžitou změnu v AI to nezaručí, ale vyhledávače se o úpravě dozvědí dřív.",
             "Když AI napíše „prošla jsem váš web“, neberte to jako důkaz.",
           ]}

@@ -27,8 +27,8 @@ export const fieldNotes: FieldNote[] = [
     summary: "ChatGPT tvrdil, že web otevřel, záznamy serveru ukázaly něco jiného. Proč AI uvádí staré ceny a názvy služeb.",
     title: "Čte ChatGPT opravdu váš web, nebo jen jeho starou verzi?",
     group: "research",
-    datePublished: "2026-12-17",
-    dateModified: "2026-12-17",
+    datePublished: "2026-12-27",
+    dateModified: "2026-12-27",
     field: "vlastní web · Mladá Boleslav",
     method: "ChatGPT, záznamy serveru",
     findings: [

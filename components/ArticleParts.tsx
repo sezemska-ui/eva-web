@@ -60,7 +60,7 @@ export function AuthorBox() {
 }
 
 // Body „co si odnést“ na konci zápisu; heading=false, když nad nimi už podnadpis je
-export function WhatThisMeans({ points, heading = true }: { points: string[]; heading?: boolean }) {
+export function WhatThisMeans({ points, heading = true }: { points: React.ReactNode[]; heading?: boolean }) {
   return (
     <div className={heading ? "mt-14" : "mt-8"}>
       {heading && (
