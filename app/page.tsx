@@ -91,7 +91,7 @@ const HOME_FAQ: { q: string; lead: string; text: string }[] = [
   {
     q: "Jak dlouho audit trvá?",
     lead: "Obvykle do 15 pracovních dnů od potvrzení.",
-    text: "Nepotřebuji přístupy do webu, vycházím z veřejně dostupných zdrojů. Váš čas zabere úvodní konzultace a hodinové projití výsledků.",
+    text: "Přístupy do webu nepotřebuji, vycházím z veřejně dostupných zdrojů. Pokud mi zpřístupníte Search Console a analytiku, prověřím i indexaci a návštěvnost. Váš čas zabere úvodní konzultace a hodinové projití výsledků.",
   },
 ];
 
