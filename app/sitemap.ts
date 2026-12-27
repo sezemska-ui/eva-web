@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/o-mne",
     "/faq",
     "/field-notes",
+    "/field-notes/cte-chatgpt-opravdu-vas-web",
     "/field-notes/proc-ai-zamenila-identitu",
     "/field-notes/co-jsme-museli-nasadit",
     "/field-notes/implementace-a-overeni",
