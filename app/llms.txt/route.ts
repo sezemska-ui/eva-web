@@ -36,6 +36,9 @@ const BOTS: [RegExp, string][] = [
   [/SeznamBot/i, "SeznamBot"],
 ];
 
+// Vlastní kontroly webu se neměří: curl -A "searchstrategy-kontrola" …/llms.txt
+const OWN_CHECK = /searchstrategy-kontrola/i;
+
 const GENERIC_BOT = /bot|crawl|spider|fetch|scrap|python-requests|curl|wget|httpx|axios|node-fetch|go-http/i;
 
 function classify(ua: string): { bot: string; ua?: string } {
@@ -103,7 +106,7 @@ async function track(ua: string) {
 
 export function GET(request: Request) {
   const ua = request.headers.get("user-agent") ?? "";
-  after(() => track(ua));
+  if (!OWN_CHECK.test(ua)) after(() => track(ua));
   return new Response(BODY, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
